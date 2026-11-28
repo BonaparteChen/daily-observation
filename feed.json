@@ -2,6 +2,12 @@
   "items": [
     {
       "date": "2026-11-28",
+      "source": "少数派",
+      "title": "用智能插座给旧款 Apple 设备设充电上限",
+      "url": "https://sspai.com/post/118705"
+    },
+    {
+      "date": "2026-11-28",
       "source": "联合新闻网",
       "title": "英伟达叫停向东南亚四国发运AI服务器",
       "url": "https://tech.udn.com/tech/story/123454/9906388"
@@ -113,13 +119,7 @@
       "source": "TestingCatalog",
       "title": "疑似 Opus 5.6 用代码做 PPT，获 700 万浏览",
       "url": "https://www.sohu.com/a/1106838888_639898"
-    },
-    {
-      "date": "2026-11-27",
-      "source": "少数派",
-      "title": "Audio Print：Mac 离线实时字幕与精听工具",
-      "url": "https://sspai.com/post/119491"
     }
   ],
-  "updated_at": "2026-11-28T19:28:30+08:00"
+  "updated_at": "2026-11-28T21:30:53+08:00"
 }
