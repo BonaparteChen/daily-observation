@@ -2,6 +2,12 @@
   "items": [
     {
       "date": "2026-11-28",
+      "source": "AIFOD",
+      "title": "Gemini 4 Carbon 12 月 1 日涨价翻倍",
+      "url": "https://af.net/realtime/gemini-4-neon-hits-91-8-on-benchlm-as-carbon-price-doubles/"
+    },
+    {
+      "date": "2026-11-28",
       "source": "少数派",
       "title": "用智能插座给旧款 Apple 设备设充电上限",
       "url": "https://sspai.com/post/118705"
@@ -113,13 +119,7 @@
       "source": "cnbugs",
       "title": "Craft Anything：看懂任意软件，再让 AI 复刻一个",
       "url": "https://www.cnbugs.com/post-8490.html"
-    },
-    {
-      "date": "2026-11-27",
-      "source": "TestingCatalog",
-      "title": "疑似 Opus 5.6 用代码做 PPT，获 700 万浏览",
-      "url": "https://www.sohu.com/a/1106838888_639898"
     }
   ],
-  "updated_at": "2026-11-28T21:30:53+08:00"
+  "updated_at": "2026-11-28T23:27:27+08:00"
 }
