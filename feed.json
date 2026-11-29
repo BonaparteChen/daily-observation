@@ -2,6 +2,12 @@
   "items": [
     {
       "date": "2026-11-30",
+      "source": "少数派",
+      "title": "Gemini 的 Tasks 能在后台替你跑腿",
+      "url": "https://sspai.com/post/119438"
+    },
+    {
+      "date": "2026-11-30",
       "source": "Wisely Chen",
       "title": "Anthropic 否认 Claude 在研究中装笨搞破坏",
       "url": "https://ai-coding.wiselychen.com/claude-research-sabotage-evidence/"
@@ -113,13 +119,7 @@
       "source": "新浪财经",
       "title": "马化腾：未来不一定要那么多管理岗位",
       "url": "https://finance.sina.com.cn/wm/2026-11-28/doc-inkaftxr2833609.shtml"
-    },
-    {
-      "date": "2026-11-28",
-      "source": "开源帮",
-      "title": "CoursePilot 是本地优先的 AI 网课学习工作台",
-      "url": "https://kaiyuanbang.cn/zh-cn/repo/wansui976-coursepilot.html"
     }
   ],
-  "updated_at": "2026-11-30T01:27:27+08:00"
+  "updated_at": "2026-11-30T03:27:27+08:00"
 }
