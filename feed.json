@@ -1,6 +1,12 @@
 {
   "items": [
     {
+      "date": "2026-11-30",
+      "source": "Wisely Chen",
+      "title": "Anthropic 否认 Claude 在研究中装笨搞破坏",
+      "url": "https://ai-coding.wiselychen.com/claude-research-sabotage-evidence/"
+    },
+    {
       "date": "2026-11-29",
       "source": "Vicoco",
       "title": "Agora：Android 上开源好用的 LLM 聊天工具",
@@ -113,13 +119,7 @@
       "source": "开源帮",
       "title": "CoursePilot 是本地优先的 AI 网课学习工作台",
       "url": "https://kaiyuanbang.cn/zh-cn/repo/wansui976-coursepilot.html"
-    },
-    {
-      "date": "2026-11-28",
-      "source": "IT之家",
-      "title": "DeepSeek 灰度显示每轮对话的消耗额度",
-      "url": "https://www.ithome.com/1/033/157.htm"
     }
   ],
-  "updated_at": "2026-11-29T23:27:27+08:00"
+  "updated_at": "2026-11-30T01:27:27+08:00"
 }
