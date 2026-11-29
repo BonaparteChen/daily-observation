@@ -2,6 +2,12 @@
   "items": [
     {
       "date": "2026-11-29",
+      "source": "B站",
+      "title": "“爱泼斯坦阶层”掌控欧洲政坛",
+      "url": "https://www.bilibili.com/video/BV1KEymzrE8u"
+    },
+    {
+      "date": "2026-11-29",
       "source": "AI Frontier Post",
       "title": "OpenGame 把编程 Agent 变成游戏工作室",
       "url": "https://aifrontierpost.com/articles/opengame-super-game-agent-tutorial/"
@@ -113,13 +119,7 @@
       "source": "Claude",
       "title": "Claude 的 Artifacts 能装成 Mac 与 Windows 应用了",
       "url": "https://claude.com/resources/articles/install-as-app"
-    },
-    {
-      "date": "2026-11-28",
-      "source": "快科技",
-      "title": "智谱高管否认 GLM-5.5 延期传闻",
-      "url": "https://news.mydrivers.com/1/1168/1168924.htm"
     }
   ],
-  "updated_at": "2026-11-29T15:27:27+08:00"
+  "updated_at": "2026-11-29T17:27:27+08:00"
 }
