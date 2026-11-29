@@ -2,6 +2,12 @@
   "items": [
     {
       "date": "2026-11-29",
+      "source": "Vicoco",
+      "title": "Agora：Android 上开源好用的 LLM 聊天工具",
+      "url": "https://www.vicoco.cn/ai-market-guide/market/15240/"
+    },
+    {
+      "date": "2026-11-29",
       "source": "凤凰网科技",
       "title": "小鹏 WorldGPT 登顶 Waymo 榜单，12 项评测第一",
       "url": "https://tech.ifeng.com/c/8yRS3XZXjjf"
@@ -113,13 +119,7 @@
       "source": "IT之家",
       "title": "DeepSeek 灰度显示每轮对话的消耗额度",
       "url": "https://www.ithome.com/1/033/157.htm"
-    },
-    {
-      "date": "2026-11-28",
-      "source": "36氪",
-      "title": "字节要在年底前拿出世界模型，对标 Genie 3",
-      "url": "https://www.36kr.com/p/3838454229027072"
     }
   ],
-  "updated_at": "2026-11-29T21:27:27+08:00"
+  "updated_at": "2026-11-29T23:27:27+08:00"
 }
