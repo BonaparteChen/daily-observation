@@ -2,6 +2,12 @@
   "items": [
     {
       "date": "2026-11-29",
+      "source": "少数派",
+      "title": "妙笔十周年七折，Pro 买断 89.6 元",
+      "url": "https://sspai.com/post/119035"
+    },
+    {
+      "date": "2026-11-29",
       "source": "B站",
       "title": "“爱泼斯坦阶层”掌控欧洲政坛",
       "url": "https://www.bilibili.com/video/BV1KEymzrE8u"
@@ -113,13 +119,7 @@
       "source": "ITBear科技资讯",
       "title": "B站三季度AI知识内容消费增长108%",
       "url": "https://m.itbear.com.cn/html/2026-11/1599081.html"
-    },
-    {
-      "date": "2026-11-28",
-      "source": "Claude",
-      "title": "Claude 的 Artifacts 能装成 Mac 与 Windows 应用了",
-      "url": "https://claude.com/resources/articles/install-as-app"
     }
   ],
-  "updated_at": "2026-11-29T17:27:27+08:00"
+  "updated_at": "2026-11-29T19:27:27+08:00"
 }
