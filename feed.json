@@ -1,6 +1,12 @@
 {
   "items": [
     {
+      "title": "Gemini 4 Carbon 发现的证明终结 1957 年三维几何猜想",
+      "url": "https://arxiv.org/html/2611.32334",
+      "source": "arXiv",
+      "date": "2026-11-30"
+    },
+    {
       "date": "2026-11-30",
       "source": "少数派",
       "title": "Oura Ring 5 直降 100 美元",
@@ -113,13 +119,7 @@
       "source": "BornCity",
       "title": "黑五折扣下，32GB DDR5 仍要 450 美元",
       "url": "https://borncity.com/news/ddr5-6000-32-gigabyte-kosten-trotz-black-friday-rabatten-bis-zu-450-dollar/"
-    },
-    {
-      "date": "2026-11-28",
-      "source": "少数派",
-      "title": "用 ChatGPT 和 Keynote 免费搞定论文机理图",
-      "url": "https://sspai.com/post/119563"
     }
   ],
-  "updated_at": "2026-11-30T05:27:27+08:00"
+  "updated_at": "2026-11-30T07:27:27+08:00"
 }
