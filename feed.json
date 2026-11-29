@@ -2,6 +2,12 @@
   "items": [
     {
       "date": "2026-11-29",
+      "source": "凤凰网科技",
+      "title": "小鹏 WorldGPT 登顶 Waymo 榜单，12 项评测第一",
+      "url": "https://tech.ifeng.com/c/8yRS3XZXjjf"
+    },
+    {
+      "date": "2026-11-29",
       "source": "少数派",
       "title": "妙笔十周年七折，Pro 买断 89.6 元",
       "url": "https://sspai.com/post/119035"
@@ -113,13 +119,7 @@
       "source": "36氪",
       "title": "字节要在年底前拿出世界模型，对标 Genie 3",
       "url": "https://www.36kr.com/p/3838454229027072"
-    },
-    {
-      "date": "2026-11-28",
-      "source": "ITBear科技资讯",
-      "title": "B站三季度AI知识内容消费增长108%",
-      "url": "https://m.itbear.com.cn/html/2026-11/1599081.html"
     }
   ],
-  "updated_at": "2026-11-29T19:27:27+08:00"
+  "updated_at": "2026-11-29T21:27:27+08:00"
 }
