@@ -2,6 +2,12 @@
   "items": [
     {
       "date": "2026-11-29",
+      "source": "量子位",
+      "title": "中国电信开源昇腾训出的 285B 大模型",
+      "url": "https://www.qbitai.com/2026/11/513535.html"
+    },
+    {
+      "date": "2026-11-29",
       "source": "GitHub",
       "title": "江山时序 Star 冲到 9,544",
       "url": "https://github.com/DeanChensj/jiangshan-map"
@@ -113,13 +119,7 @@
       "source": "少数派",
       "title": "Agora 是开源的 Android 多模型聊天工具",
       "url": "https://sspai.com/post/116773"
-    },
-    {
-      "date": "2026-11-27",
-      "source": "iHerb",
-      "title": "iHerb 黑五：甘氨酸镁 7 折",
-      "url": "https://tw.iherb.com/pr/doctor-s-best-high-absorption-magnesium-lysinate-glycinate-chelated-albion-traacs-240-tablets-100-mg-per-tablet/16567"
     }
   ],
-  "updated_at": "2026-11-29T09:27:27+08:00"
+  "updated_at": "2026-11-29T11:27:27+08:00"
 }
