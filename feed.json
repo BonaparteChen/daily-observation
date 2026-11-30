@@ -1,6 +1,12 @@
 {
   "items": [
     {
+      "title": "1Password 后端系统遭入侵",
+      "url": "https://www.cybersecuritydive.com/news/1password-hacker-breached-employee-github-account/875855/",
+      "source": "Cybersecurity Dive",
+      "date": "2026-12-01"
+    },
+    {
       "title": "蔚来 12 月 1 日发布三季报，交付量同比增长 25.4%",
       "url": "https://cnevpost.com/2026/11/17/nio-schedules-q3-earnings-dec-1/",
       "source": "CnEVPost",
@@ -113,13 +119,7 @@
       "source": "少数派",
       "title": "比亚迪折叠方向盘量产了",
       "url": "https://sspai.com/post/119548"
-    },
-    {
-      "date": "2026-11-28",
-      "source": "AIFOD",
-      "title": "Gemini 4 Carbon 12 月 1 日涨价翻倍",
-      "url": "https://af.net/realtime/gemini-4-neon-hits-91-8-on-benchlm-as-carbon-price-doubles/"
     }
   ],
-  "updated_at": "2026-12-01T01:30:22+08:00"
+  "updated_at": "2026-12-01T07:31:27+08:00"
 }
