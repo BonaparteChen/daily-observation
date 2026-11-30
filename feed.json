@@ -1,6 +1,12 @@
 {
   "items": [
     {
+      "title": "蔚来 12 月 1 日发布三季报，交付量同比增长 25.4%",
+      "url": "https://cnevpost.com/2026/11/17/nio-schedules-q3-earnings-dec-1/",
+      "source": "CnEVPost",
+      "date": "2026-12-01"
+    },
+    {
       "title": "AutoClip 1.6：开源剪片平替，本地跑零订阅",
       "url": "https://github.com/zhouxiaoka/autoclip",
       "source": "GitHub",
@@ -113,13 +119,7 @@
       "source": "AIFOD",
       "title": "Gemini 4 Carbon 12 月 1 日涨价翻倍",
       "url": "https://af.net/realtime/gemini-4-neon-hits-91-8-on-benchlm-as-carbon-price-doubles/"
-    },
-    {
-      "date": "2026-11-28",
-      "source": "少数派",
-      "title": "用智能插座给旧款 Apple 设备设充电上限",
-      "url": "https://sspai.com/post/118705"
     }
   ],
-  "updated_at": "2026-11-30T19:27:27+08:00"
+  "updated_at": "2026-12-01T01:30:22+08:00"
 }
