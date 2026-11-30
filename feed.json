@@ -1,6 +1,12 @@
 {
   "items": [
     {
+      "title": "GPT-6.2 计费修正后，上限到得更快了",
+      "url": "https://www.neoteo.com/en/openai-fixes-gpt-62-billing-error-astra-and-sol-hit-limits-sooner",
+      "source": "Neoteo",
+      "date": "2026-11-30"
+    },
+    {
       "title": "Gemini 4 Carbon 发现的证明终结 1957 年三维几何猜想",
       "url": "https://arxiv.org/html/2611.32334",
       "source": "arXiv",
@@ -113,13 +119,7 @@
       "source": "联合新闻网",
       "title": "英伟达叫停向东南亚四国发运AI服务器",
       "url": "https://tech.udn.com/tech/story/123454/9906388"
-    },
-    {
-      "date": "2026-11-28",
-      "source": "BornCity",
-      "title": "黑五折扣下，32GB DDR5 仍要 450 美元",
-      "url": "https://borncity.com/news/ddr5-6000-32-gigabyte-kosten-trotz-black-friday-rabatten-bis-zu-450-dollar/"
     }
   ],
-  "updated_at": "2026-11-30T07:27:27+08:00"
+  "updated_at": "2026-11-30T11:27:27+08:00"
 }
