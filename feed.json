@@ -1,6 +1,12 @@
 {
   "items": [
     {
+      "title": "AutoClip 1.6：开源剪片平替，本地跑零订阅",
+      "url": "https://github.com/zhouxiaoka/autoclip",
+      "source": "GitHub",
+      "date": "2026-11-30"
+    },
+    {
       "title": "GPT-6.2 计费修正后，上限到得更快了",
       "url": "https://www.neoteo.com/en/openai-fixes-gpt-62-billing-error-astra-and-sol-hit-limits-sooner",
       "source": "Neoteo",
@@ -113,13 +119,7 @@
       "source": "少数派",
       "title": "用智能插座给旧款 Apple 设备设充电上限",
       "url": "https://sspai.com/post/118705"
-    },
-    {
-      "date": "2026-11-28",
-      "source": "联合新闻网",
-      "title": "英伟达叫停向东南亚四国发运AI服务器",
-      "url": "https://tech.udn.com/tech/story/123454/9906388"
     }
   ],
-  "updated_at": "2026-11-30T11:27:27+08:00"
+  "updated_at": "2026-11-30T19:27:27+08:00"
 }
