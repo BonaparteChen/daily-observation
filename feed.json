@@ -1,6 +1,12 @@
 {
   "items": [
     {
+      "title": "英伟达与 SpaceX 推出轨道 AI 计算系统",
+      "url": "https://www.aa.com.tr/en/americas/nvidia-spacex-unveil-ai-computing-system-for-orbital-data-centers/4144165",
+      "source": "Anadolu Agency",
+      "date": "2026-12-02"
+    },
+    {
       "title": "往返日本数次，这是我的东京购物地图",
       "url": "https://sspai.com/post/119848",
       "source": "少数派",
@@ -113,13 +119,7 @@
       "source": "GitHub",
       "title": "江山时序 Star 冲到 9,544",
       "url": "https://github.com/DeanChensj/jiangshan-map"
-    },
-    {
-      "date": "2026-11-29",
-      "source": "少数派",
-      "title": "故宫日历 2027 书画版约 100 元",
-      "url": "https://sspai.com/post/119264"
     }
   ],
-  "updated_at": "2026-12-02T01:27:27+08:00"
+  "updated_at": "2026-12-02T07:27:27+08:00"
 }
