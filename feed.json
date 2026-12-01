@@ -1,6 +1,12 @@
 {
   "items": [
     {
+      "title": "B站启动AI开源先锋计划，亿级流量扶持AI开发者与研究员",
+      "url": "https://news.pconline.com.cn/2186/21866279.html",
+      "source": "太平洋电脑网",
+      "date": "2026-12-01"
+    },
+    {
       "title": "1Password 后端系统遭入侵",
       "url": "https://www.cybersecuritydive.com/news/1password-hacker-breached-employee-github-account/875855/",
       "source": "Cybersecurity Dive",
@@ -113,13 +119,7 @@
       "source": "少数派",
       "title": "黑五 App 和服务优惠不容错过",
       "url": "https://sspai.com/post/119601"
-    },
-    {
-      "date": "2026-11-29",
-      "source": "少数派",
-      "title": "比亚迪折叠方向盘量产了",
-      "url": "https://sspai.com/post/119548"
     }
   ],
-  "updated_at": "2026-12-01T07:31:27+08:00"
+  "updated_at": "2026-12-01T13:27:27+08:00"
 }
