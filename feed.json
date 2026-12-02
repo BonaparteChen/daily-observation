@@ -1,6 +1,12 @@
 {
   "items": [
     {
+      "title": "影石 Ace Pro 3 能换镜头、能调光圈",
+      "url": "https://finance.sina.com.cn/tech/roll/2026-12-02/doc-inkasuis9457583.shtml",
+      "source": "新浪财经",
+      "date": "2026-12-02"
+    },
+    {
       "title": "英伟达与 SpaceX 推出轨道 AI 计算系统",
       "url": "https://www.aa.com.tr/en/americas/nvidia-spacex-unveil-ai-computing-system-for-orbital-data-centers/4144165",
       "source": "Anadolu Agency",
@@ -113,13 +119,7 @@
       "source": "量子位",
       "title": "中国电信开源昇腾训出的 285B 大模型",
       "url": "https://www.qbitai.com/2026/11/513535.html"
-    },
-    {
-      "date": "2026-11-29",
-      "source": "GitHub",
-      "title": "江山时序 Star 冲到 9,544",
-      "url": "https://github.com/DeanChensj/jiangshan-map"
     }
   ],
-  "updated_at": "2026-12-02T07:27:27+08:00"
+  "updated_at": "2026-12-02T13:27:27+08:00"
 }
