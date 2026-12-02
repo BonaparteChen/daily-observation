@@ -1,6 +1,12 @@
 {
   "items": [
     {
+      "title": "Cursor is now Grok Build",
+      "url": "https://grok.com/news/cursor-is-now-grok-build",
+      "source": "Grok",
+      "date": "2026-12-02"
+    },
+    {
       "title": "影石 Ace Pro 3 能换镜头、能调光圈",
       "url": "https://finance.sina.com.cn/tech/roll/2026-12-02/doc-inkasuis9457583.shtml",
       "source": "新浪财经",
@@ -113,13 +119,7 @@
       "source": "少数派",
       "title": "《时之笛》重制版登陆 NS2",
       "url": "https://sspai.com/post/119686"
-    },
-    {
-      "date": "2026-11-29",
-      "source": "量子位",
-      "title": "中国电信开源昇腾训出的 285B 大模型",
-      "url": "https://www.qbitai.com/2026/11/513535.html"
     }
   ],
-  "updated_at": "2026-12-02T13:27:27+08:00"
+  "updated_at": "2026-12-02T19:27:27+08:00"
 }
