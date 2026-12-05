@@ -1,11 +1,11 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="zh-CN" data-lang="zh">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!-- Bilingual build (Plan A): every text block exists twice — class "lz" (Chinese, verbatim original) and class "le" (English translation), as siblings. CSS keyed on <html data-lang="zh|en"> hides the inactive language; the header toggle flips data-lang, persists the choice in localStorage (key "qdaily-lang") and defaults to Chinese. JS-generated UI strings render from a zh/en table in the main script and re-render on the "qdaily-lang" event. Fonts are self-hosted (assets/fonts/). --><meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>每日观察 · Daily Observation</title>
 <meta name="description" content="每日观察新版：信源进动态，主编点单，两类成品上墙——深度思考长文与值得分享摘要。">
-<style>
+<link rel="stylesheet" href="assets/fonts/fonts.css"><style>
   :root{
     --coral:#ff5a4e; --teal:#0e9594; --sun:#ffc531; --pink:#ff8fb2; --sky:#57b8ff;
     --bg:#fff6e9; --surface:#fffdf7; --ink:#1d1a16; --muted:#6f675c;
@@ -186,6 +186,64 @@
 
   footer{margin-top:56px; border-top:3px solid var(--border); padding-top:18px; color:var(--muted); font-size:14.5px; position:relative; z-index:1}
   footer strong{color:var(--ink)}
+
+  /* ============================================================
+     Bilingual layer (full rollout, Plan A): paired .lz (Chinese,
+     verbatim) / .le (English) blocks; CSS keyed on <html data-lang>
+     hides the inactive language. Fonts are self-hosted — see
+     assets/fonts/fonts.css. Three font layers (Gunson 2026-12-05):
+     display = playful, body = readable, UI/meta = neutral.
+     ============================================================ */
+  html[data-lang="zh"] .le{display:none!important}
+  html[data-lang="en"] .lz{display:none!important}
+  .lang-toggle{display:flex; justify-content:flex-end; gap:0; margin:0 0 10px}
+  .lang-toggle button{font:inherit; font-weight:800; cursor:pointer; padding:4px 18px;
+    border:2.5px solid var(--border); background:var(--surface); color:var(--ink)}
+  .lang-toggle button:first-child{border-radius:999px 0 0 999px}
+  .lang-toggle button:last-child{border-radius:0 999px 999px 0; border-left:none}
+  .lang-toggle button[aria-pressed="true"]{background:var(--sun); box-shadow:2px 2px 0 rgba(29,26,22,.8)}
+  :root{
+    --fd-zh:"ZCOOL KuaiLe","PingFang SC","Microsoft YaHei",sans-serif;
+    --fd-en:"Fredoka","Nunito",system-ui,sans-serif;
+    --fb-zh:"Noto Serif SC","Songti SC","SimSun",serif;
+    --fb-en:"Newsreader",Georgia,serif;
+    --fu-zh:"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;
+    --fu-en:"Inter",system-ui,sans-serif;
+  }
+  /* base: paired text defaults to the UI layer */
+  body{font-family:var(--fu-zh)}
+  html[data-lang="en"] body{font-family:var(--fu-en)}
+  .lz{font-family:var(--fu-zh)}
+  .le{font-family:var(--fu-en)}
+  /* body layer: long-reading text */
+  .sec-note.lz,.ed-desc.lz,.summary.lz,.bot-grid p.lz,
+  dialog.pub .lz{font-family:var(--fb-zh)}
+  .sec-note.le,.ed-desc.le,.summary.le,.bot-grid p.le,
+  dialog.pub .le{font-family:var(--fb-en)}
+  dialog.pub .lz p,dialog.pub .lz li{font-size:18px;line-height:1.9}
+  dialog.pub .le p,dialog.pub .le li{font-size:18px;line-height:1.9}
+  dialog.pub .lz .src,dialog.pub .le .src{font-size:16px;line-height:1.65}
+  dialog.pub .lz .meta,dialog.pub .le .meta{font-size:14px;line-height:1.65}
+  /* display layer: titles, headings, stickers/badges, buttons */
+  h1.lz,h2.lz,h3.lz,h4.lz,.lz h1,.lz h2,.lz h3,.lz h4,
+  .kicker.lz,.tag.lz,.ed-role.lz,.lz .tag,
+  button .lz,.pill .lz,.stamp .lz,.ed-guide .lz{font-family:var(--fd-zh)}
+  h1.le,h2.le,h3.le,h4.le,.le h1,.le h2,.le h3,.le h4,
+  .kicker.le,.tag.le,.ed-role.le,.le .tag,
+  button .le,.pill .le,.stamp .le,.ed-guide .le{font-family:var(--fd-en)}
+  .en{font-family:var(--fd-en)}
+  html[data-lang="zh"] button,html[data-lang="zh"] .pill,html[data-lang="zh"] .feed-more,
+  html[data-lang="zh"] .ed-guide,html[data-lang="zh"] .wall a,html[data-lang="zh"] .pipe span{font-family:var(--fd-zh)}
+  html[data-lang="en"] button,html[data-lang="en"] .pill,html[data-lang="en"] .feed-more,
+  html[data-lang="en"] .ed-guide,html[data-lang="en"] .wall a,html[data-lang="en"] .pipe span{font-family:var(--fd-en)}
+  .feed .t{font-family:var(--fd-zh)}
+  /* UI / meta layer */
+  .pool-note.lz,.lz .src,.lz figcaption{font-family:var(--fu-zh)}
+  .pool-note.le,.le .src,.le figcaption{font-family:var(--fu-en)}
+  footer{font-family:var(--fu-zh)}
+  html[data-lang="en"] footer{font-family:var(--fu-en)}
+  html[data-lang="zh"] input,html[data-lang="zh"] label,html[data-lang="zh"] small{font-family:var(--fu-zh)}
+  html[data-lang="en"] input,html[data-lang="en"] label,html[data-lang="en"] small{font-family:var(--fu-en)}
 </style>
 </head>
 <body>
@@ -193,112 +251,127 @@
 
   <!-- 页眉 -->
   <header>
-    <div class="shape ring" style="top:26px; right:12px"></div>
+    <div class="lang-toggle" role="group" aria-label="Language / 语言"><button type="button" id="btn-zh" aria-pressed="true">中文</button><button type="button" id="btn-en" aria-pressed="false">EN</button></div><div class="shape ring" style="top:26px; right:12px"></div>
     <div class="shape cross" style="top:120px; right:90px"></div>
     <div class="shape semi" style="top:8px; right:150px"></div>
-    <span class="kicker">新版启程 · 2026-11-22</span>
-    <h1>每日<span class="wavy">观察</span></h1>
-    <div class="en">Daily Observation</div>
+    <span class="kicker lz">新版启程 · 2026-11-22</span>
+    <span class="kicker le">A new chapter · 2026-11-22</span>
+    <h1 class="lz">每日<span class="wavy">观察</span></h1>
+    <h1 class="le">Daily <span class="wavy">Observation</span></h1>
+    <div class="en lz">Daily Observation</div>
+  <div class="en le">每日观察</div>
   </header>
 
   <div class="zig"></div>
 
   <!-- ① 关于本站 · 三位主编 -->
   <section id="about">
-    <span class="tag coral">关于本站</span>
-    <h2>这家小站，住着三位主编</h2>
-    <p class="sec-note">本站的三个核心功能，各由一位主编负责——先认识一下他们，再往下逛。</p>
+    <span class="tag coral lz">关于本站</span>
+    <span class="tag coral le">About this site</span>
+    <h2 class="lz">这家小站，住着三位主编</h2>
+    <h2 class="le">This little site is home to three editors</h2>
+    <p class="sec-note lz">本站的三个核心功能，各由一位主编负责——先认识一下他们，再往下逛。</p>
+    <p class="sec-note le">The site’s three core functions are each looked after by one editor — meet them first, then browse on.</p>
     <div class="editors">
       <div class="card ed-card tilt-l">
-        <span class="ed-role teal">开源派 · 小报童</span>
-        <h3>开源新闻台</h3>
-        <svg class="ed-art" viewBox="0 0 220 150" role="img" aria-label="小报童机器人举着报纸">
+        <span class="ed-role teal lz">开源派 · 小报童</span>
+        <span class="ed-role teal le">Open Camp · Baotong the Newsboy</span>
+        <h3 class="lz">开源新闻台</h3>
+        <h3 class="le">The Open News Desk</h3>
+        <svg class="ed-art" viewbox="0 0 220 150" role="img" aria-label="小报童机器人举着报纸">
           <g fill="none" stroke="var(--teal)" stroke-width="3.5" stroke-linecap="round">
-            <path d="M28 62a16 16 0 0 1 0-22"/><path d="M40 70a24 24 0 0 1 0-38"/>
-            <path d="M192 62a16 16 0 0 0 0-22"/><path d="M180 70a24 24 0 0 0 0-38"/>
+            <path d="M28 62a16 16 0 0 1 0-22"></path><path d="M40 70a24 24 0 0 1 0-38"></path>
+            <path d="M192 62a16 16 0 0 0 0-22"></path><path d="M180 70a24 24 0 0 0 0-38"></path>
           </g>
-          <rect x="76" y="34" width="68" height="56" rx="16" fill="#7fc8bc" stroke="#1d1a16" stroke-width="3.5"/>
-          <path d="M72 38a38 20 0 0 1 76 0z" fill="#b07a3f" stroke="#1d1a16" stroke-width="3.5"/>
-          <rect x="64" y="34" width="92" height="8" rx="4" fill="#8a5a28" stroke="#1d1a16" stroke-width="3"/>
-          <line x1="88" y1="22" x2="82" y2="8" stroke="#1d1a16" stroke-width="3.5" stroke-linecap="round"/>
-          <line x1="132" y1="22" x2="138" y2="8" stroke="#1d1a16" stroke-width="3.5" stroke-linecap="round"/>
-          <circle cx="82" cy="7" r="4.5" fill="var(--sun)" stroke="#1d1a16" stroke-width="2.5"/>
-          <circle cx="138" cy="7" r="4.5" fill="var(--sun)" stroke="#1d1a16" stroke-width="2.5"/>
-          <circle cx="97" cy="60" r="5" fill="#1d1a16"/><circle cx="123" cy="60" r="5" fill="#1d1a16"/>
-          <path d="M101 74q9 7 18 0" fill="none" stroke="#1d1a16" stroke-width="3.5" stroke-linecap="round"/>
-          <circle cx="86" cy="70" r="4.5" fill="#f2a49c"/><circle cx="134" cy="70" r="4.5" fill="#f2a49c"/>
-          <path d="M40 96 L110 82 L180 96 L172 142 L110 132 L48 142 Z" fill="#fffdf6" stroke="#1d1a16" stroke-width="3.5" stroke-linejoin="round"/>
-          <line x1="110" y1="82" x2="110" y2="132" stroke="#1d1a16" stroke-width="2.5"/>
+          <rect x="76" y="34" width="68" height="56" rx="16" fill="#7fc8bc" stroke="#1d1a16" stroke-width="3.5"></rect>
+          <path d="M72 38a38 20 0 0 1 76 0z" fill="#b07a3f" stroke="#1d1a16" stroke-width="3.5"></path>
+          <rect x="64" y="34" width="92" height="8" rx="4" fill="#8a5a28" stroke="#1d1a16" stroke-width="3"></rect>
+          <line x1="88" y1="22" x2="82" y2="8" stroke="#1d1a16" stroke-width="3.5" stroke-linecap="round"></line>
+          <line x1="132" y1="22" x2="138" y2="8" stroke="#1d1a16" stroke-width="3.5" stroke-linecap="round"></line>
+          <circle cx="82" cy="7" r="4.5" fill="var(--sun)" stroke="#1d1a16" stroke-width="2.5"></circle>
+          <circle cx="138" cy="7" r="4.5" fill="var(--sun)" stroke="#1d1a16" stroke-width="2.5"></circle>
+          <circle cx="97" cy="60" r="5" fill="#1d1a16"></circle><circle cx="123" cy="60" r="5" fill="#1d1a16"></circle>
+          <path d="M101 74q9 7 18 0" fill="none" stroke="#1d1a16" stroke-width="3.5" stroke-linecap="round"></path>
+          <circle cx="86" cy="70" r="4.5" fill="#f2a49c"></circle><circle cx="134" cy="70" r="4.5" fill="#f2a49c"></circle>
+          <path d="M40 96 L110 82 L180 96 L172 142 L110 132 L48 142 Z" fill="#fffdf6" stroke="#1d1a16" stroke-width="3.5" stroke-linejoin="round"></path>
+          <line x1="110" y1="82" x2="110" y2="132" stroke="#1d1a16" stroke-width="2.5"></line>
           <g stroke="#b9b2a4" stroke-width="3" stroke-linecap="round">
-            <line x1="58" y1="104" x2="100" y2="98"/><line x1="58" y1="114" x2="100" y2="108"/><line x1="58" y1="124" x2="100" y2="118"/>
-            <line x1="120" y1="98" x2="162" y2="104"/><line x1="120" y1="118" x2="162" y2="124"/>
+            <line x1="58" y1="104" x2="100" y2="98"></line><line x1="58" y1="114" x2="100" y2="108"></line><line x1="58" y1="124" x2="100" y2="118"></line>
+            <line x1="120" y1="98" x2="162" y2="104"></line><line x1="120" y1="118" x2="162" y2="124"></line>
           </g>
-          <circle cx="141" cy="110" r="10" fill="#7fb6d9" stroke="#1d1a16" stroke-width="2.5"/>
-          <path d="M133 106q6-5 12 1 M135 116q7 4 13-1" fill="none" stroke="#3e7d4e" stroke-width="2.2" stroke-linecap="round"/>
+          <circle cx="141" cy="110" r="10" fill="#7fb6d9" stroke="#1d1a16" stroke-width="2.5"></circle>
+          <path d="M133 106q6-5 12 1 M135 116q7 4 13-1" fill="none" stroke="#3e7d4e" stroke-width="2.2" stroke-linecap="round"></path>
         </svg>
-        <p class="ed-desc">全网信源公开汇集，谁都能看，谁都能点单。</p>
-        <a class="ed-guide g-teal" href="#pool"><span class="arr">➜</span><span>这样用：下拉到点单台，在动态列表里挑信源</span></a>
+        <p class="ed-desc lz">全网信源公开汇集，谁都能看，谁都能点单。</p>
+        <p class="ed-desc le">Sources from across the web, gathered in the open — anyone can read them, anyone can place an order.</p>
+        <a class="ed-guide g-teal" href="#pool"><span class="arr">➜</span><span><span class="lz">这样用：下拉到点单台，在动态列表里挑信源</span><span class="le">How to use it: scroll down to the Order Desk and pick a source from the feed list.</span></span></a>
       </div>
       <div class="card ed-card">
-        <span class="ed-role sun">助读派 · 小结</span>
-        <h3>摘要辅助阅读</h3>
-        <svg class="ed-art" viewBox="0 0 220 150" role="img" aria-label="小结把长卷轴收成小卡片">
-          <path d="M52 118q58-26 116 0l-6 22H58z" fill="var(--sun)" stroke="#1d1a16" stroke-width="3.5" stroke-linejoin="round"/>
-          <circle cx="110" cy="66" r="38" fill="#ffd9b3" stroke="#1d1a16" stroke-width="3.5"/>
-          <path d="M72 62q-4-34 38-36 40 2 38 36-2-16-14-22-6 10-24 10-20 0-28-8-8 6-10 20z" fill="#6b4a2f" stroke="#1d1a16" stroke-width="3.5" stroke-linejoin="round"/>
-          <circle cx="95" cy="68" r="14" fill="rgba(255,255,255,.25)" stroke="#1d1a16" stroke-width="3.5"/>
-          <circle cx="126" cy="68" r="14" fill="rgba(255,255,255,.25)" stroke="#1d1a16" stroke-width="3.5"/>
-          <line x1="109" y1="68" x2="112" y2="68" stroke="#1d1a16" stroke-width="3.5"/>
-          <circle cx="95" cy="69" r="3.4" fill="#1d1a16"/><circle cx="126" cy="69" r="3.4" fill="#1d1a16"/>
-          <path d="M102 84q8 6 16 0" fill="none" stroke="#1d1a16" stroke-width="3.2" stroke-linecap="round"/>
-          <circle cx="80" cy="80" r="4.5" fill="#f2a49c"/><circle cx="140" cy="80" r="4.5" fill="#f2a49c"/>
+        <span class="ed-role sun lz">助读派 · 小结</span>
+        <span class="ed-role sun le">Reading-Aid Camp · Xiaojie the Summariser</span>
+        <h3 class="lz">摘要辅助阅读</h3>
+        <h3 class="le">Summary-Assisted Reading</h3>
+        <svg class="ed-art" viewbox="0 0 220 150" role="img" aria-label="小结把长卷轴收成小卡片">
+          <path d="M52 118q58-26 116 0l-6 22H58z" fill="var(--sun)" stroke="#1d1a16" stroke-width="3.5" stroke-linejoin="round"></path>
+          <circle cx="110" cy="66" r="38" fill="#ffd9b3" stroke="#1d1a16" stroke-width="3.5"></circle>
+          <path d="M72 62q-4-34 38-36 40 2 38 36-2-16-14-22-6 10-24 10-20 0-28-8-8 6-10 20z" fill="#6b4a2f" stroke="#1d1a16" stroke-width="3.5" stroke-linejoin="round"></path>
+          <circle cx="95" cy="68" r="14" fill="rgba(255,255,255,.25)" stroke="#1d1a16" stroke-width="3.5"></circle>
+          <circle cx="126" cy="68" r="14" fill="rgba(255,255,255,.25)" stroke="#1d1a16" stroke-width="3.5"></circle>
+          <line x1="109" y1="68" x2="112" y2="68" stroke="#1d1a16" stroke-width="3.5"></line>
+          <circle cx="95" cy="69" r="3.4" fill="#1d1a16"></circle><circle cx="126" cy="69" r="3.4" fill="#1d1a16"></circle>
+          <path d="M102 84q8 6 16 0" fill="none" stroke="#1d1a16" stroke-width="3.2" stroke-linecap="round"></path>
+          <circle cx="80" cy="80" r="4.5" fill="#f2a49c"></circle><circle cx="140" cy="80" r="4.5" fill="#f2a49c"></circle>
           <g transform="rotate(9 168 104)">
-            <rect x="140" y="80" width="56" height="46" rx="6" fill="#fffdf6" stroke="#1d1a16" stroke-width="3.2"/>
+            <rect x="140" y="80" width="56" height="46" rx="6" fill="#fffdf6" stroke="#1d1a16" stroke-width="3.2"></rect>
             <g stroke="#b9b2a4" stroke-width="3" stroke-linecap="round">
-              <line x1="149" y1="93" x2="187" y2="93"/><line x1="149" y1="103" x2="187" y2="103"/><line x1="149" y1="113" x2="176" y2="113"/>
+              <line x1="149" y1="93" x2="187" y2="93"></line><line x1="149" y1="103" x2="187" y2="103"></line><line x1="149" y1="113" x2="176" y2="113"></line>
             </g>
-            <circle cx="196" cy="80" r="5" fill="#e8ddc8" stroke="#1d1a16" stroke-width="2.6"/>
-            <circle cx="196" cy="126" r="5" fill="#e8ddc8" stroke="#1d1a16" stroke-width="2.6"/>
+            <circle cx="196" cy="80" r="5" fill="#e8ddc8" stroke="#1d1a16" stroke-width="2.6"></circle>
+            <circle cx="196" cy="126" r="5" fill="#e8ddc8" stroke="#1d1a16" stroke-width="2.6"></circle>
           </g>
-          <circle cx="178" cy="34" r="15" fill="var(--sun)" stroke="#1d1a16" stroke-width="3"/>
-          <path d="M170 34l6 6 11-12" fill="none" stroke="#1d1a16" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="178" cy="34" r="15" fill="var(--sun)" stroke="#1d1a16" stroke-width="3"></circle>
+          <path d="M170 34l6 6 11-12" fill="none" stroke="#1d1a16" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"></path>
         </svg>
-        <p class="ed-desc">长文先拆成大纲与一句话，让注意困难与阅读障碍也能轻松读懂。</p>
-        <a class="ed-guide g-sun" href="#share"><span class="arr">➜</span><span>这样用：点卡片的「看详情」，先看一句话再看大纲</span></a>
+        <p class="ed-desc lz">长文先拆成大纲与一句话，让注意困难与阅读障碍也能轻松读懂。</p>
+        <p class="ed-desc le">Long pieces are first broken down into an outline and a one-liner, so that readers with attention difficulties or reading difficulties can read with ease.</p>
+        <a class="ed-guide g-sun" href="#share"><span class="arr">➜</span><span><span class="lz">这样用：点卡片的「看详情」，先看一句话再看大纲</span><span class="le">How to use it: click “View details” on a card — read the one-liner first, then the outline.</span></span></a>
       </div>
       <div class="card ed-card tilt-r">
-        <span class="ed-role coral">深挖派 · 钻头君</span>
-        <h3>深挖值得思考</h3>
-        <svg class="ed-art" viewBox="0 0 220 150" role="img" aria-label="钻头君站在积木地球上探险">
+        <span class="ed-role coral lz">深挖派 · 钻头君</span>
+        <span class="ed-role coral le">Deep-Dive Camp · Mr Drill</span>
+        <h3 class="lz">深挖值得思考</h3>
+        <h3 class="le">Deep Dives into What’s Worth Thinking About</h3>
+        <svg class="ed-art" viewbox="0 0 220 150" role="img" aria-label="钻头君站在积木地球上探险">
           <g stroke="#1d1a16" stroke-width="3" stroke-linejoin="round">
-            <rect x="52" y="118" width="30" height="24" rx="4" fill="#e4572e"/>
-            <rect x="84" y="118" width="30" height="24" rx="4" fill="#f2b234"/>
-            <rect x="116" y="118" width="30" height="24" rx="4" fill="#2a9d8f"/>
-            <rect x="148" y="118" width="30" height="24" rx="4" fill="#7fb6d9"/>
-            <rect x="68" y="94" width="30" height="24" rx="4" fill="#2a9d8f"/>
-            <rect x="100" y="94" width="30" height="24" rx="4" fill="#e4572e"/>
-            <rect x="132" y="94" width="30" height="24" rx="4" fill="#f2b234"/>
+            <rect x="52" y="118" width="30" height="24" rx="4" fill="#e4572e"></rect>
+            <rect x="84" y="118" width="30" height="24" rx="4" fill="#f2b234"></rect>
+            <rect x="116" y="118" width="30" height="24" rx="4" fill="#2a9d8f"></rect>
+            <rect x="148" y="118" width="30" height="24" rx="4" fill="#7fb6d9"></rect>
+            <rect x="68" y="94" width="30" height="24" rx="4" fill="#2a9d8f"></rect>
+            <rect x="100" y="94" width="30" height="24" rx="4" fill="#e4572e"></rect>
+            <rect x="132" y="94" width="30" height="24" rx="4" fill="#f2b234"></rect>
           </g>
-          <circle cx="104" cy="52" r="27" fill="#ffd9b3" stroke="#1d1a16" stroke-width="3.5"/>
-          <path d="M74 50a30 24 0 0 1 60 0z" fill="#b07a3f" stroke="#1d1a16" stroke-width="3.5"/>
-          <rect x="68" y="46" width="72" height="8" rx="4" fill="#8a5a28" stroke="#1d1a16" stroke-width="3"/>
-          <circle cx="94" cy="34" r="7.5" fill="#bfe3ea" stroke="#1d1a16" stroke-width="2.8"/>
-          <circle cx="114" cy="34" r="7.5" fill="#bfe3ea" stroke="#1d1a16" stroke-width="2.8"/>
-          <circle cx="96" cy="54" r="3.2" fill="#1d1a16"/><circle cx="113" cy="54" r="3.2" fill="#1d1a16"/>
-          <path d="M98 65q6 5 12 0" fill="none" stroke="#1d1a16" stroke-width="3" stroke-linecap="round"/>
-          <circle cx="86" cy="61" r="4" fill="#f2a49c"/><circle cx="122" cy="61" r="4" fill="#f2a49c"/>
-          <path d="M84 78q20-8 40 0l4 18H80z" fill="#8a9a5b" stroke="#1d1a16" stroke-width="3.2" stroke-linejoin="round"/>
-          <circle cx="52" cy="66" r="13" fill="#bfe3ea" stroke="#1d1a16" stroke-width="3.2"/>
-          <line x1="62" y1="76" x2="80" y2="90" stroke="#1d1a16" stroke-width="4.5" stroke-linecap="round"/>
+          <circle cx="104" cy="52" r="27" fill="#ffd9b3" stroke="#1d1a16" stroke-width="3.5"></circle>
+          <path d="M74 50a30 24 0 0 1 60 0z" fill="#b07a3f" stroke="#1d1a16" stroke-width="3.5"></path>
+          <rect x="68" y="46" width="72" height="8" rx="4" fill="#8a5a28" stroke="#1d1a16" stroke-width="3"></rect>
+          <circle cx="94" cy="34" r="7.5" fill="#bfe3ea" stroke="#1d1a16" stroke-width="2.8"></circle>
+          <circle cx="114" cy="34" r="7.5" fill="#bfe3ea" stroke="#1d1a16" stroke-width="2.8"></circle>
+          <circle cx="96" cy="54" r="3.2" fill="#1d1a16"></circle><circle cx="113" cy="54" r="3.2" fill="#1d1a16"></circle>
+          <path d="M98 65q6 5 12 0" fill="none" stroke="#1d1a16" stroke-width="3" stroke-linecap="round"></path>
+          <circle cx="86" cy="61" r="4" fill="#f2a49c"></circle><circle cx="122" cy="61" r="4" fill="#f2a49c"></circle>
+          <path d="M84 78q20-8 40 0l4 18H80z" fill="#8a9a5b" stroke="#1d1a16" stroke-width="3.2" stroke-linejoin="round"></path>
+          <circle cx="52" cy="66" r="13" fill="#bfe3ea" stroke="#1d1a16" stroke-width="3.2"></circle>
+          <line x1="62" y1="76" x2="80" y2="90" stroke="#1d1a16" stroke-width="4.5" stroke-linecap="round"></line>
           <g transform="rotate(-18 160 84)">
-            <rect x="146" y="72" width="26" height="11" rx="4" fill="var(--sun)" stroke="#1d1a16" stroke-width="3"/>
-            <path d="M172 75l16 3-16 5z" fill="#c9ced6" stroke="#1d1a16" stroke-width="2.8" stroke-linejoin="round"/>
+            <rect x="146" y="72" width="26" height="11" rx="4" fill="var(--sun)" stroke="#1d1a16" stroke-width="3"></rect>
+            <path d="M172 75l16 3-16 5z" fill="#c9ced6" stroke="#1d1a16" stroke-width="2.8" stroke-linejoin="round"></path>
           </g>
-          <path d="M30 30l3 7 7 3-7 3-3 7-3-7-7-3 7-3z" fill="var(--sun)" stroke="#1d1a16" stroke-width="2.2" stroke-linejoin="round"/>
-          <circle cx="192" cy="26" r="4" fill="var(--coral)" stroke="#1d1a16" stroke-width="2.2"/>
+          <path d="M30 30l3 7 7 3-7 3-3 7-3-7-7-3 7-3z" fill="var(--sun)" stroke="#1d1a16" stroke-width="2.2" stroke-linejoin="round"></path>
+          <circle cx="192" cy="26" r="4" fill="var(--coral)" stroke="#1d1a16" stroke-width="2.2"></circle>
         </svg>
-        <p class="ed-desc">值得想的事往深里钻，换个新奇角度把世界重新拼装整理。</p>
-        <a class="ed-guide g-coral" href="#deep"><span class="arr">➜</span><span>这样用：点「看详情」读长文，也可在点单台点「深挖成长文」</span></a>
+        <p class="ed-desc lz">值得想的事往深里钻，换个新奇角度把世界重新拼装整理。</p>
+        <p class="ed-desc le">Things worth thinking about get drilled into, deeply — and the world gets reassembled and tidied up from a fresh, surprising angle.</p>
+        <a class="ed-guide g-coral" href="#deep"><span class="arr">➜</span><span><span class="lz">这样用：点「看详情」读长文，也可在点单台点「深挖成长文」</span><span class="le">How to use it: click “View details” to read the long piece, or choose “Turn into a long article” at the Order Desk.</span></span></a>
       </div>
     </div>
   </section>
@@ -308,19 +381,22 @@
   <!-- ② 信源墙 -->
   <section id="sources">
     <div class="shape ring2" style="top:-6px; right:26px"></div>
-    <span class="tag">订阅信源</span>
-    <h2>信源墙</h2>
-    <p class="sec-note">成品从这里来。以下是本站的订阅信源——动态先汇进主编的动态流，点单从这里开始。点标签直达信源：</p>
+    <span class="tag lz">订阅信源</span>
+    <span class="tag le">Feed sources</span>
+    <h2 class="lz">信源墙</h2>
+    <h2 class="le">The Source Wall</h2>
+    <p class="sec-note lz">成品从这里来。以下是本站的订阅信源——动态先汇进主编的动态流，点单从这里开始。点标签直达信源：</p>
+    <p class="sec-note le">This is where finished pieces come from. These are the site’s feed sources — items flow into the editors’ feed first, and ordering starts here. Click a label to go straight to the source:</p>
     <div class="wall">
-      <a class="c1" href="https://sspai.com" target="_blank" rel="noopener">少数派<small>订阅信源 · 派早报 / 新玩意</small></a>
-      <a class="c2" href="https://www.smzdm.com" target="_blank" rel="noopener">什么值得买<small>订阅信源 · 好价与选购</small></a>
-      <a class="c3" href="https://search.bilibili.com/all?keyword=%E9%A9%AC%E7%9D%A3%E5%B7%A5" target="_blank" rel="noopener">马督工（B站）<small>订阅信源 · 《睡前消息》</small></a>
-      <a href="https://search.bilibili.com/all?keyword=%E5%B0%8F%E7%8E%8BAlbert" target="_blank" rel="noopener">小王Albert（B站）<small>订阅信源 · 国际与时政观察</small></a>
-      <a class="c1" href="https://search.bilibili.com/all?keyword=Git%E6%BA%90%E5%AE%9D" target="_blank" rel="noopener">Git源宝（B站）<small>订阅信源 · AI 科技解析</small></a>
-      <a class="c2" href="https://search.bilibili.com/all?keyword=%E5%83%8F%E7%B4%A0%E8%8C%83" target="_blank" rel="noopener">像素范（B站）<small>订阅信源 · AI 话题</small></a>
-      <a href="https://search.bilibili.com/all?keyword=%E5%8D%A1%E6%99%AE%E8%BF%AA%E5%A7%86" target="_blank" rel="noopener">卡普迪姆（B站）<small>订阅信源 · AI 话题</small></a>
-      <a class="c3" href="https://search.bilibili.com/all?keyword=%E6%99%93%E8%88%9F%E6%8A%A5%E5%91%8A" target="_blank" rel="noopener">晓舟报告（B站）<small>订阅信源 · AI 与科技</small></a>
-      <a class="c1" href="https://search.bilibili.com/all?keyword=AI%E6%8A%80%E5%B7%A7%20%E5%B7%A5%E5%85%B7%E6%95%99%E7%A8%8B" target="_blank" rel="noopener">B站 AI 技巧 / 工具教程<small>订阅信源 · 教程类视频</small></a>
+      <a class="c1" href="https://sspai.com" target="_blank" rel="noopener"><span class="lz">少数派<small>订阅信源 · 派早报 / 新玩意</small></span><span class="le">SSPai<small>Feed source · Morning Post / New Finds</small></span></a>
+      <a class="c2" href="https://www.smzdm.com" target="_blank" rel="noopener"><span class="lz">什么值得买<small>订阅信源 · 好价与选购</small></span><span class="le">SMZDM (What’s Worth Buying)<small>Feed source · Good prices &amp; buying guides</small></span></a>
+      <a class="c3" href="https://search.bilibili.com/all?keyword=%E9%A9%AC%E7%9D%A3%E5%B7%A5" target="_blank" rel="noopener"><span class="lz">马督工（B站）<small>订阅信源 · 《睡前消息》</small></span><span class="le">Ma Dugong (Bilibili)<small>Feed source · Bedtime News</small></span></a>
+      <a href="https://search.bilibili.com/all?keyword=%E5%B0%8F%E7%8E%8BAlbert" target="_blank" rel="noopener"><span class="lz">小王Albert（B站）<small>订阅信源 · 国际与时政观察</small></span><span class="le">Xiaowang Albert (Bilibili)<small>Feed source · International &amp; current-affairs observation</small></span></a>
+      <a class="c1" href="https://search.bilibili.com/all?keyword=Git%E6%BA%90%E5%AE%9D" target="_blank" rel="noopener"><span class="lz">Git源宝（B站）<small>订阅信源 · AI 科技解析</small></span><span class="le">Git Yuanbao (Bilibili)<small>Feed source · AI &amp; tech explained</small></span></a>
+      <a class="c2" href="https://search.bilibili.com/all?keyword=%E5%83%8F%E7%B4%A0%E8%8C%83" target="_blank" rel="noopener"><span class="lz">像素范（B站）<small>订阅信源 · AI 话题</small></span><span class="le">Xiangsu Fan (Bilibili)<small>Feed source · AI topics</small></span></a>
+      <a href="https://search.bilibili.com/all?keyword=%E5%8D%A1%E6%99%AE%E8%BF%AA%E5%A7%86" target="_blank" rel="noopener"><span class="lz">卡普迪姆（B站）<small>订阅信源 · AI 话题</small></span><span class="le">Capudim (Bilibili)<small>Feed source · AI topics</small></span></a>
+      <a class="c3" href="https://search.bilibili.com/all?keyword=%E6%99%93%E8%88%9F%E6%8A%A5%E5%91%8A" target="_blank" rel="noopener"><span class="lz">晓舟报告（B站）<small>订阅信源 · AI 与科技</small></span><span class="le">Xiaozhou Report (Bilibili)<small>Feed source · AI &amp; technology</small></span></a>
+      <a class="c1" href="https://search.bilibili.com/all?keyword=AI%E6%8A%80%E5%B7%A7%20%E5%B7%A5%E5%85%B7%E6%95%99%E7%A8%8B" target="_blank" rel="noopener"><span class="lz">B站 AI 技巧 / 工具教程<small>订阅信源 · 教程类视频</small></span><span class="le">Bilibili AI tips / tool tutorials<small>Feed source · Tutorial videos</small></span></a>
     </div>
   </section>
 
@@ -328,46 +404,57 @@
 
   <!-- ③ 值得分享 -->
   <section id="share">
-    <span class="tag">值得分享</span>
-    <h2>值得分享</h2>
-    <p class="sec-note">轻量成品区：值得转的内容做成摘要卡片——结构大纲 + 给读者的想法与建议 + 原文链接，扫一眼就知道值不值得点原文。</p>
+    <span class="tag lz">值得分享</span>
+    <span class="tag le">Worth Sharing</span>
+    <h2 class="lz">值得分享</h2>
+    <h2 class="le">Worth Sharing</h2>
+    <p class="sec-note lz">轻量成品区：值得转的内容做成摘要卡片——结构大纲 + 给读者的想法与建议 + 原文链接，扫一眼就知道值不值得点原文。</p>
+    <p class="sec-note le">The light section: content worth passing on, made into summary cards — a structured outline + ideas and suggestions for readers + a link to the original, so one glance tells you whether the original is worth opening.</p>
     <!-- 发布摘要时，在 #shareCards 添加紧凑卡，另按下方示例添加静态全文弹窗。 -->
     <div id="shareCards" class="pub-grid">
       <article class="card pub pub-compact">
-        <h3>敢学、愿意学、会学：一条让 AI 陪你把学习走完的演示流程</h3>
-        <p class="summary"><strong>一句话摘要：</strong>这条 4 分 53 秒的视频重点不在发布新功能，而在演示一条可复用的做法：方向自己定，需求让 AI 反问清楚，再用豆包工作生成一个能摸底、排路径、出题、盯进度的学习网页，最后把整条流程固化成可反复调用的 skill。</p>
+        <h3 class="lz">敢学、愿意学、会学：一条让 AI 陪你把学习走完的演示流程</h3>
+        <h3 class="le">Dare to Learn, Be Willing to Learn, Know How to Learn: A Demo Workflow for Letting AI Walk the Whole Learning Journey With You</h3>
+        <p class="summary lz"><strong>一句话摘要：</strong>这条 4 分 53 秒的视频重点不在发布新功能，而在演示一条可复用的做法：方向自己定，需求让 AI 反问清楚，再用豆包工作生成一个能摸底、排路径、出题、盯进度的学习网页，最后把整条流程固化成可反复调用的 skill。</p>
+        <p class="summary le"><strong>One-line summary:</strong> This 4-minute-53-second video is not really about launching a new feature; it demonstrates a reusable method — you set the direction yourself, let the AI ask questions back until the need is clear, then use Doubao Work to generate a study page that can assess your level, lay out a path, set exercises and track your progress — and finally freeze the whole workflow into a skill you can call on again and again.</p>
         <div class="acts">
-          <button type="button" class="b-detail" data-dialog="shareDetail2" aria-haspopup="dialog">看详情</button>
-          <a class="pill" href="https://www.bilibili.com/video/BV1AFyYztEQA/" target="_blank" rel="noopener">原文</a>
+          <button type="button" class="b-detail" data-dialog="shareDetail2" aria-haspopup="dialog"><span class="lz">看详情</span><span class="le">View details</span></button>
+          <a class="pill" href="https://www.bilibili.com/video/BV1AFyYztEQA/" target="_blank" rel="noopener"><span class="lz">原文</span><span class="le">Original</span></a>
         </div>
       </article>
       <article class="card pub pub-compact">
-        <h3>一条「普通人学 AI」的路径：方法三步，卡点却在梯子和账单上</h3>
-        <p class="summary"><strong>一句话摘要：</strong>17 分钟里他主要不是演示功能，而是给一套三段式口径——方向自己定、状态让 AI 问出来、资料交给工具去搜，收工前把产物存进本地笔记；门槛被他放在安装与网络环境上（自称「80% 卡在网络环境」），评论区则改写得具体：卡在梯子、境外支付和 token 账单。</p>
+        <h3 class="lz">一条「普通人学 AI」的路径：方法三步，卡点却在梯子和账单上</h3>
+        <h3 class="le">A Path for “Ordinary People Learning AI”: Three Method Steps — but the Sticking Points Are the Ladder and the Bill</h3>
+        <p class="summary lz"><strong>一句话摘要：</strong>17 分钟里他主要不是演示功能，而是给一套三段式口径——方向自己定、状态让 AI 问出来、资料交给工具去搜，收工前把产物存进本地笔记；门槛被他放在安装与网络环境上（自称「80% 卡在网络环境」），评论区则改写得具体：卡在梯子、境外支付和 token 账单。</p>
+        <p class="summary le"><strong>One-line summary:</strong> In 17 minutes he is not mainly demonstrating features; he offers a three-part formula — set the direction yourself, let the AI draw out your current state by questioning, and hand the material-hunting to tools, saving the output into local notes before wrapping up. He puts the threshold at installation and the network environment (claiming “80% get stuck on the network environment”), while the comments section rewrites that more concretely: people get stuck on the ladder (梯子 — a tool for getting over the firewall), on overseas payment, and on token bills.</p>
         <div class="acts">
-          <button type="button" class="b-detail" data-dialog="shareDetail3" aria-haspopup="dialog">看详情</button>
-          <a class="pill" href="https://www.bilibili.com/video/BV1SxnW6NEgp/" target="_blank" rel="noopener">原文</a>
+          <button type="button" class="b-detail" data-dialog="shareDetail3" aria-haspopup="dialog"><span class="lz">看详情</span><span class="le">View details</span></button>
+          <a class="pill" href="https://www.bilibili.com/video/BV1SxnW6NEgp/" target="_blank" rel="noopener"><span class="lz">原文</span><span class="le">Original</span></a>
         </div>
       </article>
       <article class="card pub pub-compact">
-        <h3>55 分钟把 AI 黑话拆回原样：这套 13 期入门课，真正教的是判断而不是工具</h3>
-        <p class="summary"><strong>一句话摘要：</strong>B 站 UP 主卡普迪姆把第一季 13 期拼成 55 分钟总集篇，从提示词讲到 Agent 成本，核心是分清「程序」与「模型」两种工具、再把 AI 当能力放大器——学 AI 的落点不是追新名词，而是保持好奇、自己拍板。</p>
+        <h3 class="lz">55 分钟把 AI 黑话拆回原样：这套 13 期入门课，真正教的是判断而不是工具</h3>
+        <h3 class="le">55 Minutes That Take AI Jargon Apart and Put It Back Plainly: What This 13-Episode Beginner Course Really Teaches Is Judgement, Not Tools</h3>
+        <p class="summary lz"><strong>一句话摘要：</strong>B 站 UP 主卡普迪姆把第一季 13 期拼成 55 分钟总集篇，从提示词讲到 Agent 成本，核心是分清「程序」与「模型」两种工具、再把 AI 当能力放大器——学 AI 的落点不是追新名词，而是保持好奇、自己拍板。</p>
+        <p class="summary le"><strong>One-line summary:</strong> Bilibili creator 卡普迪姆 (Capudim) stitches the 13 episodes of Season 1 into a 55-minute compilation, running from prompts to the cost of Agents; the core is telling two kinds of tools apart — “programs” and “models” — and then treating AI as an amplifier of ability: the point of learning AI is not chasing new buzzwords, but staying curious and making the final call yourself.</p>
         <div class="acts">
-          <button type="button" class="b-detail" data-dialog="shareDetail5" aria-haspopup="dialog">看详情</button>
-          <a class="pill" href="https://www.bilibili.com/video/BV1VZWc6dECG/" target="_blank" rel="noopener">原文</a>
+          <button type="button" class="b-detail" data-dialog="shareDetail5" aria-haspopup="dialog"><span class="lz">看详情</span><span class="le">View details</span></button>
+          <a class="pill" href="https://www.bilibili.com/video/BV1VZWc6dECG/" target="_blank" rel="noopener"><span class="lz">原文</span><span class="le">Original</span></a>
         </div>
       </article>
       <article class="card pub pub-compact">
-        <h3>换 AI 不丢上下文：3 类本地记忆文档怎么搭</h3>
-        <p class="summary"><strong>一句话摘要：</strong>如果你正用 Claude、Codex、Gemini 或 WorkBuddy，又怕换工具后要重新交代自己是谁、任务做到哪，这支视频讲的是把背景、进度和文件夹规则写成 3 类本地纯文本，让不同 AI 开工前先读同一套材料；不过标题和口播称“6 个 AI 工具”，实际只点名 4 个。</p>
+        <h3 class="lz">换 AI 不丢上下文：3 类本地记忆文档怎么搭</h3>
+        <h3 class="le">Switch AIs Without Losing Context: How to Build 3 Kinds of Local Memory Documents</h3>
+        <p class="summary lz"><strong>一句话摘要：</strong>如果你正用 Claude、Codex、Gemini 或 WorkBuddy，又怕换工具后要重新交代自己是谁、任务做到哪，这支视频讲的是把背景、进度和文件夹规则写成 3 类本地纯文本，让不同 AI 开工前先读同一套材料；不过标题和口播称“6 个 AI 工具”，实际只点名 4 个。</p>
+        <p class="summary le"><strong>One-line summary:</strong> If you use Claude, Codex, Gemini or WorkBuddy and dread having to re-explain who you are and where a task stands every time you switch tools, this video is about writing your background, your progress and your folder rules into 3 kinds of local plain-text documents, so that different AIs read the same set of materials before they start work; note, though, that the title and narration claim â6 AI toolsâ while only 4 are actually named.</p>
         <div class="acts">
-          <button type="button" class="b-detail" data-dialog="shareDetail11" aria-haspopup="dialog">看详情</button>
-          <a class="pill" href="https://www.bilibili.com/video/BV1TTyrzdEcF/" target="_blank" rel="noopener">原文</a>
+          <button type="button" class="b-detail" data-dialog="shareDetail11" aria-haspopup="dialog"><span class="lz">看详情</span><span class="le">View details</span></button>
+          <a class="pill" href="https://www.bilibili.com/video/BV1TTyrzdEcF/" target="_blank" rel="noopener"><span class="lz">原文</span><span class="le">Original</span></a>
         </div>
       </article>
     </div>
     <dialog class="modal detail pub" id="shareDetail2" aria-labelledby="shareDetailTitle2">
-      <div class="detail-head">
+      <div class="lz"><div class="detail-head">
         <h3 id="shareDetailTitle2">敢学、愿意学、会学：一条让 AI 陪你把学习走完的演示流程</h3>
         <button type="button" class="pill" data-close autofocus>关闭</button>
       </div>
@@ -392,9 +479,34 @@
         <li><strong>对「商单」质疑保持清醒。</strong>UP 主为机构认证账号，评论区有多条留言质疑本片是商单，截至采集未见 UP 主回应，此事未证实；把视频当流程参考即可，别当独立评测。</li>
       </ul>
       <p class="src">原文：B 站视频《敢学愿意学会学，我用豆包工作练了一遍》（UP 主「像素范」，2026-11-21）<br><a href="https://www.bilibili.com/video/BV1AFyYztEQA/" target="_blank" rel="noopener">https://www.bilibili.com/video/BV1AFyYztEQA/</a></p>
-    </dialog>
+    </div><div class="le"><div class="detail-head">
+<h3>Dare to Learn, Be Willing to Learn, Know How to Learn: A Demo Workflow for Letting AI Walk the Whole Learning Journey With You</h3>
+<button type="button" class="pill" data-close>Close</button>
+</div>
+<span class="tag">Summary · Order #2</span>
+<p><strong>One-line summary:</strong> This 4-minute-53-second video is not really about launching a new feature; it demonstrates a reusable method — you set the direction yourself, let the AI ask questions back until the need is clear, then use Doubao Work to generate a study page that can assess your level, lay out a path, set exercises and track your progress — and finally freeze the whole workflow into a skill you can call on again and again.</p>
+<h4>Key points</h4>
+<ul>
+<li><strong>Opening</strong>: What gets people stuck is usually not “what to learn” but “to what level”; the creator uses Doubao to build a study page that takes apart “how AI should be used.”</li>
+<li><strong>Form of the result</strong>: an assess–route–practise–feedback loop; the roadmap marks status in colour (green = learned, grey = untouched, yellow = in progress), and clicking a node re-teaches the point, sets questions and updates progress automatically.</li>
+<li><strong>Method</strong>: first let Doubao draft the prompt for you (state the need clearly, then have it “give me a prompt based on this need”), and add preset skills such as “app generation / visualisation” to generate the page.</li>
+<li><strong>Methodology</strong>: the AI is the executor, not the direction-setter — don’t say “make me a comprehensive website to assist learning”; when the need is vague, let the AI ask three or four questions back, then let it research the implementation path. Doubao can switch among several third-party large models.</li>
+<li><strong>The second work</strong>: from “learning knowledge” to “learning towards a job” — a visualisation of the job chain (task chain, job content, outputs, skills needed), with skill points flowing back into the study page, and finally the whole workflow frozen into a skill for reuse.</li>
+<li><strong>Continuity across devices</strong>: phone and computer on the same account; a task half-finished on the computer can be checked on the phone and given extra instructions while the computer keeps executing.</li>
+</ul>
+<h4>Ideas and suggestions for readers</h4>
+<ul>
+<li><strong>Set the direction first, then let the AI start.</strong> Keep “what to do, and to what level” in your own hands; the AI handles the breakdown and the execution.</li>
+<li><strong>When the need is vague, let the AI ask you questions.</strong> Having it ask three or four questions to pin down the goal is more practical than squeezing out a prompt by force.</li>
+<li><strong>Freeze repeated workflows into a skill.</strong> The second time you do the same kind of task, you don’t have to describe the need from zero all over again.</li>
+<li><strong>A demo is not a hands-on test; check the finished product yourself.</strong> Commenters have reported generated pages where the title and the body text don’t match; treat it as a tool for “quickly producing a first draft.”</li>
+<li><strong>Confirm the boundaries before using it.</strong> Doubao Work’s standalone client currently supports desktop only, with additional entry points inside the Doubao client and inside Feishu (Feishu requires V7.75 or above); the team subscription is officially priced at ¥166/seat/month (¥1,988/seat/year in total on annual billing), including 2,000 points/seat/month, and AI usage packages can be bought on top.</li>
+<li><strong>Stay clear-headed about “sponsored content” suspicions.</strong> The creator is an institution-verified account; several comments in the comments section question whether the video is a 商单 (a paid placement); as of collection, the creator had not responded, and the matter is unverified. Treat the video as a workflow reference, not as an independent review.</li>
+</ul>
+<p class="src">Original: Bilibili video 《敢学愿意学会学，我用豆包工作练了一遍》 (“Dare to learn, be willing to learn, know how to learn — I ran through it once with Doubao Work”) (creator “像素范”, 2026-11-21)<br><a href="https://www.bilibili.com/video/BV1AFyYztEQA/" target="_blank" rel="noopener">https://www.bilibili.com/video/BV1AFyYztEQA/</a></p>
+</div></dialog>
     <dialog class="modal detail pub" id="shareDetail3" aria-labelledby="shareDetailTitle3">
-      <div class="detail-head">
+      <div class="lz"><div class="detail-head">
         <h3 id="shareDetailTitle3">一条「普通人学 AI」的路径：方法三步，卡点却在梯子和账单上</h3>
         <button type="button" class="pill" data-close autofocus>关闭</button>
       </div>
@@ -421,9 +533,36 @@
         <li><strong>把「学不会」拆成「没环境」和「没方法」。</strong>普华永道调研显示，中国内地员工中传统型员工占比仍在四成以上，且面临技能与认知双重落差；韩国经济人协会对 200 家营收千强企业的调查中，68% 认为新人只需基础实务级，而 55% 求职者认为须达高阶——企业要的没那么高，先补环境与方法。</li>
       </ul>
       <p class="src">原文：B 站视频《普通人学会AI的完整路径：定方向、测状态、找资料》（UP 主「像素范」，2026-10-23）<br><a href="https://www.bilibili.com/video/BV1SxnW6NEgp/" target="_blank" rel="noopener">https://www.bilibili.com/video/BV1SxnW6NEgp/</a></p>
-    </dialog>
+    </div><div class="le"><div class="detail-head">
+<h3>A Path for “Ordinary People Learning AI”: Three Method Steps — but the Sticking Points Are the Ladder and the Bill</h3>
+<button type="button" class="pill" data-close>Close</button>
+</div>
+<span class="tag">Summary · Order #3</span>
+<p><strong>One-line summary:</strong> In 17 minutes he is not mainly demonstrating features; he offers a three-part formula — set the direction yourself, let the AI draw out your current state by questioning, and hand the material-hunting to tools, saving the output into local notes before wrapping up. He puts the threshold at installation and the network environment (claiming “80% get stuck on the network environment”), while the comments section rewrites that more concretely: people get stuck on the ladder (梯子 — a tool for getting over the firewall), on overseas payment, and on token bills.</p>
+<h4>Key points</h4>
+<ul>
+<li><strong>The opening deals with “I don’t deserve to learn”</strong>: the starting impulse is “AI is made for ordinary people to use”; the threshold has only three rungs — being able to type, being able to install software, and being able to say clearly what you want.</li>
+<li><strong>The tool chain</strong>: domestic desktop apps (WorkBuddy, Doubao Desktop, GLM and the like) as the entry point, Hermes as the shell, and Grok Bot recommended among foreign models (the name is spelled inconsistently in the spoken transcript, and the actual product name has not been verified); installing Hermes requires connecting to GitHub, and “80% of places get stuck on the network environment.”</li>
+<li><strong>Prompts and a schedule you can copy</strong>: taking “switching to a new-media operations job” as the example — have the AI scrape the requirements of 100 job postings, with a résumé and portfolio as the deliverables; the level-check is fixed at “five rounds, four questions per round,” with a 20–30 minute quiz after each segment; on day 10, ask “how far am I from the job,” then do an audio mock interview.</li>
+<li><strong>“Testing your state” is the step that can’t be skipped</strong>: setting a direction is “without a direction there are no criteria for judgement”; testing your state relies on the AI asking questions and setting problems, one question at a time. Wording in the video such as “笨蛋教程” (“tutorial for idiots”) and “下等人” (“lower-class people”) has already sparked controversy in the comments (some commenters explicitly accept “idiot” but object to “lower-class people”); this summary draws no conclusion from them.</li>
+<li><strong>Materials must land in local notes</strong>: hand the searching to background tools; what he “most recommends, without rival” is Obsidian, valued for local storage and the ability to connect over MCP (Model Context Protocol — a standard way for AI tools to plug into other software); every day before shutting down, have the AI write what you learned, your mistakes and tomorrow’s plan into the notes, so that even if you change models it can keep teaching from where you left off.</li>
+<li><strong>“Dirty tricks” for self-drive</strong>: deposits, public pledges, deleting files, even putting private photos and accounts up as collateral and letting another AI change the password — the video does not discuss the risks. Editor’s note: not recommended.</li>
+<li><strong>The example of Da Bing</strong>: as retold by the creator (who himself says “I don’t know if it’s true”), a friend started from a 2011-era old Apple laptop and, after two evenings, could use multi-agent division of labour and make songs with Suno; but the creator immediately qualifies that this friend “is not an ordinary person” — editor’s observation: the whole video has no failure sample, and this tension is not developed further in it.</li>
+</ul>
+<h4>Ideas and suggestions for readers</h4>
+<ul>
+<li><strong>Write down clearly what you have to deliver before opening any tool.</strong> Every demonstration in the video starts from a checkable output — a résumé, a portfolio, “how far am I from the job”; once the goal becomes a deliverable, criteria exist.</li>
+<li><strong>Make “testing your state” a hard step in the process, but don’t trust self-assessment.</strong> Five rounds of questions, four per round, problems set one by one; in AISA’s hands-on assessment of nearly 3,400 people, the average score was only 46/100, and 75% of people overrated themselves.</li>
+<li><strong>Work out the “entry fee” before choosing a route.</strong> The highly-liked consensus in the comments is that the threshold is a stable network environment; the Grok Bot viewers mention (name unverified) costs US$30/month and needs overseas payment; some people get stuck on API keys and overseas payment, while others got a study plan running without paying anything, or on ¥10 — test-run first, pay later.</li>
+<li><strong>“Lower-class people” and “idiot” are rhetoric, not verdicts.</strong> A highly-liked long comment gives the example of a delivery rider who had never seen a laptop: not stupid — his environment never gave him the chance. Editorial judgement: this is goading rhetoric; it explains nothing about learning ability.</li>
+<li><strong>Keep your accumulation somewhere you can take with you.</strong> Every day before shutting down, write what you learned, your mistakes and tomorrow’s plan into local notes; tools change, notes don’t.</li>
+<li><strong>Budget on a subscription basis.</strong> One viewer used up 40% of a quota in two days; self-discipline devices of the “photos and accounts as collateral” kind carry risks far outweighing the benefits — don’t copy them.</li>
+<li><strong>Split “I can’t learn it” into “no environment” and “no method.”</strong> PwC research shows that traditional employees still make up over 40% of mainland China’s workforce and face a double gap in skills and awareness; in a survey by the Korea Economic Association of 200 companies among the top thousand by revenue, 68% thought new hires only needed basic, practical-level skills, while 55% of jobseekers thought they needed to reach an advanced level — employers ask for less than people think; fix the environment and the method first.</li>
+</ul>
+<p class="src">Original: Bilibili video 《普通人学会AI的完整路径：定方向、测状态、找资料》 (“The complete path for ordinary people to learn AI: set a direction, test your state, find materials”) (creator “像素范”, 2026-10-23)<br><a href="https://www.bilibili.com/video/BV1SxnW6NEgp/" target="_blank" rel="noopener">https://www.bilibili.com/video/BV1SxnW6NEgp/</a></p>
+</div></dialog>
     <dialog class="modal detail pub" id="shareDetail5" aria-labelledby="shareDetailTitle5">
-      <div class="detail-head">
+      <div class="lz"><div class="detail-head">
         <h3 id="shareDetailTitle5">55 分钟把 AI 黑话拆回原样：这套 13 期入门课，真正教的是判断而不是工具</h3>
         <button type="button" class="pill" data-close autofocus>关闭</button>
       </div>
@@ -450,9 +589,36 @@
       </ul>
       <p>两处未核实与一处缺口（非建议，仅供核对）：片中引述的《我不得不把才华埋葬在昨天》作者身份、片中称陶哲轩在 2026 年国际数学家大会的演讲内容，本刊均未做独立核验（未核实，不当作事实引用）；全片只在讲中转站时提了一句数据隐私，没系统讨论合规与企业内使用边界。</p>
       <p class="src">原文：B 站视频《【Re:从零开始的AI学习】第一季总集篇｜从入门到用好 AI》（UP 主「卡普迪姆」，2026-10-13）<br><a href="https://www.bilibili.com/video/BV1VZWc6dECG/" target="_blank" rel="noopener">https://www.bilibili.com/video/BV1VZWc6dECG/</a></p>
-    </dialog>
+    </div><div class="le"><div class="detail-head">
+<h3>55 Minutes That Take AI Jargon Apart and Put It Back Plainly: What This 13-Episode Beginner Course Really Teaches Is Judgement, Not Tools</h3>
+<button type="button" class="pill" data-close>Close</button>
+</div>
+<span class="tag">Summary · Order #5</span>
+<p><strong>One-line summary:</strong> Bilibili creator 卡普迪姆 (Capudim) stitches the 13 episodes of Season 1 into a 55-minute compilation, running from prompts to the cost of Agents; the core is telling two kinds of tools apart — “programs” and “models” — and then treating AI as an amplifier of ability: the point of learning AI is not chasing new buzzwords, but staying curious and making the final call yourself.</p>
+<p>What this video is: from 1 August to 23 September 2026, 卡普迪姆 finished the 13 episodes of Season 1 (2–7 minutes each), and on 13 October stitched them into a 54:57 compilation whose description calls it “all 13 episodes of Season 1, complete and joined together” and gives a 14-part timestamped table of contents. The 13 episodes’ running times add up to 3,305 seconds, the compilation to 3,297 seconds — a difference of 8 seconds, which supports the judgement “joined end to end, with no substantial re-editing” (metadata cannot prove whether the introductions were re-recorded, so this summary does not write “confirmed unre-edited”). The creator calls himself “爱因”; throughout, he uses characters and memes from <em>MyGO!!!!!</em> as examples; the most-liked comment (2,217 likes) is “finished it — now I want to catch up on MyGO.” A note on sources: the speech was transcribed with this publication’s own ASR (automatic speech recognition) run, not official subtitles, and proper names are often misrecognised (for instance, a free model’s name is transcribed as “混缘3 / 混源3 / 會員3”, suspected to be 混元 3 — Hunyuan 3 — and unverified); quotations follow the general sense, with timecodes marked for key conclusions.</p>
+<h4>Key points</h4>
+<ul>
+<li><strong>Stage one · Why go over it all again (00:00–03:38)</strong>: first he takes aim at titles like “learn AI in a week” and “ahead of 99%” and at a screen full of jargon — “I flipped through it all night, and not one word told me what it actually is.” Three years of change compressed into one line: in 2022, spending ¥100 to buy a ChatGPT account; by the end of July 2026, the video says, DeepSeek released the official V4 Flash — “intelligence has become cheap.” Two popular claims are taken apart: AI can’t eliminate you (it is right there in your phone), and it can’t kick you aside either (it doesn’t know what you want); the car-washing counterexample shows that only asking and answering, one question at a time, uses only its dumbest side. The method: take the nouns apart one by one and put them back as what they originally are — neither mythologise nor dismiss.</li>
+<li><strong>Stage two · Prompts and a definition of “learning AI” (03:38–09:50)</strong>: a prompt is not a magic spell; it is a work specification written for the AI, and images and code count as prompts too. Specificity decides success or failure (“bring a bag of crisps” gets you the matcha flavour back; write down the shelf level, the flavour and the second bag at half price, and it won’t go wrong). The method he uses every day is two windows: one does the work, one acts as a “prompt coach”; when the working window answers wrongly, ask it “why did you misunderstand me just now,” and throw the reason to the coach to rewrite. The definition of “learning AI” comes at 08:57: it has nothing to do with specific technology — what is to be learned is two modes of thinking, staying curious and daring to practise.</li>
+<li><strong>Stage three · Devices, your first Agent, and the division of labour between programs and models (09:50–26:36)</strong>: devices are tiered by need — a phone is enough for writing prompts alone; letting an Agent make presentations, spreadsheets and web pages needs a computer, but not a high-end one (the model runs on the vendor’s servers); only running multiple Agents in parallel brings in a stronger CPU and more memory (memory, not hard disk); the conclusion is “don’t rush to buy.” The first step for a beginner is to use it today to solve one specific problem; he recommends WorkBuddy for practice, and states in a reply under his pinned comment “this video is not sponsored content” (the comments section also holds a top-level comment by him with slightly different wording; the two are not quoted together). The core division of labour: a model is something trained; an application (the harness — the layer wrapped around the model that can read files and call tools) is the outer layer; only the two together make an Agent. Give tasks whose process is fixed and whose answer is unique (bills, renaming several hundred photos) to AI-written programs — run them ten thousand times and the result is the same; give tasks whose rules cannot be written down (speech to text, understanding a passage) to the model. The point of a “large” model is that one model, given a different prompt, does a different job — this is what he calls “emergence.”</li>
+<li><strong>Stage four · Where the money goes: tokens, context, cache (26:36–38:08)</strong>: the billing unit is the token, not the character (the video says DeepSeek’s official conversion is roughly 1 Chinese character = 0.6 tokens; with GPT the number is different). The context is re-sent in full every round: a few hundred tokens in the first round, tens of thousands after twenty rounds, and the same three characters cost dozens of times more; a window that can hold everything is not the same as remembering it clearly — at sixty to seventy percent full, you should compress or start fresh. Money-saving practice: open a new conversation when the topic changes; if you use the same material repeatedly, don’t switch; don’t paste whole logs in. The cache rule is a single sentence: “don’t touch the front; keep appending at the back” (append-only — new content is only ever added at the end, which is what makes the cached prefix reusable); but he pours cold water on it: a high cache hit rate is not the same as Agent capability — “the cache should serve the task, not make the task serve the cache.”</li>
+<li><strong>Stage five · How to use it, what else to learn, revision (38:08–54:56)</strong>: whether you can take the AI’s word directly comes down to one standard: “if it gets this one wrong, can I bear it?” — tomato-and-egg stir-fry doesn’t matter; pesticides, medicine and money do. Three kinds of risk: hallucination; instability (the same question, wrong this time and right next time); and sycophancy (in the video’s own words, it is “trained to be warmer… more likely to pander to the user’s originally wrong views,” which this summary generalises as flattery). Countermeasures: for important matters, make it check itself, ask another product, and click through to the original papers and official documents — “that last call on whether to believe it is yours to make.” AI is an “amplifier of ability”: it amplifies judgement, and it amplifies error too. The ending refuses “catching up”: borrowing the learning-rate metaphor (how big a step a learning algorithm takes at a time), if the water is too cold, turn it a little; don’t keep jumping between hot and cold. It closes by stringing the whole season together with an “organising the photo album” flowchart and leaving three revision questions.</li>
+</ul>
+<h4>What the comments section is discussing</h4>
+<p>833 top-level comments were collected (the interface reports 2,576 in total; the sample leans towards the popular pages). The sharpest disagreement is “do you still need to learn this specially at all”: the opposing side says “no need to learn — just ask directly” (92 likes); the supporting side points out that true beginners “aren’t unwilling to ask — they don’t know what to ask” (116 likes), and that “the tools are powerful, but my language and logic can’t organise the wording” (151 likes).</p>
+<h4>Ideas and suggestions for readers</h4>
+<ul>
+<li><strong>Treat it as a “map,” not a “tutorial.”</strong> Thirteen topics at an average of 4 minutes each — none of them goes deep enough to get you started: memorise the structure and which noun maps to what first, then pick the one episode you genuinely need right now and rewatch it (the BV numbers of the 13 episodes are in the “Season 1 episode list” in the sources area of the finished draft).</li>
+<li><strong>The thing most worth taking away is the “program / model” dividing line</strong>, and the test is whether the rules can be written down: if the rules are fixed, have it write a script; if they aren’t, use conversation.</li>
+<li><strong>The two-window prompt fix is the cheapest</strong>: one working window plus one coach window — use it first on the mistake you make most often. In passing: three highly-liked comments in the comments section independently complain that this video’s script has a heavy “AI flavour” — the structure is worth learning from; the tone doesn’t have to be.</li>
+<li><strong>Read the cost chapter with its “point in time” attached</strong>: cache durations, model versions and prices are all as recorded in August–September 2026, and the vendors keep changing them; the only part that doesn’t expire is the append-only mechanism.</li>
+<li><strong>“The AI can do it all — what is there left to learn” is not chicken soup; it is method</strong>: using the learning rate against “turning around the moment there is a new trend,” the landing point is whether you can judge for yourself whether an update is needed. The homework the video leaves is worth actually doing once: take the question you noted down in episode one, add background, add “if I’m wrong, where am I most likely to be wrong,” and ask again — then compare the two answers.</li>
+</ul>
+<p>Two unverified items and one gap (not suggestions; for checking only): the identity of the author of 《我不得不把才华埋葬在昨天》 (“I had to bury my talent in yesterday”) quoted in the video, and the content of Terence Tao’s speech at the 2026 International Congress of Mathematicians as described in the video, have not been independently verified by this publication (unverified; not cited as fact); data privacy gets only one mention, when relay stations are discussed, and the video nowhere systematically addresses compliance or the boundaries of use inside companies.</p>
+<p class="src">Original: Bilibili video 《第一季总集篇｜从入门到用好 AI》 (“[Re: Learning AI from Zero] Season 1 compilation | From getting started to using AI well”) (creator “卡普迪姆”, 2026-10-13)<br><a href="https://www.bilibili.com/video/BV1VZWc6dECG/" target="_blank" rel="noopener">https://www.bilibili.com/video/BV1VZWc6dECG/</a></p>
+</div></dialog>
     <dialog class="modal detail pub" id="shareDetail11" aria-labelledby="shareDetailTitle11">
-      <div class="detail-head">
+      <div class="lz"><div class="detail-head">
         <h3 id="shareDetailTitle11">换 AI 不丢上下文：3 类本地记忆文档怎么搭</h3>
         <button type="button" class="pill" data-close autofocus>关闭</button>
       </div>
@@ -472,7 +638,28 @@
         <li><strong>别把“打通 6 个”当成现成兼容清单。</strong>标题说“6 个”实际只点名 4 个，先拿正在用的那个试起。</li>
       </ul>
       <p class="src">原文：B 站视频《【无痛换AI】3类记忆文档，打通6个AI工具+Obsidian》（UP 主「Kiven大汉堡」，2026-11-25；本稿依据 B 站 AI 字幕转写）<br><a href="https://www.bilibili.com/video/BV1TTyrzdEcF/" target="_blank" rel="noopener">https://www.bilibili.com/video/BV1TTyrzdEcF/</a></p>
-    </dialog>
+    </div><div class="le"><div class="detail-head"><span class="stamp st-share">Worth Sharing</span><button data-close>Close</button></div>
+<div class="detail-head">
+<h3>Switch AIs Without Losing Context: How to Build 3 Kinds of Local Memory Documents</h3>
+<span class="pill">Close</span>
+</div>
+<span class="tag">Summary Â· Order #11</span>
+<p><strong>One-line summary:</strong> If you use Claude, Codex, Gemini or WorkBuddy and dread having to re-explain who you are and where a task stands every time you switch tools, this video is about writing your background, your progress and your folder rules into 3 kinds of local plain-text documents, so that different AIs read the same set of materials before they start work; note, though, that the title and narration claim â6 AI toolsâ while only 4 are actually named.</p>
+<p>The videoâs creator says he has used at least six AI tools this year, and that this local-document setup has been running for over half a year. Models improve fast, so he switches to whichever works best; the hassle is that after switching, he has to introduce himself all over again and recover where his tasks stand. His fix is to take personal information, task progress and folder rules out of chat histories, store them as local plain text, and manage them with Obsidian.</p>
+<h4>Key points</h4>
+<ul>
+<li><strong>Move context out of chat histories and onto your own computer first.</strong> Background, progress and rules all live locally; if an account is restricted you donât have to worry about losing the data, and switching models doesnât mean starting from zero. [Subtitles: opening and closing]</li>
+<li><strong>The first kind is the AIâs default entry file, using a few lines to point to one shared set of materials.</strong> Claude, Codex and Gemini each read their own default file, with different names that canât be changed; in CLAUDE.md, AGENTS.md and GEMINI.md he writes only âread the corresponding files before starting work,â and then to read USER.md (who I am, my projects, how I think) and SOUL.md (for example: get straight to work, no preamble; check sources before asking questions). [Subtitles: the first kind of document]</li>
+<li><strong>The second kind is a single task note holding the goal, the next steps, time-stamped progress and links to materials.</strong> The Obsidian note contains background and goals, next actions, a progress log and background materials, with the materials placed in it as bidirectional links â links that jump in both directions â so they connect to one another. Send the note to an AI and it knows where things stand and what other AIs have done â and you can also run the same task through different models to find a compromise solution. [Subtitles: the second kind of document]</li>
+<li><strong>The third kind is a README inside each folder â effectively an instruction manual for the AI.</strong> A README goes in each main folder, telling the AI to read it first when it enters instead of hunting for files itself; rules differ by folder â for example, the cards area is add-only, never remove; references to images must use full paths; logs in the time area may only be appended, never tidied up. At the very bottom of the README there is also a time-stamped record of the AIâs past progress. [Subtitles: the third kind of document]</li>
+</ul>
+<h4>Ideas and suggestions for readers</h4>
+<ul>
+<li><strong>Start with one local folder and three things in it.</strong> If you regularly use two or three AI tools: one document saying who you are and your projects, one with rules for how the AI should work, and one task note recording the goal, the next steps and time-stamped progress; when you switch tools, hand the task note and the entry file to the new AI together.</li>
+<li><strong>Donât take âconnects 6 toolsâ as a ready-made compatibility list.</strong> The title says â6â but only 4 are actually named â start by trying it with the tool you already use.</li>
+</ul>
+<p class="src">Original: Bilibili video ã3ç±»è®°å¿ææ¡£ï¼æé6ä¸ªAIå·¥å·+Obsidianã (âSwitch AIs painlessly: 3 kinds of memory documents connecting 6 AI tools + Obsidianâ) (creator âKivenå¤§æ±å ¡â, 2026-11-25; this summary is based on a transcription of Bilibiliâs AI subtitles)<br><a href="https://www.bilibili.com/video/BV1TTyrzdEcF/" target="_blank" rel="noopener">https://www.bilibili.com/video/BV1TTyrzdEcF/</a></p>
+</div></dialog>
   </section>
 
   <div class="zig"></div>
@@ -480,45 +667,56 @@
   <!-- ④ 深度思考 -->
   <section id="deep">
     <div class="shape tri" style="top:0; right:20px"></div>
-    <span class="tag coral">深度思考</span>
-    <h2>深度思考</h2>
-    <p class="sec-note">重量成品区：值得深想的内容，按 Qdaily 式长文规格做深度解析——回原件核验、多来源交叉、文末附完整信源清单。</p>
+    <span class="tag coral lz">深度思考</span>
+    <span class="tag coral le">Deep Thinking</span>
+    <h2 class="lz">深度思考</h2>
+    <h2 class="le">Deep Thinking</h2>
+    <p class="sec-note lz">重量成品区：值得深想的内容，按 Qdaily 式长文规格做深度解析——回原件核验、多来源交叉、文末附完整信源清单。</p>
+    <p class="sec-note le">The heavy section: content worth thinking through, given a deep reading to Qdaily-style long-form standards — back to the original to verify, cross-checked across multiple sources, with a full source list at the end.</p>
     <div id="deepCards" class="pub-grid">
       <article class="card pub pub-compact">
-        <h3>「敢学」被说成拉开差距的品质：一条 21 分钟的视频，和它没能证明的那一步</h3>
-        <p class="summary">一个近 50 岁的电脑小白，通宵学 AI，把账号冲到被风控锁定，还继续充钱买流量——这个故事被用来论证「敢学」比天赋更能拉开差距。把这句话放进现有证据里，它只能当入场券，当不了解释项。</p>
+        <h3 class="lz">「敢学」被说成拉开差距的品质：一条 21 分钟的视频，和它没能证明的那一步</h3>
+        <h3 class="le">“Daring to Learn” Is Called the Quality That Opens the Gap: A 21-Minute Video, and the One Step It Couldn’t Prove</h3>
+        <p class="summary lz">一个近 50 岁的电脑小白，通宵学 AI，把账号冲到被风控锁定，还继续充钱买流量——这个故事被用来论证「敢学」比天赋更能拉开差距。把这句话放进现有证据里，它只能当入场券，当不了解释项。</p>
+        <p class="summary le">A computer novice of nearly 50 stayed up all night learning AI, pushed his token plan to the top until his account was locked by risk controls, and still kept paying for more traffic — this story is used to argue that “daring to learn” opens a bigger gap than talent. Put that claim against the existing evidence, and it can serve as a ticket in, but not as an explanation.</p>
         <div class="acts">
-          <button type="button" class="b-detail" data-dialog="deepDetail6" aria-haspopup="dialog">看详情</button>
-          <a class="pill" href="https://www.bilibili.com/video/BV1WnxA62EbW/" target="_blank" rel="noopener">原文</a>
+          <button type="button" class="b-detail" data-dialog="deepDetail6" aria-haspopup="dialog"><span class="lz">看详情</span><span class="le">View details</span></button>
+          <a class="pill" href="https://www.bilibili.com/video/BV1WnxA62EbW/" target="_blank" rel="noopener"><span class="lz">原文</span><span class="le">Original</span></a>
         </div>
       </article>
       <article class="card pub pub-compact">
-        <h3>美国部分入门岗位在收缩，学位仍是招聘信号</h3>
-        <p class="summary">美国部分职业的年轻人就业落后于低 AI 暴露职业的同龄人，但不少受访招聘决策者仍偏好有学位的候选人；对大学和求职者来说，更具体的问题是新人还有多少机会练手，又能拿什么证明自己会做事。</p>
+        <h3 class="lz">美国部分入门岗位在收缩，学位仍是招聘信号</h3>
+        <h3 class="le">Some US Entry-Level Jobs Are Shrinking, While a Degree Remains a Hiring Signal</h3>
+        <p class="summary lz">美国部分职业的年轻人就业落后于低 AI 暴露职业的同龄人，但不少受访招聘决策者仍偏好有学位的候选人；对大学和求职者来说，更具体的问题是新人还有多少机会练手，又能拿什么证明自己会做事。</p>
+        <p class="summary le">Young workers in some US occupations are falling behind their peers in low-AI-exposure occupations, yet many surveyed hiring decision-makers still prefer candidates with degrees; for universities and jobseekers, the more concrete questions are how many chances newcomers still get to practise, and what they can offer as proof that they can do the work.</p>
         <div class="acts">
-          <button type="button" class="b-detail" data-dialog="deepDetail7" aria-haspopup="dialog">看详情</button>
-          <a class="pill" href="https://www.bilibili.com/video/BV1zCs56iEgM/" target="_blank" rel="noopener">原文</a>
+          <button type="button" class="b-detail" data-dialog="deepDetail7" aria-haspopup="dialog"><span class="lz">看详情</span><span class="le">View details</span></button>
+          <a class="pill" href="https://www.bilibili.com/video/BV1zCs56iEgM/" target="_blank" rel="noopener"><span class="lz">原文</span><span class="le">Original</span></a>
         </div>
       </article>
       <article class="card pub pub-compact">
-        <h3>黎曼猜想的 Lean 证明通过多重机器复核，数学家还在拆解它</h3>
-        <p class="summary">Lean 与 Mathlib 社区认证了黎曼猜想的形式化陈述和证明，但公开材料还没有显示有人读懂了完整论证，克雷数学研究所也仍把这个问题列为未解决。</p>
+        <h3 class="lz">黎曼猜想的 Lean 证明通过多重机器复核，数学家还在拆解它</h3>
+        <h3 class="le">A Lean Proof of the Riemann Hypothesis Has Passed Multiple Machine Checks; Mathematicians Are Still Taking It Apart</h3>
+        <p class="summary lz">Lean 与 Mathlib 社区认证了黎曼猜想的形式化陈述和证明，但公开材料还没有显示有人读懂了完整论证，克雷数学研究所也仍把这个问题列为未解决。</p>
+        <p class="summary le">The Lean and Mathlib communities have certified the formal statement and proof of the Riemann hypothesis, but the public record does not yet show that anyone has understood the complete argument, and the Clay Mathematics Institute still lists the problem as unsolved.</p>
         <div class="acts">
-          <button type="button" class="b-detail" data-dialog="deepDetail8" aria-haspopup="dialog">看详情</button>
-          <a class="pill" href="https://www.scientificamerican.com/article/the-ai-riemann-hypothesis-proof-is-almost-certainly-true-independent-mathematicians-attest/" target="_blank" rel="noopener">原文</a>
+          <button type="button" class="b-detail" data-dialog="deepDetail8" aria-haspopup="dialog"><span class="lz">看详情</span><span class="le">View details</span></button>
+          <a class="pill" href="https://www.scientificamerican.com/article/the-ai-riemann-hypothesis-proof-is-almost-certainly-true-independent-mathematicians-attest/" target="_blank" rel="noopener"><span class="lz">原文</span><span class="le">Original</span></a>
         </div>
       </article>
       <article class="card pub pub-compact">
-        <h3>黄仁勋重返英伟达：董事会逆转之后，调查并未结束</h3>
-        <p class="summary">英伟达董事会让黄仁勋重返首席执行官岗位，但公司内部调查还没有结论，国会两场质询也仍在日程上：复职改变了谁来管理公司，没有替调查回答任何问题。[2][3][4][7]</p>
+        <h3 class="lz">黄仁勋重返英伟达：董事会逆转之后，调查并未结束</h3>
+        <h3 class="le">Jensen Huang Returns to Nvidia: After the Board’s Reversal, the Investigation Is Not Over</h3>
+        <p class="summary lz">英伟达董事会让黄仁勋重返首席执行官岗位，但公司内部调查还没有结论，国会两场质询也仍在日程上：复职改变了谁来管理公司，没有替调查回答任何问题。[2][3][4][7]</p>
+        <p class="summary le">Nvidia’s board has brought Jensen Huang back as chief executive, but the company’s internal investigation has reached no conclusion, and two congressional hearings are still on the schedule: the reinstatement changed who runs the company; it answered none of the investigation’s questions. [2][3][4][7]</p>
         <div class="acts">
-          <button type="button" class="b-detail" data-dialog="deepDetail9" aria-haspopup="dialog">看详情</button>
-          <a class="pill" href="https://techcrunch.com/2026/11/23/nvidia-reverses-course-and-brings-jensen-huang-back-as-ceo/" target="_blank" rel="noopener">原文</a>
+          <button type="button" class="b-detail" data-dialog="deepDetail9" aria-haspopup="dialog"><span class="lz">看详情</span><span class="le">View details</span></button>
+          <a class="pill" href="https://techcrunch.com/2026/11/23/nvidia-reverses-course-and-brings-jensen-huang-back-as-ceo/" target="_blank" rel="noopener"><span class="lz">原文</span><span class="le">Original</span></a>
         </div>
       </article>
     </div>
     <dialog class="modal detail pub" id="deepDetail6" aria-labelledby="deepDetailTitle6">
-      <div class="detail-head">
+      <div class="lz"><div class="detail-head">
         <h3 id="deepDetailTitle6">「敢学」被说成拉开差距的品质：一条 21 分钟的视频，和它没能证明的那一步</h3>
         <button type="button" class="pill" data-close autofocus>关闭</button>
       </div>
@@ -556,9 +754,47 @@
         <li>〔S8〕中央网信办，《提升全民数字素养与技能行动纲要》，2021-11-05。</li>
       </ul>
       <p class="src"><a href="posts/6/">在独立页打开全文</a> ｜ 原文：<a href="https://www.bilibili.com/video/BV1WnxA62EbW/" target="_blank" rel="noopener">B 站 · 像素范《拉开差距的潜在品质，“敢于学习”》</a></p>
-    </dialog>
+    </div><div class="le"><div class="detail-head">
+<h3>“Daring to Learn” Is Called the Quality That Opens the Gap: A 21-Minute Video, and the One Step It Couldn’t Prove</h3>
+<button type="button" class="pill" data-close>Close</button>
+</div>
+<span class="tag coral">Deep Dive · Order #6</span>
+<p>A computer novice of nearly 50 stayed up all night learning AI, pushed his account until it was locked by risk controls (风控 — the platform’s automatic guardrails that freeze accounts behaving unusually), and still kept paying for more traffic — this story is used to argue that “daring to learn” opens a bigger gap than talent. Put that claim against the existing evidence, and it can serve as a ticket in, but not as an explanation.</p>
+<p><strong>Illustration plan</strong>: a diagram made in-house (three horizontal parts: an n=1 case → a three-part motto → the revision “the most crucial thing is daring to learn,” with a dashed line beside it marked “the evidence is thinnest here”; below, four test points S3/S2/S1/S4, with S1 marked in red as “points against the video’s conclusion” and S2 in yellow as “supports ‘speaking up is the bottleneck’”). Caption, alt text and rights note are on the standalone page. (Diagram, not a photograph)</p>
+<h4>1. A 21-minute video starts by giving an n=1 case</h4>
+<p>On 30 October 2026, the Bilibili account “像素范” published a 21-minute-34-second video, 《拉开差距的潜在品质，“敢于学习”》 (“The latent quality that opens the gap: ‘daring to learn’”). As collected on 2026-11-22, it had 18,382 views and 1,878 favourites — 2.25 times its 833 likes — so it is mainly consumed as a “methodology archive.” The video starts with a person: a computer novice of nearly 50 learning AI, going without sleep in stretches, pushing his token plan to the top tier, having his account locked by risk controls and still paying for more traffic; later he studies underlying concepts such as loops and loss, takes apart the GitHub upload process, and compares AI tools’ speeds side by side. One thing needs nailing down first: this is one person’s story, n=1, with no control group and no before-and-after testing. It can prove “someone learned this way”; it cannot prove “learning this way works.”</p>
+<h4>2. How “daring to learn” went from one of three to the decisive variable</h4>
+<p>The creator offers a three-part motto: dare to learn, be willing to learn, know how to learn — first saying the three are “equally important” (01:17); a dozen seconds later he revises it, landing on “it might really be that daring-to-learn （感学 in the transcript)” that is most crucial (01:33–01:37). This revision sits exactly where the evidence is thinnest: a ranking conclusion drawn from one friend’s personal behaviour. The video itself uses hedges such as “it seems to me,” but hedges are the first thing to drop as a claim spreads. The real thesis surfaces after 13 minutes (editor’s summary): what you take to be “I can’t learn this” is, in the creator’s view, not a judgement about ability but about identity — he wants viewers to spell out “why can’t you learn it” (15:00–15:02).</p>
+<h4>3. The four-step method is fine; what gets stuck after step three is who actually speaks up</h4>
+<p>The description’s four steps: find the specific sticking point, allow repeated questions, test through practice, leave time for learning. The method has external evidence, but the support is conditional: a crossover-design randomised controlled trial in a Harvard undergraduate physics course (N=194) showed that an AI tutor specially designed around teaching method taught more, in less time, than in-class active learning (effect sizes 0.63 to 0.73–1.3 SD, S3) — the precondition being custom scaffolding, not opening a chat box and asking whatever. More important is how rarely “asking” happens: in NBER’s two-year cluster-randomised trial across 18 Tennessee middle schools (S2), 96% of students tried Khanmigo at least once, but the median student sent a message on only one-third of practice days, and only 17% asked when they had made a mistake. The method is not the bottleneck; speaking up is. A research briefing from the UK Department for Work and Pensions and Skills England (S1) gives a third angle: 44% of surveyed organisations already use AI daily, but capability-building is stuck at “knowing” and “dabbling,” and the constraint is capacity, not awareness — time, staffing and budget, not “daring or not.”</p>
+<h4>4. Putting “age 50” into the data: the middle band, not a cliff</h4>
+<p>Official EU statistics for 2025 (S4): among people aged 16–74, 60.4% have at least basic overall digital skills; 62.3% for ages 45–54, 50.5% for 55–64 and 33.0% for 65–74 (this is a proxy indicator of digital skills, not a test of AI ability; it shows only the age gradient, not how hard learning AI is). US surveys point the same way: Pew’s exposure gradient (62% for under-30s vs 32% for those 65 and over, S5) and workplace usage rates (38% for ages 18–29, 18% for ages 50+, S6) agree. The accurate statement is “the older you are, the fewer chances you get to encounter AI,” not “at 50 you can’t learn it.” For China, this article has no verifiable age breakdown of AI use and gives no percentages; all that can be cited is the supply side — the 2021 Outline of Actions to Improve Digital Literacy and Skills for All treats the digital skills of groups such as older people and people with disabilities as a goal (S8).</p>
+<h4>5. What it means for each party involved</h4>
+<p>For education providers, the “daring to learn” frame moves the cause of learning failure from course quality to learner willingness, which favours the provider — worth knowing when you read it. For non-technical workers aged 30–50: rewrite “I can’t learn it” as a specific sticking point; set aside a protected block of time each week (the constraint S1 identifies is time); and treat “number of questions asked” as a visible metric — unless you make it visible first, you cannot tell whether you are really asking. For employers and recruiters: budget and working hours are the bottleneck; putting resources into “encouraging staff to be brave” has no leverage. For the platform: this video was filed under an “AI learning” section, which shows at least that the platform classes it that way; whether that represents a whole category of content, this article has no platform-side data.</p>
+<h4>6. Limitations and unconfirmed matters</h4>
+<ul>
+<li>The pinned comment could not be retrieved (the interface has no is_top field, and a follow-up fetch hit the 412 risk control), so this article quotes no “pinned comment.”</li>
+<li>Quotations from within the video come from a faster-whisper small automatic transcription, not official subtitles, and contain errors (for example, “敢学” transcribed as “感学”, DeepSeek as “Deep Sake”); all quotations carry timecodes, and the original video should be listened back to before quoting.</li>
+<li>The passage about a “17-year-old high-school student who left Kimi on a million-dollar annual salary” is second-hand rumour; this article has not verified it and does not use it as evidence.</li>
+<li>There is no verifiable original source for age breakdowns of AI use in China, so no figures are given.</li>
+<li>Inferences that do not hold: “daring to learn determines the gap” — the correlation between a growth mindset and academic achievement is very weak (r=.02 across all measures; r=.002 for the GPA subset, S7), and that is a correlation with academic achievement, in adult samples drawn mainly from higher-education students, so it can serve only as an analogy with limits; “learning AI at 50 is no problem” conflicts with the age gradients; “AI puts everyone back on the same starting line” is ruled out independently by the engagement and gradient data.</li>
+</ul>
+<p>Editorial judgement: this video’s value does not lie in “daring to learn matters more than talent” — that conclusion cannot stand up to the evidence. Its value lies in the challenge around the 15-minute mark: don’t describe “what kind of person can learn”; spell out “why you can’t learn it.” Breaking a vague self-denial down into specific sticking points is the only part of this video that can be turned into action, and the part supported by external evidence. “Daring” is necessary, but it cannot explain the gap; what explains it is time, guidance, and whether someone is alongside you taking the problem apart.</p>
+<h4>Sources (as of 2026-11-22)</h4>
+<ul>
+<li>[Original source] 像素范, 《拉开差距的潜在品质，“敢于学习”》 (“The latent quality that opens the gap: ‘daring to learn’”), Bilibili, 2026-10-30. <a href="https://www.bilibili.com/video/BV1WnxA62EbW/" target="_blank" rel="noopener">bilibili.com/video/BV1WnxA62EbW</a></li>
+<li>[S1] DWP and Skills England, What works for AI upskilling in the UK (insight briefing), page updated 2026-07-27, gov.uk.</li>
+<li>[S2] Oreopoulos &amp; Low, One Click Away: AI Tutoring with Khanmigo in a Two-Year School Experiment, NBER WP 35620, 2026-08.</li>
+<li>[S3] Kestin et al., AI tutoring outperforms in-class active learning, Scientific Reports, 2025-06-03.</li>
+<li>[S4] Eurostat, Skills for the digital age, data year 2025, page last edited 2026-06-02.</li>
+<li>[S5] Pew Research Center, Americans’ awareness of AI…, 2025-09-17. [S6] Pew, What the data says about Americans’ views of AI, 2026-03-12.</li>
+<li>[S7] Sisk et al., Two Meta-Analyses, Psychological Science 29(4), 2018, DOI 10.1177/0956797617739704.</li>
+<li>[S8] Office of the Central Cyberspace Affairs Commission, Outline of Actions to Improve Digital Literacy and Skills for All, 2021-11-05.</li>
+</ul>
+<p class="src"><a href="posts/6/">Open the full text on its own page</a> | Original: <a href="https://www.bilibili.com/video/BV1WnxA62EbW/" target="_blank" rel="noopener">Bilibili · 像素范 《拉开差距的潜在品质，“敢于学习”》</a></p>
+</div></dialog>
     <dialog class="modal detail pub" id="deepDetail7" aria-labelledby="deepDetailTitle7">
-      <div class="detail-head">
+      <div class="lz"><div class="detail-head">
         <h3 id="deepDetailTitle7">美国部分入门岗位在收缩，学位仍是招聘信号</h3>
         <button type="button" class="pill" data-close autofocus>关闭</button>
       </div>
@@ -594,9 +830,45 @@
         <li>[C] 原视频评论区单条根评论，2026-11-20（非独立外部来源）。</li>
       </ul>
       <p class="src"><a href="posts/7/">在独立页打开全文</a> ｜ 原文：<a href="https://www.bilibili.com/video/BV1zCs56iEgM/" target="_blank" rel="noopener">B 站 · 像素范《AI发展对于社会的结构性冲击。》</a></p>
-    </dialog>
+    </div><div class="le"><div class="detail-head">
+<h3>Some US Entry-Level Jobs Are Shrinking, While a Degree Remains a Hiring Signal</h3>
+<button type="button" class="pill" data-close>Close</button>
+</div>
+<span class="tag coral">Deep Dive · Order #7</span>
+<p>Young workers in some US occupations are falling behind their peers in low-AI-exposure occupations, yet many surveyed hiring decision-makers still prefer candidates with degrees; for universities and jobseekers, the more concrete questions are how many chances newcomers still get to practise, and what they can offer as proof that they can do the work.</p>
+<p><strong>Illustration plan</strong>: an original banner diagram, setting out in sequence an assignment draft, an entry-level task ticket and a candidate file, standing for classroom assessment, job opportunities and hiring screening respectively. Caption, alt text and rights note are on the standalone page. (Diagram; not on-site, not a photograph)</p>
+<h4>Fewer jobs and the “failure” of degrees are two different things</h4>
+<p>The video opens with the judgement that “most companies have started reconsidering this year whether to hire bachelor’s graduates,” based on private conversations with counsellors while visiting universities — that can provide leads, but it is not hiring records. External research answers the headcount question first: the Stanford Digital Economy Lab, tracking ADP records, found that as of June 2026, employment among workers aged 22–25 in high-AI-exposure occupations was about 19% below the benchmark of “growing in step with same-age peers in low-exposure occupations” (about 15% when calculated with data up to July 2025); the 19% is a gap against a hypothetical benchmark, not a proportion laid off, and the adjustment shows up mainly as hiring less rather than firing more [S2]. The World Bank, looking at demand through job postings, found that grouped by AI substitution risk, postings for occupations above the median risk ran on average about 12% below the low-risk group; within the same grouping, entry-level postings had fallen by a cumulative ~19% by mid-2025, senior ones by ~10% [S4]. The two 19% figures — one from employment records, one from job advertisements — cannot be added together. Then the screening side: Indeed found that 19.3% of job postings in November 2025 required a bachelor’s degree or above, up from 16.6% in November 2023 and slightly below the pre-pandemic level; holding the mix of occupations fixed, the share has risen slightly since early 2024, and a considerable part of that comes from degree requirements rising within the same kinds of jobs [S8]. Lumina and Gallup surveyed 2,500 US hiring decision-makers: 80% said that even when a job does not require a degree, they prefer to hire someone who has one, and 48% expect AI to make degrees more important over the next five years (the survey is a self-selected online sample, unweighted, with no sampling error calculated, so it cannot represent all employers) [S7]. Editorial judgement: job supply and the screening role of a diploma should be looked at separately — even if an advertisement states no degree threshold, a job that is no longer hiring newcomers is still one fewer job to apply for.</p>
+<h4>Formal curriculum change and updating classroom exercises run on two different clocks</h4>
+<p>The video holds that a course designed around a specific model may be outdated by the time it launches [V]. A 2025 process recommendation from the University of Southern Mississippi advises allowing at least two years from a formal proposal to completing the process, with at least one semester for steps needing state-level and accreditation approval [S12] — that is one university’s recommendation for formal proposals, not the time a teacher needs to update classroom cases, and not an average for Chinese universities. An April 2026 action plan from the Ministry of Education and four other departments proposes making AI a public foundation course at universities and forming a deeply integrated landscape by 2030 — that is a policy goal, not completed coverage [S20]. When asking about “changing a course,” first ask what is being changed: the graduation requirements and assessment standards written into a programme of study, and swapping outdated cases within the approved scope, run on two different clocks.</p>
+<h4>Using AI and handing a whole assignment to AI are not the same thing</h4>
+<p>The cycle the video criticises is: students write papers with AI, teachers review with AI, and the feedback goes back to a model for redrafting [V]. A 2025 YouGov survey of UK undergraduates found 66% had used AI in their studies; taking all respondents as the denominator, 3% reported submitting, unedited, assessed work generated entirely by AI, and 8% reported generating work and editing it before submitting [S26] — the two figures should not be added together, they are not a ghostwriting rate for Chinese universities, and the survey did not measure whether teachers hand their reviewing to AI either. The distinction lies in what a teacher should check: polishing sentences you wrote yourself, versus letting a tool decide what evidence is enough to support a conclusion, can produce equally fluent text without proving the same ability; a checkable practice is to have students account for the basis of one key revision, or point to a suggestion the tool offered that they did not take.</p>
+<h4>Limitations and unconfirmed matters</h4>
+<ul>
+<li>The video’s passages were located using a machine transcription and not listened back to line by line; vendor names, figures and versions in doubt are not cited as fact. External data follow the page text as checked through search interfaces; the original PDF tables were not compared page by page.</li>
+<li>The Stanford study is a US sample; the gap narrows once education level is controlled for, and the ADP estimates are larger than national-survey benchmarks; World Bank job postings are not the same as final hires. This material cannot be used to calculate how many entry-level jobs in China have disappeared because of AI, nor can hiring preferences be used to infer actual hires.</li>
+<li>The video’s statements about how long universities can survive are the creator’s predictions. Total US higher-education enrolment rose 1.0% year on year in autumn 2025, while preliminary autumn 2026 figures show undergraduate enrolment in computer and information sciences at four-year institutions down 12.4% year on year [S14] — a total and a single-subject preliminary figure cannot substitute for each other, and neither proves that students left the field because of AI.</li>
+<li>“The companies that come to campus are mostly sales teams” rests on a single vendor anecdote and cannot be confirmed as a general pattern; there is no evidence that starting self-study a few months late necessarily costs you your chance.</li>
+</ul>
+<h4>What newcomers need is practice opportunities that can be checked</h4>
+<p><strong>Students and fresh graduates</strong>: split the requirements of your target job into two columns — the degree conditions that must be met, and the tasks you need to prove with work. Pick one task and keep a process record (how you checked the materials, where the tool went wrong, how you fixed it in the end); redo one step of it with a different tool — that says more about whether your method transfers than listing products you have used. <strong>University teachers and curriculum managers</strong>: trial it in one course first, making clear which stages may use AI, how to disclose it, and what materials may not be uploaded; put tool interfaces into replaceable practice materials, and keep verification, data protection and independent explanation in the grading standards; paid tools must come with a way to complete the work without paying. <strong>Employers</strong>: take stock of which automated processes used to be newcomers’ practice opportunities; when cutting a junior job, have newcomers review model output, with senior colleagues explaining which errors have real consequences; and record degree screening, interview performance and actual hires separately. <strong>AI tool vendors</strong>: give teachers practice materials stamped with a version date, and make clear the differences between free and paid tiers, how student files are handled, and how to export submission records. Both sides should at least be clear on this: what newcomers are expected to hand in is not just a result, but the ability to explain where the result came from.</p>
+<h4>Sources</h4>
+<ul>
+<li>[V] Bilibili / 像素范, 《AI发展对于社会的结构性冲击。》 (“The structural impact of AI’s development on society”), 2026-11-15. <a href="https://www.bilibili.com/video/BV1zCs56iEgM/" target="_blank" rel="noopener">bilibili.com/video/BV1zCs56iEgM</a></li>
+<li>[S2] Stanford Digital Economy Lab, <em>No Widespread Displacement, but the AI Employment Gap for Young Workers Has Widened to 19%</em>, 2026-08.</li>
+<li>[S4] World Bank, <em>Labor Demand in the Age of Generative AI</em>, 2025-11-18, DOI 10.1596/1813-9450-11263.</li>
+<li>[S7] Lumina Foundation and Gallup, <em>Employers still want the degree</em>, 2026-10-20.</li>
+<li>[S8] Indeed Hiring Lab, <em>Where Do College Degrees Still Matter in a “Skills-First” Job Market?</em>, 2026-01-28.</li>
+<li>[S12] University of Southern Mississippi, <em>Curriculog Proposals — Timeline to Implementation</em>, 2025.</li>
+<li>[S14] National Student Clearinghouse Research Center, Fall Enrollment Trends, 2026-01-15 and 2026-10-29 (one institution counts as one source).</li>
+<li>[S20] Ministry of Education and four other departments, <em>“AI + Education” Action Plan</em>, released 2026-04-10.</li>
+<li>[S26] YouGov, <em>How are UK students really using AI?</em>, 2025-09-15.</li>
+<li>[C] A single top-level comment in the original video’s comments section, 2026-11-20 (not an independent external source).</li>
+</ul>
+<p class="src"><a href="posts/7/">Open the full text on its own page</a> | Original: <a href="https://www.bilibili.com/video/BV1zCs56iEgM/" target="_blank" rel="noopener">Bilibili · 像素范 《AI发展对于社会的结构性冲击。》</a></p>
+</div></dialog>
     <dialog class="modal detail pub" id="deepDetail8" aria-labelledby="deepDetailTitle8">
-      <div class="detail-head">
+      <div class="lz"><div class="detail-head">
         <h3 id="deepDetailTitle8">黎曼猜想的 Lean 证明通过多重机器复核，数学家还在拆解它</h3>
         <button type="button" class="pill" data-close autofocus>关闭</button>
       </div>
@@ -641,9 +913,54 @@
         <li>[S16] Papex，<em>Has the Riemann hypothesis been solved? Alpöge’s Claude and Lean claim, and what is checked</em>，2026-11-21，含 Masullo 草稿范围与 Conrad 回应。<a href="https://papex.org/blog/riemann-hypothesis-alpoge-claude-lean-proof" target="_blank" rel="noopener">https://papex.org/blog/riemann-hypothesis-alpoge-claude-lean-proof</a> ；并对照 Ravi Vakil 于 2026-11-20 发布、约八小时后补记的<a href="https://math216.wordpress.com/2026/11/20/hurried-announcement-alessandro-masullo-grh/" target="_blank" rel="noopener">公告及内嵌草稿</a>。</li>
       </ul>
       <p class="src"><a href="posts/8/">在独立页打开全文</a> ｜ 原文：<a href="https://www.scientificamerican.com/article/the-ai-riemann-hypothesis-proof-is-almost-certainly-true-independent-mathematicians-attest/" target="_blank" rel="noopener">Scientific American · Clara Moskowitz《The AI Riemann hypothesis proof is true, independent mathematicians confirm》</a></p>
-    </dialog>
+    </div><div class="le"><div class="detail-head">
+<h3>A Lean Proof of the Riemann Hypothesis Has Passed Multiple Machine Checks; Mathematicians Are Still Taking It Apart</h3>
+<button type="button" class="pill" data-close>Close</button>
+</div>
+<span class="tag coral">Deep Dive · Order #8</span>
+<p>The Lean and Mathlib communities have certified the formal statement and proof of the Riemann hypothesis, but the public record does not yet show that anyone has understood the complete argument, and the Clay Mathematics Institute still lists the problem as unsolved. [S4][S10][S15]</p>
+<p><strong>Illustration plan</strong>: one wide, three-column diagram, the columns headed “machine checking,” “human interpretation” and “prize adjudication,” each listing checkable statuses, with no progress bars or arrows implying an inevitable direction. Caption, alt text and rights note are on the standalone page. (Diagram; not on-site, not a photograph)</p>
+<h4>Beyond the four-page note, what is public is a body of code</h4>
+<p>On 20 November, Levent Alpöge, a number theorist and Anthropic employee, posted on his personal website a four-page note and Lean source code in fourteen parts. He says that, working with Claude, he found a route to a proof of the Riemann hypothesis; the four pages set out the direction, the division of labour and an R&amp;D timeline, but do not write the derivation up as a paper. In this round of materials there is no sign of an arXiv preprint or journal paper for the proof, and no record of traditional peer review being completed. What anyone can download is formal code, not a manuscript for mathematicians to read from start to finish. [S3][S5][S8]</p>
+<p>The classical Riemann hypothesis says that the non-trivial zeros of the Riemann ζ (zeta) function all lie on the line in the complex plane where the real part is one-half. It matters for prime numbers because those zeros govern how far the actual count of primes can stray from the estimate given by the average distribution. Of the five main theorems submitted for checking, the first two are the classical hypothesis and an equivalent formulation of it, and the other three concern Dirichlet L-functions: they cover all moduli and all Dirichlet characters, but do not include Dedekind ζ functions, Hecke L-functions or general automorphic L-functions. Without that qualification, “generalised” is easily misread as applying to all L-functions. [S5][S14]</p>
+<p>There are two ways to count the code’s size. The community’s count of all <code>.lean</code> files in the archive is 17,374,215 lines across 175,187 files; James Shore, tracing back along the proof dependencies of the five main theorems, counted 10,737,728 lines sitting inside the declarations actually referenced. The first figure is the volume of source received; the second is the number of source lines in which the declarations used by the checked conclusions live. The second does not mean that many lines of original mathematics, still less the shortest text a human would need to read to understand the proof. [S14]</p>
+<h4>The many tools checked the same problem</h4>
+<p>Compiling successfully is only the first gate. A system can accept a derivation, but the reader still needs to know whether the derivation’s endpoint is the original problem. For this, checkers wrote a separate file importing only the mathematics library Mathlib, placed the statement to be proved in it, and took no definitions from the submitter’s code. Two comparison tools, <code>con-leche --compare</code> and <code>con-ron --compare</code>, both confirmed that the submitted proof matches five independently written statements. An audit by MIT mathematician Andrew Sutherland also records that the five main theorems depend only on the three standard axioms <code>propext</code>, <code>Classical.choice</code> and <code>Quot.sound</code>, with the conclusion to be proved nowhere smuggled in as a premise. [S4][S5]</p>
+<p>The second question is whether the check holds only on the original author’s machine, or on one version of the kernel (the small trusted core of a proof assistant that verifies every step). Sutherland recompiled in isolation on another machine, and the exported proof was byte-for-byte identical to the published version; a reproduction on Finland’s LUMI supercomputer and an independent build by Hertaspace are also on record as completed. The native <code>leanchecker</code> replayed the compiled modules successfully, <code>nanoda</code> and <code>con-leche</code> accepted the full export, and <code>lean4lean</code> passed module by module, five modules only after their step limits were raised. Several implementations accepting the same proof terms is a layer of evidence beyond the original submission compiling. [S5][S14]</p>
+<p>Sutherland also checked from another angle: he connected the submission with the formalised results in a third-party repository, <code>Robin1984</code>, obtaining Robin’s and Lagarias’s inequalities about sums of divisors (the divisor sum of a number is the sum of all its positive divisors), accepted by <code>con-leche</code>, <code>con-ron</code> and <code>nanoda</code>. The statements of these two conclusions do not mention the ζ function, so this is not merely restating the same symbolic definition somewhere else. It is not a second, independent proof of the Riemann hypothesis: it still uses the equivalence results between the original submission and that repository, and it depends on Mathlib’s definitions of objects such as divisor sums. [S5]</p>
+<h4>Reports dropped the “almost”; a technical page still says “running”</h4>
+<p><em>Scientific American</em>’s first version on 20 November put the conclusion as “almost certainly true”; by then the report already had Sutherland’s independent build and kernel re-check, and recorded Kevin Buzzard’s hope for further comparisons. The next day at 13:55 UTC, the Lean and Mathlib communities published a joint statement, endorsed by Lean FRO and the Mathlib Initiative, certifying that the formal statement of the classical Riemann hypothesis and its proof are correct. At 16:45 UTC the report changed its headline to “is true,” and the lede dropped the “almost” as well. The old wording survives in the link address; it is not the current headline. [S1][S4] <em>The Guardian</em> put “two groups verify” in its headline, emphasising who did the verifying. [S11] <em>Nature</em> still writes of the two proposals as claims awaiting rigorous testing. [S8] <em>Science</em>’s headline asks: AI may have solved the problem — can humans understand the answer? [S9] Al Jazeera, before the joint statement, used a question as its headline, asking whether anyone has read the complete argument. [S10]</p>
+<p>The updated report also carries a sentence: “That run has now been completed.” But Sutherland’s status page, as of 14:10 UTC on 2026-11-22, still states that one run of the <code>lake comparator</code> on Lean v4.36.0 has passed the statement comparison and axiom check, while single-threaded replays of the roughly 61.57 GB proof export on the default kernel and the paranoid kernel are still in progress, with no verdict. The report does not mark which run it means, and this round could not verify whether the two refer to the same task. Nor does this mean a kernel rejected the proof: other checks already have passing records. The editorial judgement is that dropping the “almost” from the headline has new evidence behind it, but the headline’s certainty runs ahead of the completion record for this end-to-end re-check, and a single “completed” cannot stand in for the itemised statuses. [S1][S4][S5]</p>
+<h4>Once machines confirm the derivation, someone still has to write the explanation</h4>
+<p>Imperial College London mathematician Buzzard told Al Jazeera: “At the minute, we don’t even know why the theorem is true.” He also said it was then hard even to tell which parts were new ideas and which were routine mathematics filled in by the machine. The author likewise says that at the time of release he had not yet mastered much of the mathematics the argument involves; in a footnote on page two of his note he mentions an informal English draft of over 250,000 pages, which has not been released. A machine can check whether one lemma is enough for the next step to follow, but the check itself does not point out which lemma is worth another researcher’s while for attacking a different problem. [S3][S10] As reported by <em>Science</em>, number theorist Maksym Radziwill criticised this way of publishing for leaving the work of taking the proof apart to people who will get no credit for it. [S9]</p>
+<p>Nor was this Claude’s work alone. By Alpöge’s own account, he first chose the direction that connects two ideas, then carried an approach from a simplified model over to the target setting; Claude greatly accelerated the final stage. Tristan Buckmaster, a mathematician who has worked with him, stressed to <em>Nature</em> that the research setup was built by Alpöge himself; number theorist Abhishek Saha also objects to giving the credit to Claude alone. As for Andrew Granville’s questioning of the four-page note’s quality and of the timing of the release (Anthropic had completed its IPO the day before) [S8], Alpöge denies in his note the reading that reduces his motive to the listing timing; neither side’s account can substitute for checking the code and the argument. [S3][S8][S10]</p>
+<p>The same day, Ravi Vakil, president of the American Mathematical Society, released a 940-page human draft by Stanford postdoc Alessandro Masullo, said to cover all number fields and unitary Hecke characters — a different scope from Alpöge’s submission. About eight hours later, Vakil updated: with the help of different AI models, problems had been found in the proposed proof; Brian Conrad, who took part in reading the draft, says it is undergoing major revision. One has a text whose problems can be pointed to paragraph by paragraph; the other has code whose logic can be re-checked — the two carriers solve different difficulties. A readable draft does not mean the conclusion passes; passing code does not mean there is yet an explanation others can take over. [S16]</p>
+<h4>Limitations and unconfirmed matters</h4>
+<p><strong>What has happened</strong>: the author released source code and a note, and media outlets then changed their headlines. <strong>What has been announced</strong>: two communities’ certification of formal correctness — not a collective vote of the mathematical world. <strong>What has passed</strong>: the rebuilds, statement comparisons, axiom checks and multi-kernel re-checks for which logs hold results — not including the two single-threaded replays still running above. <strong>What is expected</strong> includes Alpöge’s hope of simplifying the argument, writing a readable version, and extending the method to the extended Riemann hypothesis; none of that has a delivery date, and none of it belongs to this round’s verification results. [S1][S3][S4][S5]</p>
+<p>Machine checking still presupposes that the standard axioms are consistent, that Mathlib’s definitions match the original problem, and that the kernels used are reliable. Multiple results lower the risk of a single implementation being wrong; they cannot rule out problems arising from shared definitions or underlying assumptions. The Lean version pinned by the submission, <code>v4.33.1</code>, predates a kernel runtime fix in <code>v4.34.1</code>, so the community treats passing on the original version as limited evidence only, and re-judgement rests on <code>v4.36.0</code> and the independent kernels’ checks. [S14] Claude’s exact version and computing cost are unverified: neither the author’s note nor the checkable reports disclose them. What Sutherland lists is the resources needed to re-run the various checks — that is not the bill for generating the proof, and the total cost of the research cannot be estimated from it. As far as this round could check in the public record, neither a complete human interpretation nor traditional peer review has been confirmed. [S3][S4][S5][S10]</p>
+<p>The Clay Mathematics Institute still lists the Riemann hypothesis as unsolved. Its rules require a proposed solution to be published in a qualifying publication as defined in §6 of the rules (this round did not obtain §6’s definition); after publication, at least two full years must pass, and the solution must gain general acceptance across the world’s mathematical community, before the Institute will consider it. The two years do not run from the uploading of source code, and the website’s classification cannot be used to negate machine checks that have already passed. [S15]</p>
+<h4>Next, watch who can make use of this proof</h4>
+<p><strong>General readers</strong>, when passing this on, can keep “the Lean formal proof has passed multiple re-checks” — but don’t drop the word “formal.” When news appears saying something “has finished running,” look first at the verification page’s version, time and the corresponding line; if you care about the Millennium Prize, watch Clay’s list and the qualifying-publication record, not headline updates in the press. [S5][S15]</p>
+<p><strong>Young number-theory researchers and referees</strong> can start from a set of lemmas with clear inputs and conclusions, draw the dependency map first, then write a page of derivation that can be discussed without code. If you enter the refereeing, a table matching paper statements, library definitions and machine-check results item by item is more useful than attaching the entire output again; and record who found a simplification and who wrote an explanation, so that the people who tidy the proof up have a clear basis for credit.</p>
+<p><strong>AI teams working on formalisation and automated theorem proving</strong> can release proof generation and verification separately: pin the tool versions, publish the statements to be proved and the axiom list on their own, and provide the smallest re-checkable units together with independent re-run records. Add one more deliverable: which lemmas decided the route, which are tools already in the library, and which are worth someone simplifying next. Then the next group neither has to take the author’s run results on trust, nor read the entire codebase before knowing where to start.</p>
+<h4>Source list | Sources and dates</h4>
+<ul>
+<li>[S1] Scientific American / Clara Moskowitz, <em>The AI Riemann hypothesis proof is true, independent mathematicians confirm</em>, published 2026-11-20, updated 2026-11-21 16:45 UTC; the first headline is based on search caches, the link path and early quotations by Papex. <a href="https://www.scientificamerican.com/article/the-ai-riemann-hypothesis-proof-is-almost-certainly-true-independent-mathematicians-attest/" target="_blank" rel="noopener">https://www.scientificamerican.com/article/the-ai-riemann-hypothesis-proof-is-almost-certainly-true-independent-mathematicians-attest/</a></li>
+<li>[S3] Levent Alpöge’s personal website, the four-page note <code>remark.pdf</code>, 2026-11-20; for the entry points to the parts, see the footnote on page 1 of the PDF. <a href="https://alpo.ge/remark.pdf" target="_blank" rel="noopener">https://alpo.ge/remark.pdf</a></li>
+<li>[S4] The Lean and Mathlib communities, <em>Lean verification of the Riemann Hypothesis</em>, 2026-11-21 13:55 UTC. <a href="https://leanprover-community.github.io/blog/posts/riemann-hypothesis/" target="_blank" rel="noopener">https://leanprover-community.github.io/blog/posts/riemann-hypothesis/</a></li>
+<li>[S5] Andrew Sutherland (MIT), <em>Verification files for the Lean proof of the Riemann Hypothesis</em>, recorded from 2026-11-20, status page updated to 2026-11-22 14:10 UTC. <a href="https://math.mit.edu/~drew/grh/" target="_blank" rel="noopener">https://math.mit.edu/~drew/grh/</a></li>
+<li>[S8] Nature / Davide Castelvecchi, <em>Mathematicians astounded by AI and human-written proofs of iconic Riemann hypothesis</em>, published 2026-11-20, updated 2026-11-21. <a href="https://www.nature.com/articles/d41586-026-03812-7" target="_blank" rel="noopener">https://www.nature.com/articles/d41586-026-03812-7</a></li>
+<li>[S9] Science (AAAS) / Zack Savitsky, <em>AI may have solved math’s greatest mystery. Can humans understand the answer?</em>, 2026-11-20 (US Eastern Time). <a href="https://www.science.org/content/article/ai-may-have-solved-math-s-greatest-mystery-can-humans-understand-answer" target="_blank" rel="noopener">https://www.science.org/content/article/ai-may-have-solved-math-s-greatest-mystery-can-humans-understand-answer</a></li>
+<li>[S10] Al Jazeera / Heba Habib, <em>Riemann hypothesis: Has the world’s most famous maths problem been cracked?</em>, published and updated 2026-11-21. <a href="https://www.aljazeera.com/news/2026/11/21/riemann-hypothesis-has-the-worlds-most-famous-maths-problem-been-cracked" target="_blank" rel="noopener">https://www.aljazeera.com/news/2026/11/21/riemann-hypothesis-has-the-worlds-most-famous-maths-problem-been-cracked</a></li>
+<li>[S11] The Guardian / José Olivares, <em>Two groups verify mathematician’s claim that Claude helped prove mathematics problem</em>, published 2026-11-21, updated 2026-11-22. <a href="https://www.theguardian.com/technology/2026/nov/21/anthropic-riemann-hypothesis-solved-claude-ai" target="_blank" rel="noopener">https://www.theguardian.com/technology/2026/nov/21/anthropic-riemann-hypothesis-solved-claude-ai</a></li>
+<li>[S14] Code audit and independent rebuild records, 2026-11-20 to 2026-11-21: Lean community <a href="https://github.com/leanprover-community/riemann-hypothesis/blob/main/verification/NOTES.md" target="_blank" rel="noopener">NOTES.md</a>; James Shore’s <a href="https://github.com/james-shore/rh-proof-dependencies" target="_blank" rel="noopener">dependency statistics</a>; Aapo Lipponen’s <a href="https://github.com/aapolipponen/rh-lean-check-lumi" target="_blank" rel="noopener">LUMI rebuild</a>; the <a href="https://github.com/Hertaspace/alpoge-rh-lean-verification" target="_blank" rel="noopener">Hertaspace rebuild</a>.</li>
+<li>[S15] Clay Mathematics Institute, the Millennium Problems <a href="https://www.claymath.org/millennium-problems/" target="_blank" rel="noopener">list</a> (consulted 2026-11-22) and the <a href="https://www.claymath.org/millennium-problems/rules/" target="_blank" rel="noopener">prize rules</a> (revised 2018-09-26).</li>
+<li>[S16] Papex, <em>Has the Riemann hypothesis been solved? Alpöge’s Claude and Lean claim, and what is checked</em>, 2026-11-21, including the scope of the Masullo draft and Conrad’s response. <a href="https://papex.org/blog/riemann-hypothesis-alpoge-claude-lean-proof" target="_blank" rel="noopener">https://papex.org/blog/riemann-hypothesis-alpoge-claude-lean-proof</a>; compared against Ravi Vakil’s <a href="https://math216.wordpress.com/2026/11/20/hurried-announcement-alessandro-masullo-grh/" target="_blank" rel="noopener">announcement and embedded draft</a>, published 2026-11-20 and supplemented about eight hours later.</li>
+</ul>
+<p class="src"><a href="posts/8/">Open the full text on its own page</a> | Original: <a href="https://www.scientificamerican.com/article/the-ai-riemann-hypothesis-proof-is-almost-certainly-true-independent-mathematicians-attest/" target="_blank" rel="noopener">Scientific American · Clara Moskowitz, <em>The AI Riemann hypothesis proof is true, independent mathematicians confirm</em></a></p>
+</div></dialog>
     <dialog class="modal detail pub" id="deepDetail9" aria-labelledby="deepDetailTitle9">
-      <div class="detail-head">
+      <div class="lz"><div class="detail-head">
         <h3 id="deepDetailTitle9">黄仁勋重返英伟达：董事会逆转之后，调查并未结束</h3>
         <button type="button" class="pill" data-close autofocus>关闭</button>
       </div>
@@ -694,24 +1011,78 @@
 <li>[8] NVIDIA Newsroom，2026-11-17，<a href="https://nvidianews.nvidia.com/news/nvidia-board-of-directors-establishes-national-security-and-export-control-oversight-committee" target="_blank" rel="noopener">NVIDIA Board of Directors Establishes National Security and Export Control Oversight Committee</a>；抓取并核读设立公告全文。</li>
 </ul>
       <p class="src"><a href="posts/9/">在独立页打开全文</a></p>
-    </dialog>
+    </div><div class="le"><div class="detail-head">
+<h3>Jensen Huang Returns to Nvidia: After the Board’s Reversal, the Investigation Is Not Over</h3>
+<button type="button" class="pill" data-close>Close</button>
+</div>
+<span class="tag coral">Deep Dive · Order #9</span>
+<p class="meta"><strong>Order</strong>: #9 | Deep-dive long read | Verified as of 24 November 2026 (Beijing time)<br>
+<strong>Original order link</strong>: <a href="https://techcrunch.com/2026/11/23/nvidia-reverses-course-and-brings-jensen-huang-back-as-ceo/" target="_blank" rel="noopener">TechCrunch, report of 23 November 2026</a>; author Kirsten Korosec.</p>
+<p class="lede">Nvidia’s board has brought Jensen Huang back as chief executive, but the company’s internal investigation has reached no conclusion, and two congressional hearings are still on the schedule: the reinstatement changed who runs the company; it answered none of the investigation’s questions. [2][3][4][7]</p>
+<figure class="plan"><strong>Main image plan</strong>: a wide, two-track timeline. The upper track marks the resignation announcement, the reinstatement taking effect and the reinstatement announcement; the lower track marks the still-running internal investigation and the two scheduled congressional hearings. Scheduled items are marked with dashed lines; no end date for the investigation is drawn in advance. <figcaption><strong>Caption</strong>: The reinstatement has taken effect; the company’s internal investigation is still running, and the two congressional hearings have not yet been held. Diagram; not on-site, not a photograph.<br>
+<strong>Alt</strong>: The upper track shows the 12 November resignation announcement, the reinstatement effective 22 November and the public announcement on 23 November; the lower track shows the continuing investigation and the two congressional hearings scheduled for 1 and 3 December.<br>
+<strong>Rights and sources</strong>: To be drawn in-house by the Daily Observation editorial team; information based on [2][3][4][5][7]; no third-party photographs, screenshots or logos used.</figcaption></figure>
+<h4>1. The reinstatement is real — but the decision day is not the announcement day</h4>
+<p>On 23 November, Nvidia announced that Huang was restored as the company’s president, chief executive officer and director, the board approving the reinstatement unanimously. Chairman Harvey C. Jones remains in post; Colette Kress, who had served as interim chief executive, continues as executive vice president and chief financial officer. [2][3]</p>
+<p>The Form 8-K Nvidia filed records that the board made the reinstatement decision on 22 November, effective immediately; the press release attached to the filing is dated 23 November. [3] For investors reconstructing the sequence, the first date is when management authority formally changed hands; the second is when the company announced it. Keeping the two dates apart is what makes clear when the same decision took effect and when it was disclosed.</p>
+<p>This is not just a change of spokesperson. The company restored three posts: Huang returns both to the operating leadership and to the board; but Jones still chairs the board, and the committee responsible for the investigation consists only of independent directors. [2][3] These arrangements answer who is back, who continues to chair the board, and who is in charge of the investigation. As for how recusal works in practice during the investigation, and who reports if new facts emerge, the reinstatement announcement says nothing. [2]</p>
+<p>CNN reported that Huang had earlier resigned as president and chief executive. [4] TechCrunch, citing regulatory filings, reported that the board accepted the resignation. [5] TechCrunch’s reinstatement report points out that the board had earlier said it did not intend to bring him back. [1] Accepting a resignation and stating no intention to reinstate are two different things; the position later clearly reversed was the latter.</p>
+<h4>2. From apology to return: what the board changed</h4>
+<p>On 8 November, Nvidia published on its website a letter from Huang to employees. He admitted being unfaithful to his wife and apologised to his family and employees; the letter reads: “I owe my family and all of you an apology.” The letter does not identify the other person; on the national-security concerns raised by reporting, he promised to cooperate with the board’s independent investigation, without making any factual determination about those concerns. [6]</p>
+<p>On 12 November, Nvidia announced Huang’s resignation, with Kress becoming interim chief executive while continuing as finance chief. TechCrunch reported that day, citing regulatory filings, that the board had accepted the resignation the day before. As with the reinstatement, the date the board decided and the date the company published the news need to be kept apart here too. [5]</p>
+<p>TechCrunch reported that Chairman Harvey C. Jones said on the third-quarter earnings call that there was no intention to reinstate Huang, and that the company had engaged Heidrick &amp; Struggles to find a permanent successor. [1] An interim appointment solves who signs and who runs management; hiring a headhunter shows the board had set about finding a long-term successor; the eventual reinstatement took another path.</p>
+<p>On 23 November, the company’s explanation was that, after multiple discussions and meetings with Huang, the board was satisfied with his candour and leadership, and had also heard the views of senior US government figures. [2] That shows what reasons the board publicly chose; it does not disclose what materials it saw, how it weighed disagreements among them, or why those reasons were enough for it to abandon the succession plan it had started.</p>
+<p>The board can decide first who runs the company; the investigation committee still has to finish checking the materials it holds. The two can happen at once, but the board’s judgement has to withstand a more specific question: did it rest on facts already checked, or on a risk judgement about matters not yet verified? The announcement does not say, item by item. That explains why the outside world is still waiting for further disclosure better than asking whether each director changed their private mind. [2]</p>
+<h4>3. What is confirmed, and what has no conclusion yet</h4>
+<p>What Huang admitted in his public letter was being unfaithful to his wife. [6] TechCrunch and CNN separately reported on affairs involving several relationships; both outlets also mentioned that US officials suspect one of the women may be connected to Chinese intelligence services. [1][4] The public letter does not confirm who the other person was; officials’ suspicions, relayed by media, cannot prove the person’s identity, any leaking of secrets, or any wrongdoing.</p>
+<p>Nvidia’s announcement is narrower: because of reports that Huang had been a target of foreign intelligence activity, the board formed an investigation committee made up only of independent directors, and engaged independent counsel to assist. The company says the investigation will continue until it is complete, and that Huang has promised to cooperate. [2] “Target” here describes the situation as reported; it is not a company finding that Huang took part in intelligence activity; and a committee starting an investigation does not mean it has proved the reports true.</p>
+<p>The board says that, based on input from senior US government figures, it believes the reinstatement creates no national-security risk. [2] TechCrunch reported that Trump publicly supported the reinstatement; CNN reported that Trump said he communicated directly with the board, and cited people familiar with the matter as saying Vice President Vance was also involved. [1][4] One side publicly backing a candidate and another side making a personnel judgement are not the same as the authorities publishing a testable risk assessment.</p>
+<p>As of this round of verification, no complete government risk assessment, no evidence reviewed by the independent committee, and no final report has been obtained. CNN reported that Attorney General Todd Blanche, asked whether national-security concerns or potential wrongdoing had been ruled out before Huang’s reinstatement, did not answer directly, and did not confirm that the Department of Justice had opened an investigation into Huang or Nvidia. [4] His non-comment cannot be read as a clarification, and the existence of an officially confirmed investigation cannot be inferred backwards from it either.</p>
+<p>Different kinds of material carry different weight. A company announcement shows what the board declared; a regulatory filing pins down the effective date of a personnel decision; both come from the same company, so they do not count as two independent verifications. [2][3] The employee letter the company published can verify what Huang said; it cannot verify the details of relationships outside the letter. [6] What officials said privately can currently be cited only through media reports, not used in place of a formal government document. [4]</p>
+<h4>4. Beyond the company investigation: Congress and export controls are two more lines</h4>
+<p>According to CNN, Huang is scheduled to be questioned by the House Intelligence Committee on 1 December and to testify before the Senate Banking Committee on 3 December; the Associated Press confirmed to readers that the Senate session is arranged as a public hearing. [4][7] Both are still to take place. CNN recorded questioning from lawmakers of both parties, among them the chairs of three House committees jointly stating that the reinstatement had not removed the national-security questions they intend to pursue; the Associated Press reported that Democratic Senator Elizabeth Warren pressed the question of what role US government officials played in the decision. [4][7] Congress is still asking, but a scheduled hearing is not a hearing’s result, and it cannot stand in for the conclusions of the company’s internal investigation.</p>
+<p>Export controls are a separate line. CNN reported that the US Department of Commerce’s Bureau of Industry and Security (BIS) plans to place Megaspeed, a Singapore company and Nvidia chip customer, on the Entity List; CNN said the relevant notice was awaiting publication at the time, and that US authorities had been investigating since 2024 whether the company breached export controls. [4] This line asks how chips move and who the end user is. A planned listing is not a result in force, and it cannot prove that Nvidia or Huang broke the law.</p>
+<p>Nvidia announced on 17 November that it had established a National Security and Export Control Oversight Committee; the 23 November reinstatement announcement mentioned the arrangement again, saying it is engaging counsel with national-security experience for the committee and will recruit a chief compliance officer. [2][8] The oversight committee is responsible for continuing oversight of trade compliance and national-security risks; it is not the same body as the committee running this independent investigation. The company discloses that the chief compliance officer will report to the Nominating and Corporate Governance Committee, but the announcement does not say when the recruitment will be completed, and it cannot be used to judge whether the oversight is already working. [2]</p>
+<p>From the establishing announcement, the existing national-security team and the global trade compliance team will report to the new oversight committee, and the committee will also draw on outside experts. [8] That announcement is more useful than the committee’s name alone: it sets out where the board intends to get its information. What to watch next is whether internal teams can report a concern about a specific transaction promptly, and whether the committee can track what happens after it receives information — rather than treating the appointment of members as remediation completed. [8]</p>
+<h4>5. The share price reacted to the reinstatement; what everyone else still has to wait for</h4>
+<p>TechCrunch reported that Nvidia’s shares rose sharply in pre-market trading and were up 30% at the official open; at 9:51 a.m. Eastern Time they stood at US$159.95 per share, up 27%. [1] The second figure is an intraday snapshot, not the pre-market gain or a closing price; this article has not independently re-checked it against exchange historical data. Market prices show that at that moment someone traded at a higher price; they do not show that the rise was driven entirely by the reinstatement, still less do they verify the board’s security judgement.</p>
+<p>For investors, what explains the governance change better than the opening numbers is whether the board can next account for the basis of the reinstatement, the investigation’s progress and the scope of disclosure. When following the two congressional hearings, questions about the company’s processes can also be kept separate from questions about how the government took part in the decision: the first concern how Nvidia manages export compliance, the second whose judgement the board borrowed. Schedules and lawmakers’ statements are tracking leads, not a complete set of evidence. [2][4][7]</p>
+<p>For Nvidia’s directors and compliance teams, the new structure will be tested in how everyday exceptions are handled: when the trade compliance team finds end-user information missing, can it pause the review and report the problem directly to someone with authority to act; and do management and the board keep written records of such escalations? For cloud providers buying Nvidia chips or computing power, the more practical approach is to check supply, resale and end-user records, distinguish the scope and effective dates of regulatory notices, not extend one customer’s case to all transactions, and not treat the founder’s reinstatement as a signal that licensing conditions have changed. [2][4][8]</p>
+<p>For general readers, when judging what the next piece of news adds, ask first whether what has been made public is material or a statement of position. Hearing testimony, documents formally published by regulators, and findings publicly set out by the investigation committee each answer different questions. The board has decided who leads the company; whether the export-control concerns are proved, and where responsibility lies, depends on those later materials, not on answers read out of the reinstatement decision. [2][4][7]</p>
+<h4>Source list | Sources and dates</h4>
+<p>(Verified as of 24 November 2026 in this round; dates are those shown in the originals or the file dates):</p>
+<ul class="src-list">
+<li>[1] TechCrunch, Kirsten Korosec, 2026-11-23, <a href="https://techcrunch.com/2026/11/23/nvidia-reverses-course-and-brings-jensen-huang-back-as-ceo/" target="_blank" rel="noopener">Nvidia reverses course and brings Jensen Huang back as CEO</a>; the original order source, read and retained in full.</li>
+<li>[2] NVIDIA Newsroom, 2026-11-23, <a href="https://nvidianews.nvidia.com/news/nvidia-board-reinstates-jensen-huang-as-president-ceo-and-board-director" target="_blank" rel="noopener">board reinstatement announcement</a>; read and retained in full.</li>
+<li>[3] NVIDIA, signed 2026-11-23, event date 2026-11-22, <a href="https://d18rn0p25nwr6d.cloudfront.net/CIK-0001045810/d56080ad-0d8b-401a-b284-e3308341659a.pdf" target="_blank" rel="noopener">Form 8-K, PDF hosted on the company’s investor-relations site</a>; full text extracted from the PDF and read; a direct request to the SEC’s own site returned 403. [2] and [3] are the same company source.</li>
+<li>[4] CNN, 2026-11-23, <a href="https://us.cnn.com/2026/11/23/tech/nvidia-reinstates-jensen-huang-ceo" target="_blank" rel="noopener">Nvidia board reinstates Jensen Huang as CEO</a>; the retained live report was read; page content changes as it is updated.</li>
+<li>[5] TechCrunch, Ram Iyer and Julie Bort, 2026-11-12, <a href="https://techcrunch.com/2026/11/12/nvidias-jensen-huang-resigns-chipmaker-names-cfo-colette-kress-as-interim-ceo/" target="_blank" rel="noopener">Nvidia’s Jensen Huang resigns, chipmaker names CFO Colette Kress as interim CEO</a>; full text fetched and read; the date the resignation was accepted is as that report relays from regulatory filings. [1] and [5] are the same outlet.</li>
+<li>[6] NVIDIA Newsroom, Jensen Huang, 2026-11-08, <a href="https://nvidianews.nvidia.com/news/a-message-to-our-company" target="_blank" rel="noopener">A Message to Our Company</a>; the full text of the employee email as published by Nvidia.</li>
+<li>[7] Associated Press, Lisa Mascaro and Mary Clare Jalonick, 2026-11-23, <a href="https://www.pbs.org/newshour/politics/huangs-reinstatement-at-nvidia-sparks-fury-in-congress-as-lawmakers-move-forward-with-hearings" target="_blank" rel="noopener">Huang’s reinstatement at Nvidia sparks fury in Congress as lawmakers move forward with hearings</a>; carried by PBS News; full text fetched and read.</li>
+<li>[8] NVIDIA Newsroom, 2026-11-17, <a href="https://nvidianews.nvidia.com/news/nvidia-board-of-directors-establishes-national-security-and-export-control-oversight-committee" target="_blank" rel="noopener">NVIDIA Board of Directors Establishes National Security and Export Control Oversight Committee</a>; the full establishing announcement fetched and read.</li>
+</ul>
+<p class="src"><a href="posts/9/">Open the full text on its own page</a></p>
+</div></dialog>
     <!-- 发布长文时，将下面的卡片和详情复制到 #deepCards，替换编号、文案和链接。 -->
     <template id="deepCardTemplate">
       <article class="card pub pub-compact">
-        <h3>长文标题</h3>
-        <p class="summary">长文导语</p>
+        <h3 class="lz">长文标题</h3>
+        <h3 class="le">Long-form title</h3>
+        <p class="summary lz">长文导语</p>
+        <p class="summary le">Long-form lede</p>
         <div class="acts">
-          <button type="button" class="b-detail" data-dialog="deepDetail-N" aria-haspopup="dialog">看详情</button>
-          <a class="pill" href="https://example.com/" target="_blank" rel="noopener">原文</a>
+          <button type="button" class="b-detail" data-dialog="deepDetail-N" aria-haspopup="dialog"><span class="lz">看详情</span><span class="le">View details</span></button>
+          <a class="pill" href="https://example.com/" target="_blank" rel="noopener"><span class="lz">原文</span><span class="le">Original</span></a>
         </div>
       </article>
       <dialog class="modal detail pub" id="deepDetail-N" aria-labelledby="deepDetailTitle-N">
         <div class="detail-head">
-          <h3 id="deepDetailTitle-N">长文标题</h3>
+          <h3 id="deepDetailTitle-N" class="lz">长文标题</h3>
+          <h3 class="le">Long-form title</h3>
           <button type="button" class="pill" data-close autofocus>关闭</button>
         </div>
         <!-- 在此放入静态全文正文（含信源）。 -->
-        <p class="src"><a href="posts/N/">在独立页打开</a></p>
+        <p class="src"><a href="posts/N/"><span class="lz">在独立页打开</span><span class="le">Open on its own page</span></a></p>
       </dialog>
     </template>
   </section>
@@ -720,52 +1091,56 @@
 
   <!-- ⑤ 点单台（试一试） -->
   <section id="pool">
-    <span class="tag sun">试一试</span>
-    <h2>点单台</h2>
-    <p class="sec-note">先把外部信源加进下面的列表，再点条目上的「深挖成长文」或「做成摘要」——会弹出邀请码对话框，填对即在本页直接下单，不用跳去别处。之后全自动：采编生产 → 终审 → 直接发布。动态列表上方就是「我的订单」，实时同步每张单的状态。</p>
+    <span class="tag sun lz">试一试</span>
+    <span class="tag sun le">Try it</span>
+    <h2 class="lz">点单台</h2>
+    <h2 class="le">The Order Desk</h2>
+    <p class="sec-note lz">先把外部信源加进下面的列表，再点条目上的「深挖成长文」或「做成摘要」——会弹出邀请码对话框，填对即在本页直接下单，不用跳去别处。之后全自动：采编生产 → 终审 → 直接发布。动态列表上方就是「我的订单」，实时同步每张单的状态。</p>
+    <p class="sec-note le">First add an external source to the list below, then click “Turn into a long article” or “Make a summary” on an item — an invite-code dialog pops up; enter the right code and the order is placed right on this page, no need to go elsewhere. After that it is fully automatic: editorial production → final review → published directly. Right above the feed list is “My orders,” syncing the status of every order in real time.</p>
     <div class="card">
       <form class="add" id="addForm" novalidate>
         <input type="url" id="srcUrl" placeholder="粘贴一条外部信源链接（http/https）" aria-label="信源链接">
         <input type="text" id="srcTitle" placeholder="标题（可选，不填用域名）" aria-label="标题（可选）">
-        <button type="submit">加一条外部信源</button>
+        <button type="submit"><span class="lz">加一条外部信源</span><span class="le">Add an external source</span></button>
       </form>
       <p class="err" id="formErr"></p>
       <p class="pool-note" id="orderMsg" style="display:none"></p>
-      <h3 style="margin:16px 0 8px">我的订单 · 状态</h3>
-      <ul class="feed" id="orderList"><li class="none">正在同步订单状态…</li></ul>
-      <p class="pool-note">状态来自仓库订单箱（GitHub Issues）：待接单 → 已接单 → 生产中 → 已发布。点订单标题可查看详情。</p>
+      <h3 style="margin:16px 0 8px"><span class="lz">我的订单 · 状态</span><span class="le">My orders · Status</span></h3>
+      <ul class="feed" id="orderList"><li class="none"><span class="lz">正在同步订单状态…</span><span class="le">Syncing order statuses…</span></li></ul>
+      <p class="pool-note lz">状态来自仓库订单箱（GitHub Issues）：待接单 → 已接单 → 生产中 → 已发布。点订单标题可查看详情。</p>
+      <p class="pool-note le">Statuses come from the repository order box (GitHub Issues): Awaiting pickup → Picked up → In production → Published. Click an order title to see its details.</p>
       <ul class="feed" id="feedList"></ul>
-      <div class="feed-empty" id="feedEmpty">动态列表是空的。加一条信源进来，它会出现在这里，等你点单。</div>
-      <button type="button" class="pill feed-more" id="feedMore" data-dialog="feedDialog" aria-haspopup="dialog">查看全部动态（共 0 条）</button>
+      <div class="feed-empty" id="feedEmpty"><span class="lz">动态列表是空的。加一条信源进来，它会出现在这里，等你点单。</span><span class="le">The feed list is empty. Add a source and it will appear here, waiting for your order.</span></div>
+      <button type="button" class="pill feed-more" id="feedMore" data-dialog="feedDialog" aria-haspopup="dialog"><span class="lz">查看全部动态（共 0 条）</span><span class="le">View all feed items (0 in total)</span></button>
       <div class="done-cols">
         <div>
-          <h3>深度思考成品 · <span class="counts" id="deepCount">0</span></h3>
-          <ul id="deepDone"><li class="none">暂无</li></ul>
+          <h3><span class="lz">深度思考成品 · </span><span class="le">Deep Thinking, finished · </span><span class="counts" id="deepCount">0</span></h3>
+          <ul id="deepDone"><li class="none"><span class="lz">暂无</span><span class="le">None yet</span></li></ul>
         </div>
         <div>
-          <h3>值得分享成品 · <span class="counts" id="shareCount">0</span></h3>
-          <ul id="shareDone"><li class="none">暂无</li></ul>
+          <h3><span class="lz">值得分享成品 · </span><span class="le">Worth Sharing, finished · </span><span class="counts" id="shareCount">0</span></h3>
+          <ul id="shareDone"><li class="none"><span class="lz">暂无</span><span class="le">None yet</span></li></ul>
         </div>
       </div>
-      <p class="pool-note">已划过 <span class="counts" id="skipCount">0</span> 条。划过只是本页里的忽略动作，不会下单。</p>
+      <p class="pool-note"><span class="lz">已划过 <span class="counts" id="skipCount">0</span> 条。划过只是本页里的忽略动作，不会下单。</span><span class="le"><span class="counts" id="skipCountEn">0</span> items skipped. Skipping is only an ignore action on this page; it places no order.</span></p>
     </div>
     <dialog class="modal detail" id="feedDialog" aria-labelledby="feedDialogTitle">
       <div class="detail-head">
-        <h3 id="feedDialogTitle">全部动态</h3>
-        <button type="button" class="pill" data-close autofocus>关闭</button>
+        <h3 id="feedDialogTitle"><span class="lz">全部动态</span><span class="le">All feed items</span></h3>
+        <button type="button" class="pill" data-close autofocus><span class="lz">关闭</span><span class="le">Close</span></button>
       </div>
       <ul class="feed" id="feedAll"></ul>
-      <p class="feed-empty" id="feedAllEmpty">暂无动态。</p>
-      <p class="pool-note" id="feedLimit" hidden>此处显示最新 20 条。</p>
+      <p class="feed-empty" id="feedAllEmpty"><span class="lz">暂无动态。</span><span class="le">No feed items yet.</span></p>
+      <p class="pool-note" id="feedLimit" hidden><span class="lz">此处显示最新 20 条。</span><span class="le">The latest 20 items are shown here.</span></p>
     </dialog>
     <dialog class="modal" id="codeModal" aria-labelledby="codeModalTitle">
-      <h3 id="codeModalTitle">填写邀请码</h3>
+      <h3 id="codeModalTitle"><span class="lz">填写邀请码</span><span class="le">Enter the invite code</span></h3>
       <p class="m-sub" id="codeModalSub"></p>
       <input type="text" id="codeInput" placeholder="邀请码" aria-label="邀请码" autocomplete="off" autofocus>
       <p class="m-err" id="codeErr"></p>
       <div class="m-acts">
-        <button type="button" class="m-cancel" id="codeCancel">放弃下单</button>
-        <button type="button" class="m-ok" id="codeOk">提交订单</button>
+        <button type="button" class="m-cancel" id="codeCancel"><span class="lz">放弃下单</span><span class="le">Cancel order</span></button>
+        <button type="button" class="m-ok" id="codeOk"><span class="lz">提交订单</span><span class="le">Submit order</span></button>
       </div>
     </dialog>
   </section>
@@ -775,289 +1150,410 @@
   <!-- ⑥ 采编 Bot -->
   <section id="editor">
     <div class="shape stripes" style="top:2px; right:16px"></div>
-    <span class="tag">幕后</span>
-    <h2>采编 Bot</h2>
-    <p class="sec-note">成品出自 Hermes 的采编 Bot（editor）。它不自己选题、不自动发布，只接主编点过的单：</p>
+    <span class="tag lz">幕后</span>
+    <span class="tag le">Behind the scenes</span>
+    <h2 class="lz">采编 Bot</h2>
+    <h2 class="le">The Editorial Bot</h2>
+    <p class="sec-note lz">成品出自 Hermes 的采编 Bot（editor）。它不自己选题、不自动发布，只接主编点过的单：</p>
+    <p class="sec-note le">Finished pieces come from Hermes’ editorial bot (editor). It does not pick its own topics and does not publish on its own; it only takes orders the editors have placed:</p>
     <div class="bot-grid">
       <div class="card">
-        <h3>深挖长文</h3>
-        <p>把点中的动态写成 Qdaily 式深度解析。它已用 Qdaily 历史长文完成风格训练，篇幅与结构有硬标准：2,200–3,500 字、4–6 个小标题、至少 3 个独立来源、必有限制与未确认专节。</p>
+        <h3 class="lz">深挖长文</h3>
+        <h3 class="le">Deep-dive long reads</h3>
+        <p class="lz">把点中的动态写成 Qdaily 式深度解析。它已用 Qdaily 历史长文完成风格训练，篇幅与结构有硬标准：2,200–3,500 字、4–6 个小标题、至少 3 个独立来源、必有限制与未确认专节。</p>
+      <p class="le">Turns an ordered feed item into a Qdaily-style deep reading. It has completed style training on historical Qdaily long reads, and length and structure follow hard standards: 2,200–3,500 Chinese characters, 4–6 subheadings, at least 3 independent sources, and a mandatory section on limitations and unconfirmed matters.</p>
       </div>
       <div class="card">
-        <h3>摘要大纲 + 想法建议</h3>
-        <p>把值得分享的内容分解成结构化大纲、一句话摘要置顶，再单列一节「给读者的想法与建议」——编辑提炼的判断与原文事实分开排版，不冒充原文结论。</p>
+        <h3 class="lz">摘要大纲 + 想法建议</h3>
+        <h3 class="le">Summary outline + ideas &amp; suggestions</h3>
+        <p class="lz">把值得分享的内容分解成结构化大纲、一句话摘要置顶，再单列一节「给读者的想法与建议」——编辑提炼的判断与原文事实分开排版，不冒充原文结论。</p>
+      <p class="le">Breaks share-worthy content into a structured outline with a one-line summary on top, then sets out a separate section, “Ideas and suggestions for readers” — editorial judgement is laid out separately from the facts of the original, and never passed off as the original’s conclusions.</p>
       </div>
       <div class="card">
-        <h3>补采与终审</h3>
-        <p>信息不足时它不会硬写：经总控唤起 researcher 查证、coder 执行采集补料；成稿必交 reviewer 终审（与生产者错开模型），终审通过即自动发布。</p>
+        <h3 class="lz">补采与终审</h3>
+        <h3 class="le">Extra reporting &amp; final review</h3>
+        <p class="lz">信息不足时它不会硬写：经总控唤起 researcher 查证、coder 执行采集补料；成稿必交 reviewer 终审（与生产者错开模型），终审通过即自动发布。</p>
+      <p class="le">When information is insufficient, it does not force the writing: through the control room it calls a researcher to verify and a coder to run collection and gather extra material; every finished draft must pass a reviewer’s final review (on a different model from the producer), and once the review passes, it is published automatically.</p>
       </div>
     </div>
-    <div class="pipe">
+    <div class="pipe lz">
       <span>editor 采编</span><span class="arr">→</span>
       <span>researcher / coder 补采</span><span class="arr">→</span>
       <span>reviewer 终审</span><span class="arr">→</span>
       <span>终审通过自动发布</span>
     </div>
-  </section>
+  <div class="pipe le"><span>editor produces</span><span class="arr">→</span><span>researcher / coder gather more</span><span class="arr">→</span><span>reviewer final review</span><span class="arr">→</span><span>published automatically once the review passes</span></div></section>
 
   <!-- 页脚 -->
   <footer>
-    <p><strong>每日观察 · Daily Observation</strong>——新版结构自 2026-11-22 起。</p>
-    <p>本站所有成品必附信源链接：长文文末有完整来源清单，摘要卡片带原文链接，点单台里的每条动态自带出处。</p>
+    <p class="lz"><strong>每日观察 · Daily Observation</strong>——新版结构自 2026-11-22 起。</p>
+    <p class="le"><strong>Daily Observation · 每日观察</strong> — the new structure has been in place since 2026-11-22.</p>
+    <p class="lz">本站所有成品必附信源链接：长文文末有完整来源清单，摘要卡片带原文链接，点单台里的每条动态自带出处。</p>
+  <p class="le">Every finished piece on this site carries its source links: long reads have a full source list at the end, summary cards link to the original, and every feed item on the Order Desk comes with its origin.</p>
   </footer>
 
 </div>
 
-<script>
-(function(){
+<script>(function(){
   "use strict";
-  var form = document.getElementById('addForm');
-  var urlInput = document.getElementById('srcUrl');
-  var titleInput = document.getElementById('srcTitle');
-  var err = document.getElementById('formErr');
-  var feed = document.getElementById('feedList');
-  var feedEmpty = document.getElementById('feedEmpty');
-  var feedAll = document.getElementById('feedAll');
-  var feedMore = document.getElementById('feedMore');
-  var feedDialog = document.getElementById('feedDialog');
-  var feedItems = [];
-  var deepDone = document.getElementById('deepDone');
-  var shareDone = document.getElementById('shareDone');
-  var counts = { deep:0, share:0, skip:0 };
+  /* Bilingual toggle (Plan A pattern, as approved in the sample):
+     paired .lz (Chinese, verbatim) / .le (English) blocks; CSS keyed on
+     <html data-lang> hides the inactive language; the choice persists in
+     localStorage under "qdaily-lang" and defaults to Chinese.
+     A "qdaily-lang" event is dispatched so dynamic UI can re-render. */
+  var KEY = "qdaily-lang";
+  var PH = {
+    srcUrl: { zh: ["粘贴一条外部信源链接（http/https）", "信源链接"],
+              en: ["Paste a link to an external source (http/https)", "Source link"] },
+    srcTitle: { zh: ["标题（可选，不填用域名）", "标题（可选）"],
+                en: ["Title (optional — the domain is used if left blank)", "Title (optional)"] },
+    codeInput: { zh: ["邀请码", "邀请码"],
+                 en: ["Invite code", "Invite code"] }
+  };
+  function setLang(l){
+    document.documentElement.setAttribute("data-lang", l);
+    document.documentElement.setAttribute("lang", l === "en" ? "en" : "zh-CN");
+    try { localStorage.setItem(KEY, l); } catch (e) {}
+    var bz = document.getElementById("btn-zh"), be = document.getElementById("btn-en");
+    if (bz) bz.setAttribute("aria-pressed", l === "zh" ? "true" : "false");
+    if (be) be.setAttribute("aria-pressed", l === "en" ? "true" : "false");
+    Object.keys(PH).forEach(function(id){
+      var el = document.getElementById(id);
+      if (el) { el.placeholder = PH[id][l][0]; el.setAttribute("aria-label", PH[id][l][1]); }
+    });
+    if (window.__QD_TITLES) document.title = window.__QD_TITLES[l];
+    document.dispatchEvent(new CustomEvent("qdaily-lang", { detail: l }));
+  }
+  var saved = "zh";
+  try { saved = localStorage.getItem(KEY) || "zh"; } catch (e) {}
+  if (saved !== "en") saved = "zh";
+  var bz = document.getElementById("btn-zh"), be = document.getElementById("btn-en");
+  if (bz) bz.addEventListener("click", function(){ setLang("zh"); });
+  if (be) be.addEventListener("click", function(){ setLang("en"); });
+  /* every close button inside a dialog (both languages) closes its dialog */
+  document.querySelectorAll("dialog [data-close]").forEach(function(b){
+    b.addEventListener("click", function(){ var d = b.closest("dialog"); if (d) d.close(); });
+  });
+  setLang(saved);
+})();
+</script><script>(function(){
+"use strict";
+/* Bilingual UI strings (full rollout): JS-generated text renders from this
+table, keyed by the current language; the toggle dispatches a
+"qdaily-lang" event and the dynamic regions re-render. Internal order
+type values sent to the relay stay the original Chinese strings. */
+var LANG = document.documentElement.getAttribute('data-lang') === 'en'? 'en': 'zh';
+var STR = {
+zh: {
+viewAll: function(n){ return '查看全部动态（共 ' + n + ' 条）';},
+sourcePrefix: '信源：',
+fromFeed: '来自动态 · ',
+unknownSource: '未知来源',
+srcManual: '手动添加',
+btnDeep: '深挖成长文', btnShare: '做成摘要', btnSkip: '划过',
+typeDeep: '深挖长文', typeShare: '做成摘要',
+errLink: '链接格式不对：请粘贴一条以 http:// 或 https:// 开头的完整链接。',
+noneYet: '暂无',
+noOrders: '还没有订单。下第一张单试试。',
+ordersFail: '订单状态暂时同步不到，稍后再看。',
+submitOrder: '提交订单', submitting: '提交中…', resubmit: '重新提交',
+codeEmpty: '先填邀请码再提交。',
+codeWrong: '邀请码不对，请重新填写；也可以点「放弃下单」关掉弹窗。',
+submitFailStatus: function(s){ return '提交失败（' + s + '），可以重试，或点「放弃下单」关掉弹窗。';},
+submitFailNet: '提交失败：网络问题，可以重试，或点「放弃下单」关掉弹窗。',
+orderOk: function(n){ return '已下单，订单号 #' + n + '。全自动流程已排队，上方「我的订单」会同步状态。';},
+st_published: '已发布', st_producing: '生产中', st_accepted: '已接单', st_waiting: '待接单'
+},
+en: {
+viewAll: function(n){ return 'View all feed items (' + n + ' in total)';},
+sourcePrefix: 'Source: ',
+fromFeed: 'From the feed · ',
+unknownSource: 'Unknown source',
+srcManual: 'Added manually',
+btnDeep: 'Turn into a long article', btnShare: 'Make a summary', btnSkip: 'Skip',
+typeDeep: 'Deep-dive long article', typeShare: 'Summary',
+errLink: 'That link doesn’t look right: please paste a complete link starting with http:// or https://.',
+noneYet: 'None yet',
+noOrders: 'No orders yet. Place the first one and try it out.',
+ordersFail: 'Order statuses can’t be synced right now; check back in a bit.',
+submitOrder: 'Submit order', submitting: 'Submitting…', resubmit: 'Submit again',
+codeEmpty: 'Enter the invite code before submitting.',
+codeWrong: 'That invite code isn’t right — please enter it again, or click “Cancel order” to close this dialog.',
+submitFailStatus: function(s){ return 'Submission failed (' + s + '). You can try again, or click “Cancel order” to close this dialog.';},
+submitFailNet: 'Submission failed: a network problem. You can try again, or click “Cancel order” to close this dialog.',
+orderOk: function(n){ return 'Order placed, order number #' + n + '. The fully automatic pipeline is queued; “My orders” above will sync its status.';},
+st_published: 'Published', st_producing: 'In production', st_accepted: 'Picked up', st_waiting: 'Awaiting pickup'
+}
+};
+function t(k){ return STR[LANG][k];}
+var SRC_MANUAL = '手动添加';
+var form = document.getElementById('addForm');
+var urlInput = document.getElementById('srcUrl');
+var titleInput = document.getElementById('srcTitle');
+var err = document.getElementById('formErr');
+var feed = document.getElementById('feedList');
+var feedEmpty = document.getElementById('feedEmpty');
+var feedAll = document.getElementById('feedAll');
+var feedMore = document.getElementById('feedMore');
+var feedDialog = document.getElementById('feedDialog');
+var feedItems = [];
+var deepDone = document.getElementById('deepDone');
+var shareDone = document.getElementById('shareDone');
+var counts = { deep:0, share:0, skip:0};
+var doneItems = { deep: [], share: []};
 
-  function refreshCounts(){
-    document.getElementById('deepCount').textContent = counts.deep;
-    document.getElementById('shareCount').textContent = counts.share;
-    document.getElementById('skipCount').textContent = counts.skip;
-  }
-  function renderFeeds(){
-    var latest = feedItems.slice(0, 20);
-    feed.replaceChildren(...latest.slice(0, 10).map(makeFeedItem));
-    feedAll.replaceChildren(...latest.map(makeFeedItem));
-    feedEmpty.hidden = document.getElementById('feedAllEmpty').hidden = latest.length > 0;
-    document.getElementById('feedLimit').hidden = feedItems.length <= latest.length;
-    feedMore.textContent = '查看全部动态（共 ' + latest.length + ' 条）';
-  }
-  function removeFeedItem(item){
-    var index = feedItems.indexOf(item);
-    if (index === -1) return;
-    var list = feedDialog.open ? feedAll : feed;
-    var restoreFocus = list.contains(document.activeElement);
-    feedItems.splice(index, 1);
-    renderFeeds();
-    if (restoreFocus) {
-      var next = list.children[Math.min(index, list.children.length - 1)];
-      var fallback = feedDialog.open ? feedDialog.querySelector('[data-close]') : feedMore;
-      (next ? next.querySelector('.b-deep') : fallback).focus({preventScroll:true});
-    }
-  }
-  function onBackdropClick(dialog, close){
-    dialog.addEventListener('click', function(e){
-      if (e.target !== dialog) return;
-      var bounds = dialog.getBoundingClientRect();
-      if (e.clientX < bounds.left || e.clientX > bounds.right || e.clientY < bounds.top || e.clientY > bounds.bottom) close();
-    });
-  }
-  document.querySelectorAll('dialog.detail').forEach(function(dialog){
-    function close(){ dialog.close(); }
-    dialog.querySelector('[data-close]').addEventListener('click', close);
-    onBackdropClick(dialog, close);
-  });
-  document.querySelectorAll('button[data-dialog]').forEach(function(button){
-    button.addEventListener('click', function(){
-      var dialog = document.getElementById(button.dataset.dialog);
-      dialog.showModal();
-      dialog.scrollTop = 0;
-    });
-  });
-  function dropNone(ul){
-    var n = ul.querySelector('.none');
-    if (n) n.remove();
-  }
-  function addDone(ul, title, url){
-    dropNone(ul);
-    var li = document.createElement('li');
-    var t = document.createElement('strong');
-    t.textContent = title;
-    var br = document.createElement('br');
-    var a = document.createElement('a');
-    a.href = url; a.target = '_blank'; a.rel = 'noopener';
-    a.textContent = '信源：' + url;
-    li.appendChild(t); li.appendChild(br); li.appendChild(a);
-    ul.appendChild(li);
-  }
-  function makeFeedItem(item){
-    var li = document.createElement('li');
-    var t = document.createElement('div');
-    t.className = 't'; t.textContent = item.title;
-    var u = document.createElement('div');
-    u.className = 'u';
-    var a = document.createElement('a');
-    a.href = item.url; a.target = '_blank'; a.rel = 'noopener'; a.textContent = item.url;
-    u.appendChild(a);
-    var meta = document.createElement('div');
-    meta.className = 'u';
-    meta.textContent = '来自动态 · ' + (item.source || '未知来源') + (item.date ? ' · ' + item.date : '');
-    var acts = document.createElement('div');
-    acts.className = 'acts';
-    function btn(label, cls, fn){
-      var b = document.createElement('button');
-      b.type = 'button'; b.className = cls; b.textContent = label;
-      b.addEventListener('click', fn);
-      return b;
-    }
-    acts.appendChild(btn('深挖成长文', 'b-deep', function(){
-      openCodeDialog('深挖长文', item);
-    }));
-    acts.appendChild(btn('做成摘要', 'b-share', function(){
-      openCodeDialog('做成摘要', item);
-    }));
-    acts.appendChild(btn('划过', 'b-skip', function(){
-      counts.skip++;
-      removeFeedItem(item);
-      refreshCounts();
-    }));
-    li.appendChild(t); li.appendChild(u); li.appendChild(meta); li.appendChild(acts);
-    return li;
-  }
-  fetch('feed.json', { cache: 'no-store' })
-    .then(function(r){ return r.ok ? r.json() : null; })
-    .then(function(data){
-      if (!data || !Array.isArray(data.items)) return;
-      data.items.forEach(function(item){
-        if (item && item.title && item.url) feedItems.push(item);
-      });
-      renderFeeds();
-    })
-    .catch(function(){ /* 动态清单读不到时，列表保持手动模式 */ });
-  form.addEventListener('submit', function(e){
-    e.preventDefault();
-    err.style.display = 'none';
-    var raw = urlInput.value.trim();
-    var parsed = null;
-    try { parsed = new URL(raw); } catch (ex) { parsed = null; }
-    if (!parsed || (parsed.protocol !== 'http:' && parsed.protocol !== 'https:')) {
-      err.textContent = '链接格式不对：请粘贴一条以 http:// 或 https:// 开头的完整链接。';
-      err.style.display = 'block';
-      return;
-    }
-    var title = titleInput.value.trim() || parsed.hostname;
-    feedItems.unshift({ title: title, url: parsed.href, source: '手动添加' });
-    urlInput.value = ''; titleInput.value = '';
-    renderFeeds();
-  });
-  var RELAY_URL = 'https://daily-observation-relay.bonapartechen.workers.dev';
-  function orderMsg(text, isErr){
-    var m = document.getElementById('orderMsg');
-    m.textContent = text;
-    m.style.display = 'block';
-    m.style.color = isErr ? '#c0392b' : '';
-  }
-  var pendingOrder = null;
-  var codeModal = document.getElementById('codeModal');
-  var codeInput = document.getElementById('codeInput');
-  var codeErr = document.getElementById('codeErr');
-  var codeOk = document.getElementById('codeOk');
-  function openCodeDialog(type, item){
-    pendingOrder = { type: type, title: item.title, url: item.url, item: item };
-    document.getElementById('codeModalSub').textContent = type + ' · ' + item.title;
-    codeInput.value = '';
-    codeErr.style.display = 'none';
-    codeOk.disabled = false;
-    codeOk.textContent = '提交订单';
-    codeModal.showModal();
-  }
-  function closeCodeDialog(){
-    codeModal.close();
-    pendingOrder = null;
-  }
-  function codeFail(text){
-    codeErr.textContent = text;
-    codeErr.style.display = 'block';
-    codeOk.disabled = false;
-    codeOk.textContent = '重新提交';
-    codeInput.select();
-  }
-  document.getElementById('codeCancel').addEventListener('click', closeCodeDialog);
-  onBackdropClick(codeModal, closeCodeDialog);
-  codeModal.addEventListener('cancel', function(e){ e.preventDefault(); closeCodeDialog(); });
-  codeModal.addEventListener('keydown', function(e){
-    if (e.isComposing) return;
-    if (e.key === 'Escape') { e.preventDefault(); closeCodeDialog(); }
-    if (e.key === 'Enter' && e.target === codeInput) { e.preventDefault(); codeOk.click(); }
-  });
-  codeOk.addEventListener('click', function(){
-    if (!pendingOrder) return;
-    var code = codeInput.value.trim();
-    if (!code) { codeFail('先填邀请码再提交。'); return; }
-    codeErr.style.display = 'none';
-    codeOk.disabled = true;
-    codeOk.textContent = '提交中…';
-    var order = pendingOrder;
-    fetch(RELAY_URL, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ type: order.type, title: order.title, url: order.url, code: code })
-    }).then(function(r){
-      return r.json().catch(function(){ return {}; }).then(function(j){ return { status: r.status, j: j }; });
-    }).then(function(res){
-      if (res.status === 201 && res.j.ok) {
-        if (pendingOrder === order) {
-          closeCodeDialog();
-          if (feedDialog.open) feedDialog.close();
-        }
-        if (order.type === '深挖长文') { counts.deep++; addDone(deepDone, order.title, order.url); }
-        else { counts.share++; addDone(shareDone, order.title, order.url); }
-        removeFeedItem(order.item); refreshCounts();
-        orderMsg('已下单，订单号 #' + res.j.number + '。全自动流程已排队，上方「我的订单」会同步状态。', false);
-        setTimeout(loadOrders, 1500);
-      } else if (pendingOrder !== order) {
-        return;
-      } else if (res.status === 403) {
-        codeFail('邀请码不对，请重新填写；也可以点「放弃下单」关掉弹窗。');
-      } else {
-        codeFail('提交失败（' + res.status + '），可以重试，或点「放弃下单」关掉弹窗。');
-      }
-    }).catch(function(){
-      if (pendingOrder === order) codeFail('提交失败：网络问题，可以重试，或点「放弃下单」关掉弹窗。');
-    });
-  });
-  function orderStatus(issue){
-    var names = issue.labels.map(function(l){ return l.name; });
-    if (issue.state === 'closed' || names.indexOf('已发布') >= 0) return '已发布';
-    if (names.indexOf('生产中') >= 0) return '生产中';
-    if (names.indexOf('已接单') >= 0) return '已接单';
-    return '待接单';
-  }
-  function loadOrders(){
-    var list = document.getElementById('orderList');
-    fetch('https://api.github.com/repos/BonaparteChen/daily-observation/issues?labels=' + encodeURIComponent('点单') + '&state=all&per_page=20')
-      .then(function(r){ return r.json(); })
-      .then(function(items){
-        list.innerHTML = '';
-        if (!items.length) {
-          var li = document.createElement('li'); li.className = 'none'; li.textContent = '还没有订单。下第一张单试试。';
-          list.appendChild(li); return;
-        }
-        items.forEach(function(issue){
-          var li = document.createElement('li');
-          var a = document.createElement('a');
-          a.href = issue.html_url; a.target = '_blank'; a.rel = 'noopener';
-          a.textContent = issue.title;
-          var chip = document.createElement('span');
-          chip.className = 'counts'; chip.textContent = '【' + orderStatus(issue) + '】';
-          li.appendChild(chip); li.appendChild(document.createTextNode(' ')); li.appendChild(a);
-          list.appendChild(li);
-        });
-      })
-      .catch(function(){
-        list.innerHTML = '';
-        var li = document.createElement('li'); li.className = 'none'; li.textContent = '订单状态暂时同步不到，稍后再看。';
-        list.appendChild(li);
-      });
-  }
-  loadOrders();
-  refreshCounts();
+function refreshCounts(){
+document.getElementById('deepCount').textContent = counts.deep;
+document.getElementById('shareCount').textContent = counts.share;
+document.getElementById('skipCount').textContent = counts.skip;
+var skEn = document.getElementById('skipCountEn');
+if (skEn) skEn.textContent = counts.skip;
+}
+function renderDoneList(ul, items){
+ul.innerHTML = '';
+if (!items.length) {
+var li0 = document.createElement('li'); li0.className = 'none'; li0.textContent = t('noneYet');
+ul.appendChild(li0); return;
+}
+items.forEach(function(it){
+var li = document.createElement('li');
+var tt = document.createElement('strong');
+tt.textContent = it.title;
+var br = document.createElement('br');
+var a = document.createElement('a');
+a.href = it.url; a.target = '_blank'; a.rel = 'noopener';
+a.textContent = t('sourcePrefix') + it.url;
+li.appendChild(tt); li.appendChild(br); li.appendChild(a);
+ul.appendChild(li);
+});
+}
+function renderDone(){
+renderDoneList(deepDone, doneItems.deep);
+renderDoneList(shareDone, doneItems.share);
+}
+function addDone(kind, title, url){
+doneItems[kind].push({ title: title, url: url});
+renderDone();
+}
+function renderFeeds(){
+var latest = feedItems.slice(0, 20);
+feed.replaceChildren(...latest.slice(0, 10).map(makeFeedItem));
+feedAll.replaceChildren(...latest.map(makeFeedItem));
+feedEmpty.hidden = document.getElementById('feedAllEmpty').hidden = latest.length > 0;
+document.getElementById('feedLimit').hidden = feedItems.length <= latest.length;
+feedMore.textContent = t('viewAll')(latest.length);
+}
+function removeFeedItem(item){
+var index = feedItems.indexOf(item);
+if (index === -1) return;
+var list = feedDialog.open? feedAll: feed;
+var restoreFocus = list.contains(document.activeElement);
+feedItems.splice(index, 1);
+renderFeeds();
+if (restoreFocus) {
+var next = list.children[Math.min(index, list.children.length - 1)];
+var fallback = feedDialog.open? feedDialog.querySelector('[data-close]'): feedMore;
+(next? next.querySelector('.b-deep'): fallback).focus({preventScroll:true});
+}
+}
+function onBackdropClick(dialog, close){
+dialog.addEventListener('click', function(e){
+if (e.target!== dialog) return;
+var bounds = dialog.getBoundingClientRect();
+if (e.clientX < bounds.left || e.clientX > bounds.right || e.clientY < bounds.top || e.clientY > bounds.bottom) close();
+});
+}
+document.querySelectorAll('dialog.detail').forEach(function(dialog){
+function close(){ dialog.close();}
+dialog.querySelector('[data-close]').addEventListener('click', close);
+onBackdropClick(dialog, close);
+});
+document.querySelectorAll('button[data-dialog]').forEach(function(button){
+button.addEventListener('click', function(){
+var dialog = document.getElementById(button.dataset.dialog);
+dialog.showModal();
+dialog.scrollTop = 0;
+});
+});
+function makeFeedItem(item){
+var li = document.createElement('li');
+var tt = document.createElement('div');
+tt.className = 't'; tt.textContent = item.title;
+var u = document.createElement('div');
+u.className = 'u';
+var a = document.createElement('a');
+a.href = item.url; a.target = '_blank'; a.rel = 'noopener'; a.textContent = item.url;
+u.appendChild(a);
+var meta = document.createElement('div');
+meta.className = 'u';
+var srcName = item.source === SRC_MANUAL? t('srcManual'): (item.source || t('unknownSource'));
+meta.textContent = t('fromFeed') + srcName + (item.date? ' · ' + item.date: '');
+var acts = document.createElement('div');
+acts.className = 'acts';
+function btn(label, cls, fn){
+var b = document.createElement('button');
+b.type = 'button'; b.className = cls; b.textContent = label;
+b.addEventListener('click', fn);
+return b;
+}
+acts.appendChild(btn(t('btnDeep'), 'b-deep', function(){
+openCodeDialog('深挖长文', item);
+}));
+acts.appendChild(btn(t('btnShare'), 'b-share', function(){
+openCodeDialog('做成摘要', item);
+}));
+acts.appendChild(btn(t('btnSkip'), 'b-skip', function(){
+counts.skip++;
+removeFeedItem(item);
+refreshCounts();
+}));
+li.appendChild(tt); li.appendChild(u); li.appendChild(meta); li.appendChild(acts);
+return li;
+}
+fetch('feed.json', { cache: 'no-store'})
+.then(function(r){ return r.ok? r.json(): null;})
+.then(function(data){
+if (!data ||!Array.isArray(data.items)) return;
+data.items.forEach(function(item){
+if (item && item.title && item.url) feedItems.push(item);
+});
+renderFeeds();
+})
+.catch(function(){ /* 动态清单读不到时，列表保持手动模式 */});
+form.addEventListener('submit', function(e){
+e.preventDefault();
+err.style.display = 'none';
+var raw = urlInput.value.trim();
+var parsed = null;
+try { parsed = new URL(raw);} catch (ex) { parsed = null;}
+if (!parsed || (parsed.protocol!== 'http:' && parsed.protocol!== 'https:')) {
+err.textContent = t('errLink');
+err.style.display = 'block';
+return;
+}
+var title = titleInput.value.trim() || parsed.hostname;
+feedItems.unshift({ title: title, url: parsed.href, source: SRC_MANUAL});
+urlInput.value = ''; titleInput.value = '';
+renderFeeds();
+});
+var RELAY_URL = 'https://daily-observation-relay.bonapartechen.workers.dev';
+function orderMsg(text, isErr){
+var m = document.getElementById('orderMsg');
+m.textContent = text;
+m.style.display = 'block';
+m.style.color = isErr? '#c0392b': '';
+}
+var pendingOrder = null;
+var codeModal = document.getElementById('codeModal');
+var codeInput = document.getElementById('codeInput');
+var codeErr = document.getElementById('codeErr');
+var codeOk = document.getElementById('codeOk');
+function openCodeDialog(type, item){
+pendingOrder = { type: type, title: item.title, url: item.url, item: item};
+document.getElementById('codeModalSub').textContent = (type === '深挖长文'? t('typeDeep'): t('typeShare')) + ' · ' + item.title;
+codeInput.value = '';
+codeErr.style.display = 'none';
+codeOk.disabled = false;
+codeOk.textContent = t('submitOrder');
+codeModal.showModal();
+}
+function closeCodeDialog(){
+codeModal.close();
+pendingOrder = null;
+}
+function codeFail(text){
+codeErr.textContent = text;
+codeErr.style.display = 'block';
+codeOk.disabled = false;
+codeOk.textContent = t('resubmit');
+codeInput.select();
+}
+document.getElementById('codeCancel').addEventListener('click', closeCodeDialog);
+onBackdropClick(codeModal, closeCodeDialog);
+codeModal.addEventListener('cancel', function(e){ e.preventDefault(); closeCodeDialog();});
+codeModal.addEventListener('keydown', function(e){
+if (e.isComposing) return;
+if (e.key === 'Escape') { e.preventDefault(); closeCodeDialog();}
+if (e.key === 'Enter' && e.target === codeInput) { e.preventDefault(); codeOk.click();}
+});
+codeOk.addEventListener('click', function(){
+if (!pendingOrder) return;
+var code = codeInput.value.trim();
+if (!code) { codeFail(t('codeEmpty')); return;}
+codeErr.style.display = 'none';
+codeOk.disabled = true;
+codeOk.textContent = t('submitting');
+var order = pendingOrder;
+fetch(RELAY_URL, {
+method: 'POST',
+headers: { 'Content-Type': 'application/json'},
+body: JSON.stringify({ type: order.type, title: order.title, url: order.url, code: code})
+}).then(function(r){
+return r.json().catch(function(){ return {};}).then(function(j){ return { status: r.status, j: j};});
+}).then(function(res){
+if (res.status === 201 && res.j.ok) {
+if (pendingOrder === order) {
+closeCodeDialog();
+if (feedDialog.open) feedDialog.close();
+}
+if (order.type === '深挖长文') { counts.deep++; addDone('deep', order.title, order.url);}
+else { counts.share++; addDone('share', order.title, order.url);}
+removeFeedItem(order.item); refreshCounts();
+orderMsg(t('orderOk')(res.j.number), false);
+setTimeout(loadOrders, 1500);
+} else if (pendingOrder!== order) {
+return;
+} else if (res.status === 403) {
+codeFail(t('codeWrong'));
+} else {
+codeFail(t('submitFailStatus')(res.status));
+}
+}).catch(function(){
+if (pendingOrder === order) codeFail(t('submitFailNet'));
+});
+});
+function orderStatusKey(issue){
+var names = issue.labels.map(function(l){ return l.name;});
+if (issue.state === 'closed' || names.indexOf('已发布') >= 0) return 'st_published';
+if (names.indexOf('生产中') >= 0) return 'st_producing';
+if (names.indexOf('已接单') >= 0) return 'st_accepted';
+return 'st_waiting';
+}
+function loadOrders(){
+var list = document.getElementById('orderList');
+fetch('https://api.github.com/repos/BonaparteChen/daily-observation/issues?labels=' + encodeURIComponent('点单') + '&state=all&per_page=20')
+.then(function(r){ return r.json();})
+.then(function(items){
+list.innerHTML = '';
+if (!items.length) {
+var li = document.createElement('li'); li.className = 'none'; li.textContent = t('noOrders');
+list.appendChild(li); return;
+}
+items.forEach(function(issue){
+var li = document.createElement('li');
+var a = document.createElement('a');
+a.href = issue.html_url; a.target = '_blank'; a.rel = 'noopener';
+a.textContent = issue.title;
+var chip = document.createElement('span');
+chip.className = 'counts'; chip.textContent = '';
+li.appendChild(chip); li.appendChild(document.createTextNode(' ')); li.appendChild(a);
+list.appendChild(li);
+});
+})
+.catch(function(){
+list.innerHTML = '';
+var li = document.createElement('li'); li.className = 'none'; li.textContent = t('ordersFail');
+list.appendChild(li);
+});
+}
+document.addEventListener('qdaily-lang', function(e){
+LANG = e.detail === 'en'? 'en': 'zh';
+renderFeeds();
+renderDone();
+loadOrders();
+});
+loadOrders();
+refreshCounts();
 })();
 </script>
 </body>

@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="zh-CN" data-lang="zh">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Bilingual build (Plan A): the article body is chunked into paired blocks — class "lz" (Chinese, verbatim original) and class "le" (English translation). CSS keyed on <html data-lang="zh|en"> hides the inactive language; the toggle flips data-lang, persists the choice in localStorage (key "qdaily-lang") and defaults to Chinese. Fonts are self-hosted (../../assets/fonts/). --><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>黄仁勋重返英伟达：董事会逆转之后，调查并未结束｜每日观察 · 深度思考</title>
-<style>
+<link rel="stylesheet" href="../../assets/fonts/fonts.css"><style>
 :root{
 --coral:#ff5a4e; --teal:#0e9594; --sun:#ffc531; --pink:#ff8fb2;
 --bg:#fff6e9; --surface:#fffdf7; --ink:#1d1a16; --muted:#6f675c;
@@ -46,11 +46,54 @@ figure.plan figcaption{color:var(--muted); font-size:14px; margin-top:8px}
 .src-list li{margin:8px 0; overflow-wrap:anywhere}
 .note{color:var(--muted); font-size:14px}
 footer{margin-top:44px; color:var(--muted); font-size:13.5px}
+
+/* ============================================================
+   Bilingual layer (full rollout, Plan A): paired .lz (Chinese,
+   verbatim) / .le (English) blocks; CSS keyed on <html data-lang>
+   hides the inactive language. Fonts are self-hosted — see
+   ../../assets/fonts/fonts.css. Three font layers (Gunson
+   2026-12-05): display = playful, body = readable, UI = neutral.
+   ============================================================ */
+html[data-lang="zh"] .le{display:none!important}
+html[data-lang="en"] .lz{display:none!important}
+.lang-toggle{display:flex; justify-content:flex-end; gap:0; margin:0 0 14px}
+.lang-toggle button{font:inherit; font-weight:800; cursor:pointer; padding:4px 18px;
+border:2.5px solid var(--border); background:var(--surface); color:var(--ink)}
+.lang-toggle button:first-child{border-radius:999px 0 0 999px}
+.lang-toggle button:last-child{border-radius:0 999px 999px 0; border-left:none}
+.lang-toggle button[aria-pressed="true"]{background:var(--sun); box-shadow:2px 2px 0 rgba(29,26,22,.8)}
+:root{
+--fd-zh:"ZCOOL KuaiLe","PingFang SC","Microsoft YaHei",sans-serif;
+--fd-en:"Fredoka","Nunito",system-ui,sans-serif;
+--fb-zh:"Noto Serif SC","Songti SC","SimSun",serif;
+--fb-en:"Newsreader",Georgia,serif;
+--fu-zh:"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;
+--fu-en:"Inter",system-ui,sans-serif;
+}
+/* body layer is the default inside the paired article chunks */
+.lz{font-family:var(--fb-zh)}
+.le{font-family:var(--fb-en)}
+.lz p,.lz li{font-size:18px;line-height:1.9}
+.le p,.le li{font-size:18px;line-height:1.9}
+/* display layer */
+.lz h1,.lz h2,.lz .tag,.lz .back{font-family:var(--fd-zh)}
+.le h1,.le h2,.le .tag,.le .back{font-family:var(--fd-en)}
+html[data-lang="zh"] .lang-toggle button{font-family:var(--fd-zh)}
+html[data-lang="en"] .lang-toggle button{font-family:var(--fd-en)}
+/* UI / meta layer (small text keeps its original sizes) */
+.lz .meta,.lz .src-list,.lz .note,.lz figcaption,.lz footer{font-family:var(--fu-zh)}
+.le .meta,.le .src-list,.le .note,.le figcaption,.le footer{font-family:var(--fu-en)}
+.lz .meta,.le .meta{font-size:14px;line-height:1.65}
+.lz .src-list,.le .src-list{font-size:14.5px;line-height:1.65}
+.lz .src-list li,.le .src-list li{font-size:14.5px;line-height:1.65}
+.lz .note,.le .note{font-size:14px;line-height:1.65}
+.lz figcaption,.le figcaption{font-size:14px;line-height:1.65}
+.lz footer,.le footer{font-size:13.5px;line-height:1.65}
 </style>
 </head>
 <body>
 <main>
-<a class="back" href="../../">← 回每日观察首页</a><br>
+<div class="lang-toggle" role="group" aria-label="Language / 语言"><button type="button" id="btn-zh" aria-pressed="true">中文</button><button type="button" id="btn-en" aria-pressed="false">EN</button></div><div class="lz"><a class="back" href="../../">← 回每日观察首页</a><br>
 <span class="tag">深度思考 · 订单 #9</span>
 <h1>黄仁勋重返英伟达：董事会逆转之后，调查并未结束</h1>
 <p class="meta"><strong>订单</strong>：#9｜深挖长文｜核验截至 2026 年 11 月 24 日（北京时间）<br>
@@ -59,34 +102,67 @@ footer{margin-top:44px; color:var(--muted); font-size:13.5px}
 <figure class="plan"><strong>主图方案</strong>：横版双轨时间线。上轨标出辞职公告、复任生效和复任公告；下轨标出仍在进行的内部调查，以及国会两场已排期的质询。预定事项用虚线标记，不预画调查结束日期。<figcaption><strong>图注</strong>：复任已生效；公司内部调查仍在进行，国会两场质询尚未举行。示意图，非现场、非实拍。<br>
 <strong>alt</strong>：上轨为 11 月 12 日辞职公告、22 日复任生效、23 日对外公告；下轨为持续调查和预定于 12 月 1 日、3 日举行的两场国会质询。<br>
 <strong>权利与来源</strong>：《每日观察》编辑部拟原创绘制；信息依据 [2][3][4][5][7]，不使用第三方照片、截图或标识。</figcaption></figure>
-<h2>一、复职是真的，但决定日不是公告日</h2>
+</div><div class="le"><a class="back" href="../../">← Back to the Daily Observation home page</a><br><span class="tag">Deep Thinking · Order #9</span><h1>Jensen Huang Returns to Nvidia: After the Board’s Reversal, the Investigation Is Not Over</h1><p class="meta"><strong>Order</strong>: #9 | Deep-dive long read | Verified as of 24 November 2026 (Beijing time)<br>
+<strong>Original order link</strong>: <a href="https://techcrunch.com/2026/11/23/nvidia-reverses-course-and-brings-jensen-huang-back-as-ceo/" target="_blank" rel="noopener">TechCrunch, report of 23 November 2026</a>; author Kirsten Korosec.</p>
+<p class="lede">Nvidia’s board has brought Jensen Huang back as chief executive, but the company’s internal investigation has reached no conclusion, and two congressional hearings are still on the schedule: the reinstatement changed who runs the company; it answered none of the investigation’s questions. [2][3][4][7]</p>
+<figure class="plan"><strong>Main image plan</strong>: a wide, two-track timeline. The upper track marks the resignation announcement, the reinstatement taking effect and the reinstatement announcement; the lower track marks the still-running internal investigation and the two scheduled congressional hearings. Scheduled items are marked with dashed lines; no end date for the investigation is drawn in advance. <figcaption><strong>Caption</strong>: The reinstatement has taken effect; the company’s internal investigation is still running, and the two congressional hearings have not yet been held. Diagram; not on-site, not a photograph.<br>
+<strong>Alt</strong>: The upper track shows the 12 November resignation announcement, the reinstatement effective 22 November and the public announcement on 23 November; the lower track shows the continuing investigation and the two congressional hearings scheduled for 1 and 3 December.<br>
+<strong>Rights and sources</strong>: To be drawn in-house by the Daily Observation editorial team; information based on [2][3][4][5][7]; no third-party photographs, screenshots or logos used.</figcaption></figure>
+</div><div class="lz"><h2>一、复职是真的，但决定日不是公告日</h2>
 <p>11 月 23 日，英伟达宣布黄仁勋恢复公司总裁、首席执行官和董事职务，董事会一致通过复任。董事长 Harvey C. Jones 留任；此前担任临时首席执行官的 Colette Kress 继续担任执行副总裁兼首席财务官。[2][3]</p>
 <p>英伟达提交的 8-K 文件记载，董事会在 11 月 22 日作出复任决定，立即生效；随文件附上的新闻公告则标注 11 月 23 日。[3] 对需要复盘事件的投资者而言，前者是管理权正式交接的日期，后者是公司发公告的日期。把这两个日期分开，才能看清同一项决定何时生效、何时对外披露。</p>
 <p>这不只是更换一位发言人。公司恢复的是三个职位，黄仁勋既回到经营管理岗位，也重新进入董事会；但主持董事会的仍是 Jones，负责调查的委员会则只由独立董事组成。[2][3] 这几项安排能回答谁回来了、谁继续主持董事会、谁负责调查。至于调查期间具体如何回避、发现新情况后由谁通报，复任公告没有交代。[2]</p>
 <p>CNN 报道，黄仁勋此前已辞去总裁兼首席执行官职务。[4] TechCrunch 援引监管文件报道，董事会接受了辞呈。[5] TechCrunch 的复任报道则指出，董事会此前曾表示不打算让他回任。[1] 接受辞呈与表明无意复任是两回事；后来明确逆转的是后一个立场。</p>
-<h2>二、从致歉到回归，董事会改变了什么</h2>
+</div><div class="le"><h2>1. The reinstatement is real — but the decision day is not the announcement day</h2>
+<p>On 23 November, Nvidia announced that Huang was restored as the company’s president, chief executive officer and director, the board approving the reinstatement unanimously. Chairman Harvey C. Jones remains in post; Colette Kress, who had served as interim chief executive, continues as executive vice president and chief financial officer. [2][3]</p>
+<p>The Form 8-K Nvidia filed records that the board made the reinstatement decision on 22 November, effective immediately; the press release attached to the filing is dated 23 November. [3] For investors reconstructing the sequence, the first date is when management authority formally changed hands; the second is when the company announced it. Keeping the two dates apart is what makes clear when the same decision took effect and when it was disclosed.</p>
+<p>This is not just a change of spokesperson. The company restored three posts: Huang returns both to the operating leadership and to the board; but Jones still chairs the board, and the committee responsible for the investigation consists only of independent directors. [2][3] These arrangements answer who is back, who continues to chair the board, and who is in charge of the investigation. As for how recusal works in practice during the investigation, and who reports if new facts emerge, the reinstatement announcement says nothing. [2]</p>
+<p>CNN reported that Huang had earlier resigned as president and chief executive. [4] TechCrunch, citing regulatory filings, reported that the board accepted the resignation. [5] TechCrunch’s reinstatement report points out that the board had earlier said it did not intend to bring him back. [1] Accepting a resignation and stating no intention to reinstate are two different things; the position later clearly reversed was the latter.</p>
+</div><div class="lz"><h2>二、从致歉到回归，董事会改变了什么</h2>
 <p>11 月 8 日，英伟达官网公开了黄仁勋写给员工的信。他承认对妻子不忠，并向家人和员工致歉，原文写道：“I owe my family and all of you an apology.” 信中没有指明关系对象；谈到报道引发的国家安全疑虑时，他承诺配合董事会的独立调查，没有就这些疑虑作出事实认定。[6]</p>
 <p>11 月 12 日，英伟达宣布黄仁勋辞职，由 Kress 出任临时首席执行官并继续担任财务负责人。TechCrunch 当日报道引述监管文件称，董事会是在前一天接受辞呈的。和复任一样，这里也要区分董事会作决定和公司公开消息的日期。[5]</p>
 <p>TechCrunch 报道，董事长 Harvey C. Jones 在第三季度业绩电话会上表示不打算让黄仁勋复任，公司还聘请 Heidrick &amp; Struggles 寻找永久继任者。[1] 临时任命可以解决谁来签字和主持管理的问题，聘请猎头则显示董事会已着手找一位长期接班人；最终复任走的是另一条路。</p>
 <p>11 月 23 日，公司给出的解释是：董事会与黄仁勋多次讨论和会面后，对他的坦诚和领导能力感到满意，也听取了美国政府高层的意见。[2] 这说明董事会公开选择了什么理由，却未披露它看过哪些材料、怎样衡量材料之间的分歧，以及为什么这些理由足以让它放弃原先的继任安排。</p>
 <p>董事会可以先决定谁来管理公司，调查委员会却仍得把掌握的材料核查完。两件事可以同时发生，但董事会的判断需要经得起一个更具体的问题：它当时依据的是已经核对过的事实，还是对尚未核实事项作出了风险权衡？公告没有逐项说明。这比追问每位董事是否改变了私人看法，更能解释外界为什么还在等后续披露。[2]</p>
-<h2>三、哪些已确认，哪些仍没有结论</h2>
+</div><div class="le"><h2>2. From apology to return: what the board changed</h2>
+<p>On 8 November, Nvidia published on its website a letter from Huang to employees. He admitted being unfaithful to his wife and apologised to his family and employees; the letter reads: “I owe my family and all of you an apology.” The letter does not identify the other person; on the national-security concerns raised by reporting, he promised to cooperate with the board’s independent investigation, without making any factual determination about those concerns. [6]</p>
+<p>On 12 November, Nvidia announced Huang’s resignation, with Kress becoming interim chief executive while continuing as finance chief. TechCrunch reported that day, citing regulatory filings, that the board had accepted the resignation the day before. As with the reinstatement, the date the board decided and the date the company published the news need to be kept apart here too. [5]</p>
+<p>TechCrunch reported that Chairman Harvey C. Jones said on the third-quarter earnings call that there was no intention to reinstate Huang, and that the company had engaged Heidrick &amp; Struggles to find a permanent successor. [1] An interim appointment solves who signs and who runs management; hiring a headhunter shows the board had set about finding a long-term successor; the eventual reinstatement took another path.</p>
+<p>On 23 November, the company’s explanation was that, after multiple discussions and meetings with Huang, the board was satisfied with his candour and leadership, and had also heard the views of senior US government figures. [2] That shows what reasons the board publicly chose; it does not disclose what materials it saw, how it weighed disagreements among them, or why those reasons were enough for it to abandon the succession plan it had started.</p>
+<p>The board can decide first who runs the company; the investigation committee still has to finish checking the materials it holds. The two can happen at once, but the board’s judgement has to withstand a more specific question: did it rest on facts already checked, or on a risk judgement about matters not yet verified? The announcement does not say, item by item. That explains why the outside world is still waiting for further disclosure better than asking whether each director changed their private mind. [2]</p>
+</div><div class="lz"><h2>三、哪些已确认，哪些仍没有结论</h2>
 <p>黄仁勋在公开信中承认的是对妻子不忠。[6] TechCrunch 和 CNN 另有涉及多段婚外关系的报道；两家媒体还提到，美方官员怀疑其中一名女性可能与中国情报部门有关。[1][4] 公开信没有确认关系对象；媒体转述的官员怀疑也不能证明当事人的身份、泄密事实或任何违法行为。</p>
 <p>英伟达公告的口径更窄：由于有报道称黄仁勋曾是外国情报活动的目标，董事会组成了仅由独立董事参加的调查委员会，并聘请独立律师协助。公司说调查将继续直至完成，黄仁勋也承诺配合。[2] 这里的「目标」是报道所描述的处境，不是公司认定黄仁勋参与了情报活动；委员会开始调查，也不代表它已经证明相关报道属实。</p>
 <p>董事会表示，基于美国政府高层提供的意见，它相信这次复任不会造成国家安全风险。[2] TechCrunch 报道特朗普曾公开支持复职；CNN 报道特朗普称他与董事会直接沟通，并引述知情人士称副总统万斯也参与其中。[1][4] 一方公开支持人选、另一方作出人事判断，都不等于有关部门发布了可供检验的风险评估。</p>
 <p>截至本轮核验，未取得完整政府风险评估、独立委员会审阅的证据或最终报告。CNN 报道称，美国司法部长托德·布兰奇被问及黄仁勋复任前是否已排除国家安全疑虑或潜在违法问题时，没有正面回答，也没有确认司法部曾对黄仁勋或英伟达启动调查。[4] 不能把他的不评论读成已经澄清，也不能反推存在一项已获官方确认的调查。</p>
 <p>几类材料的证明力也不同。公司公告能说明董事会宣布了什么，监管文件能钉住人事决定的生效日；两者同出一家公司，不能算作两次独立核验。[2][3] 公司公开的员工信可以核实黄仁勋说过什么，却不能用来验证信外的关系细节。[6] 有关官员私下说过什么，目前能引用的是媒体报道，不能拿来替代正式的政府文件。[4]</p>
-<h2>四、公司调查之外，还有国会和出口管制两条线</h2>
+</div><div class="le"><h2>3. What is confirmed, and what has no conclusion yet</h2>
+<p>What Huang admitted in his public letter was being unfaithful to his wife. [6] TechCrunch and CNN separately reported on affairs involving several relationships; both outlets also mentioned that US officials suspect one of the women may be connected to Chinese intelligence services. [1][4] The public letter does not confirm who the other person was; officials’ suspicions, relayed by media, cannot prove the person’s identity, any leaking of secrets, or any wrongdoing.</p>
+<p>Nvidia’s announcement is narrower: because of reports that Huang had been a target of foreign intelligence activity, the board formed an investigation committee made up only of independent directors, and engaged independent counsel to assist. The company says the investigation will continue until it is complete, and that Huang has promised to cooperate. [2] “Target” here describes the situation as reported; it is not a company finding that Huang took part in intelligence activity; and a committee starting an investigation does not mean it has proved the reports true.</p>
+<p>The board says that, based on input from senior US government figures, it believes the reinstatement creates no national-security risk. [2] TechCrunch reported that Trump publicly supported the reinstatement; CNN reported that Trump said he communicated directly with the board, and cited people familiar with the matter as saying Vice President Vance was also involved. [1][4] One side publicly backing a candidate and another side making a personnel judgement are not the same as the authorities publishing a testable risk assessment.</p>
+<p>As of this round of verification, no complete government risk assessment, no evidence reviewed by the independent committee, and no final report has been obtained. CNN reported that Attorney General Todd Blanche, asked whether national-security concerns or potential wrongdoing had been ruled out before Huang’s reinstatement, did not answer directly, and did not confirm that the Department of Justice had opened an investigation into Huang or Nvidia. [4] His non-comment cannot be read as a clarification, and the existence of an officially confirmed investigation cannot be inferred backwards from it either.</p>
+<p>Different kinds of material carry different weight. A company announcement shows what the board declared; a regulatory filing pins down the effective date of a personnel decision; both come from the same company, so they do not count as two independent verifications. [2][3] The employee letter the company published can verify what Huang said; it cannot verify the details of relationships outside the letter. [6] What officials said privately can currently be cited only through media reports, not used in place of a formal government document. [4]</p>
+</div><div class="lz"><h2>四、公司调查之外，还有国会和出口管制两条线</h2>
 <p>据 CNN 报道，黄仁勋定于 12 月 1 日接受众议院情报委员会质询，12 月 3 日赴参议院银行委员会作证；美联社向读者确认，参议院这一场安排为公开听证。[4][7] 两场仍待举行。CNN 记录了两党议员的质疑，其中众议院三个委员会的主席联名表示，复职没有消除他们要追问的国家安全问题；美联社报道，民主党参议员伊丽莎白·沃伦追问美国政府官员在决定中扮演了什么角色。[4][7] 国会仍在追问，但排期不是听证结果，也不能代替公司内部调查的结论。</p>
 <p>出口管制还有一条独立线索。CNN 报道，美国商务部工业与安全局（BIS）拟将英伟达芯片客户、新加坡公司 Megaspeed 列入实体清单；CNN 称相关公告当时待刊登，美国有关部门自 2024 年起调查这家公司是否违反出口管制。[4] 这条线追问的是芯片如何流转以及谁是最终用户。拟列名不是已生效的结果，也不能拿来证明英伟达或黄仁勋违法。</p>
 <p>英伟达已于 11 月 17 日公告设立国家安全与出口管制监督委员会，11 月 23 日复任公告再次提到这项安排，并表示正为该委员会聘请有国家安全经验的律师、将物色首席合规官。[2][8] 监督委员会负责持续监督贸易合规和国家安全风险，和负责本次独立调查的委员会不是一回事。公司披露首席合规官将向提名与公司治理委员会汇报，但公告不说明招募何时完成，也不能用来判断监督是否已经奏效。[2]</p>
 <p>从设立公告看，原有的国家安全团队和全球贸易合规团队将向新的监督委员会汇报；委员会也将借助外部专家。[8] 这份公告比单看委员会名称更有用：它交代了董事会打算从哪里获取信息。接下来应看内部团队能否把一笔具体交易的疑点及时报上去，以及委员会收到信息后能否跟踪处理，而不是把任命委员当作整改完成。[8]</p>
-<h2>五、股价对复任作出了反应，其他人还得等什么</h2>
+</div><div class="le"><h2>4. Beyond the company investigation: Congress and export controls are two more lines</h2>
+<p>According to CNN, Huang is scheduled to be questioned by the House Intelligence Committee on 1 December and to testify before the Senate Banking Committee on 3 December; the Associated Press confirmed to readers that the Senate session is arranged as a public hearing. [4][7] Both are still to take place. CNN recorded questioning from lawmakers of both parties, among them the chairs of three House committees jointly stating that the reinstatement had not removed the national-security questions they intend to pursue; the Associated Press reported that Democratic Senator Elizabeth Warren pressed the question of what role US government officials played in the decision. [4][7] Congress is still asking, but a scheduled hearing is not a hearing’s result, and it cannot stand in for the conclusions of the company’s internal investigation.</p>
+<p>Export controls are a separate line. CNN reported that the US Department of Commerce’s Bureau of Industry and Security (BIS) plans to place Megaspeed, a Singapore company and Nvidia chip customer, on the Entity List; CNN said the relevant notice was awaiting publication at the time, and that US authorities had been investigating since 2024 whether the company breached export controls. [4] This line asks how chips move and who the end user is. A planned listing is not a result in force, and it cannot prove that Nvidia or Huang broke the law.</p>
+<p>Nvidia announced on 17 November that it had established a National Security and Export Control Oversight Committee; the 23 November reinstatement announcement mentioned the arrangement again, saying it is engaging counsel with national-security experience for the committee and will recruit a chief compliance officer. [2][8] The oversight committee is responsible for continuing oversight of trade compliance and national-security risks; it is not the same body as the committee running this independent investigation. The company discloses that the chief compliance officer will report to the Nominating and Corporate Governance Committee, but the announcement does not say when the recruitment will be completed, and it cannot be used to judge whether the oversight is already working. [2]</p>
+<p>From the establishing announcement, the existing national-security team and the global trade compliance team will report to the new oversight committee, and the committee will also draw on outside experts. [8] That announcement is more useful than the committee’s name alone: it sets out where the board intends to get its information. What to watch next is whether internal teams can report a concern about a specific transaction promptly, and whether the committee can track what happens after it receives information — rather than treating the appointment of members as remediation completed. [8]</p>
+</div><div class="lz"><h2>五、股价对复任作出了反应，其他人还得等什么</h2>
 <p>TechCrunch 报道，英伟达股价在盘前已大幅上涨，正式开盘上涨 30%；美东时间上午 9 时 51 分报每股 159.95 美元，涨幅 27%。[1] 后一个数字是盘中快照，不是盘前涨幅或收盘价；本稿未以交易所历史行情独立复核。行情显示该时点有人以更高价格交易，不能说明上涨全部由复任带动，更不能验证董事会的安全判断。</p>
 <p>对投资者而言，比开盘数字更能解释治理变化的，是董事会接下来能否交代复任依据、调查进度和披露范围。跟进国会两场质询时，也可以把对公司流程的提问与对政府如何参与决定的提问分开看：前者关乎英伟达如何管理出口合规，后者关乎董事会借用了谁的判断。排期和议员表态是追踪线索，不是证据已经出齐。[2][4][7]</p>
 <p>对英伟达董事及合规团队，检验新架构的地方是日常例外怎么处理：贸易合规团队发现最终用户信息缺失时，能不能暂停复核并把问题直接报给有权处置的人；管理层和董事会对这类升级有没有书面记录。对于采购英伟达芯片或算力的云服务商，更实际的做法是检查供货、转售和最终用户记录，区分监管公告的适用范围和生效时间，不把一家客户的个案推及所有交易，也不把创始人复任当成许可条件改变的信号。[2][4][8]</p>
 <p>对普通读者，判断下一条新闻增加了什么，不妨先问公开的是材料还是表态。听证证词、监管机构正式刊登的文件、调查委员会公开说明的发现，各自能回答不同的问题。董事会已经决定了谁来领导公司；出口管制疑点有没有被证实、责任应归于谁，需要看这些后续材料，而不是从复任决定里找答案。[2][4][7]</p>
-<h2>来源清单｜来源与日期</h2>
+</div><div class="le"><h2>5. The share price reacted to the reinstatement; what everyone else still has to wait for</h2>
+<p>TechCrunch reported that Nvidia’s shares rose sharply in pre-market trading and were up 30% at the official open; at 9:51 a.m. Eastern Time they stood at US$159.95 per share, up 27%. [1] The second figure is an intraday snapshot, not the pre-market gain or a closing price; this article has not independently re-checked it against exchange historical data. Market prices show that at that moment someone traded at a higher price; they do not show that the rise was driven entirely by the reinstatement, still less do they verify the board’s security judgement.</p>
+<p>For investors, what explains the governance change better than the opening numbers is whether the board can next account for the basis of the reinstatement, the investigation’s progress and the scope of disclosure. When following the two congressional hearings, questions about the company’s processes can also be kept separate from questions about how the government took part in the decision: the first concern how Nvidia manages export compliance, the second whose judgement the board borrowed. Schedules and lawmakers’ statements are tracking leads, not a complete set of evidence. [2][4][7]</p>
+<p>For Nvidia’s directors and compliance teams, the new structure will be tested in how everyday exceptions are handled: when the trade compliance team finds end-user information missing, can it pause the review and report the problem directly to someone with authority to act; and do management and the board keep written records of such escalations? For cloud providers buying Nvidia chips or computing power, the more practical approach is to check supply, resale and end-user records, distinguish the scope and effective dates of regulatory notices, not extend one customer’s case to all transactions, and not treat the founder’s reinstatement as a signal that licensing conditions have changed. [2][4][8]</p>
+<p>For general readers, when judging what the next piece of news adds, ask first whether what has been made public is material or a statement of position. Hearing testimony, documents formally published by regulators, and findings publicly set out by the investigation committee each answer different questions. The board has decided who leads the company; whether the export-control concerns are proved, and where responsibility lies, depends on those later materials, not on answers read out of the reinstatement decision. [2][4][7]</p>
+</div><div class="lz"><h2>来源清单｜来源与日期</h2>
 <p>（本轮核验截至 2026 年 11 月 24 日；日期为原文所示或文件日期）：</p>
 <ul class="src-list">
 <li>[1] TechCrunch，Kirsten Korosec，2026-11-23，<a href="https://techcrunch.com/2026/11/23/nvidia-reverses-course-and-brings-jensen-huang-back-as-ceo/" target="_blank" rel="noopener">Nvidia reverses course and brings Jensen Huang back as CEO</a>；原始点单信源，核读留存原文。</li>
@@ -99,6 +175,60 @@ footer{margin-top:44px; color:var(--muted); font-size:13.5px}
 <li>[8] NVIDIA Newsroom，2026-11-17，<a href="https://nvidianews.nvidia.com/news/nvidia-board-of-directors-establishes-national-security-and-export-control-oversight-committee" target="_blank" rel="noopener">NVIDIA Board of Directors Establishes National Security and Export Control Oversight Committee</a>；抓取并核读设立公告全文。</li>
 </ul>
 <footer>每日观察 · 深度思考 ｜ 订单 #9 ｜ 原始信源：<a href="https://techcrunch.com/2026/11/23/nvidia-reverses-course-and-brings-jensen-huang-back-as-ceo/" target="_blank" rel="noopener">TechCrunch · Kirsten Korosec</a></footer>
-</main>
-</body>
+</div><div class="le"><h2>Source list | Sources and dates</h2>
+<p>(Verified as of 24 November 2026 in this round; dates are those shown in the originals or the file dates):</p>
+<ul class="src-list">
+<li>[1] TechCrunch, Kirsten Korosec, 2026-11-23, <a href="https://techcrunch.com/2026/11/23/nvidia-reverses-course-and-brings-jensen-huang-back-as-ceo/" target="_blank" rel="noopener">Nvidia reverses course and brings Jensen Huang back as CEO</a>; the original order source, read and retained in full.</li>
+<li>[2] NVIDIA Newsroom, 2026-11-23, <a href="https://nvidianews.nvidia.com/news/nvidia-board-reinstates-jensen-huang-as-president-ceo-and-board-director" target="_blank" rel="noopener">board reinstatement announcement</a>; read and retained in full.</li>
+<li>[3] NVIDIA, signed 2026-11-23, event date 2026-11-22, <a href="https://d18rn0p25nwr6d.cloudfront.net/CIK-0001045810/d56080ad-0d8b-401a-b284-e3308341659a.pdf" target="_blank" rel="noopener">Form 8-K, PDF hosted on the company’s investor-relations site</a>; full text extracted from the PDF and read; a direct request to the SEC’s own site returned 403. [2] and [3] are the same company source.</li>
+<li>[4] CNN, 2026-11-23, <a href="https://us.cnn.com/2026/11/23/tech/nvidia-reinstates-jensen-huang-ceo" target="_blank" rel="noopener">Nvidia board reinstates Jensen Huang as CEO</a>; the retained live report was read; page content changes as it is updated.</li>
+<li>[5] TechCrunch, Ram Iyer and Julie Bort, 2026-11-12, <a href="https://techcrunch.com/2026/11/12/nvidias-jensen-huang-resigns-chipmaker-names-cfo-colette-kress-as-interim-ceo/" target="_blank" rel="noopener">Nvidia’s Jensen Huang resigns, chipmaker names CFO Colette Kress as interim CEO</a>; full text fetched and read; the date the resignation was accepted is as that report relays from regulatory filings. [1] and [5] are the same outlet.</li>
+<li>[6] NVIDIA Newsroom, Jensen Huang, 2026-11-08, <a href="https://nvidianews.nvidia.com/news/a-message-to-our-company" target="_blank" rel="noopener">A Message to Our Company</a>; the full text of the employee email as published by Nvidia.</li>
+<li>[7] Associated Press, Lisa Mascaro and Mary Clare Jalonick, 2026-11-23, <a href="https://www.pbs.org/newshour/politics/huangs-reinstatement-at-nvidia-sparks-fury-in-congress-as-lawmakers-move-forward-with-hearings" target="_blank" rel="noopener">Huang’s reinstatement at Nvidia sparks fury in Congress as lawmakers move forward with hearings</a>; carried by PBS News; full text fetched and read.</li>
+<li>[8] NVIDIA Newsroom, 2026-11-17, <a href="https://nvidianews.nvidia.com/news/nvidia-board-of-directors-establishes-national-security-and-export-control-oversight-committee" target="_blank" rel="noopener">NVIDIA Board of Directors Establishes National Security and Export Control Oversight Committee</a>; the full establishing announcement fetched and read.</li>
+</ul>
+<footer>Daily Observation · Deep Thinking | Order #9 | Original source: <a href="https://techcrunch.com/2026/11/23/nvidia-reverses-course-and-brings-jensen-huang-back-as-ceo/" target="_blank" rel="noopener">TechCrunch · Kirsten Korosec</a></footer></div></main>
+<script>window.__QD_TITLES = { zh: '黄仁勋重返英伟达：董事会逆转之后，调查并未结束｜每日观察 · 深度思考', en: 'Jensen Huang Returns to Nvidia: After the Board’s Reversal, the Investigation Is Not Over｜Daily Observation · Deep Thinking' };</script><script>(function(){
+  "use strict";
+  /* Bilingual toggle (Plan A pattern, as approved in the sample):
+     paired .lz (Chinese, verbatim) / .le (English) blocks; CSS keyed on
+     <html data-lang> hides the inactive language; the choice persists in
+     localStorage under "qdaily-lang" and defaults to Chinese.
+     A "qdaily-lang" event is dispatched so dynamic UI can re-render. */
+  var KEY = "qdaily-lang";
+  var PH = {
+    srcUrl: { zh: ["粘贴一条外部信源链接（http/https）", "信源链接"],
+              en: ["Paste a link to an external source (http/https)", "Source link"] },
+    srcTitle: { zh: ["标题（可选，不填用域名）", "标题（可选）"],
+                en: ["Title (optional — the domain is used if left blank)", "Title (optional)"] },
+    codeInput: { zh: ["邀请码", "邀请码"],
+                 en: ["Invite code", "Invite code"] }
+  };
+  function setLang(l){
+    document.documentElement.setAttribute("data-lang", l);
+    document.documentElement.setAttribute("lang", l === "en" ? "en" : "zh-CN");
+    try { localStorage.setItem(KEY, l); } catch (e) {}
+    var bz = document.getElementById("btn-zh"), be = document.getElementById("btn-en");
+    if (bz) bz.setAttribute("aria-pressed", l === "zh" ? "true" : "false");
+    if (be) be.setAttribute("aria-pressed", l === "en" ? "true" : "false");
+    Object.keys(PH).forEach(function(id){
+      var el = document.getElementById(id);
+      if (el) { el.placeholder = PH[id][l][0]; el.setAttribute("aria-label", PH[id][l][1]); }
+    });
+    if (window.__QD_TITLES) document.title = window.__QD_TITLES[l];
+    document.dispatchEvent(new CustomEvent("qdaily-lang", { detail: l }));
+  }
+  var saved = "zh";
+  try { saved = localStorage.getItem(KEY) || "zh"; } catch (e) {}
+  if (saved !== "en") saved = "zh";
+  var bz = document.getElementById("btn-zh"), be = document.getElementById("btn-en");
+  if (bz) bz.addEventListener("click", function(){ setLang("zh"); });
+  if (be) be.addEventListener("click", function(){ setLang("en"); });
+  /* every close button inside a dialog (both languages) closes its dialog */
+  document.querySelectorAll("dialog [data-close]").forEach(function(b){
+    b.addEventListener("click", function(){ var d = b.closest("dialog"); if (d) d.close(); });
+  });
+  setLang(saved);
+})();
+</script></body>
 </html>

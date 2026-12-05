@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="zh-CN" data-lang="zh">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Bilingual build (Plan A): the article body is chunked into paired blocks — class "lz" (Chinese, verbatim original) and class "le" (English translation). CSS keyed on <html data-lang="zh|en"> hides the inactive language; the toggle flips data-lang, persists the choice in localStorage (key "qdaily-lang") and defaults to Chinese. Fonts are self-hosted (../../assets/fonts/). --><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>「敢学」被说成拉开差距的品质｜每日观察 · 深度思考</title>
-<style>
+<link rel="stylesheet" href="../../assets/fonts/fonts.css"><style>
 :root{
 --coral:#ff5a4e; --teal:#0e9594; --sun:#ffc531; --pink:#ff8fb2;
 --bg:#fff6e9; --surface:#fffdf7; --ink:#1d1a16; --muted:#6f675c;
@@ -46,11 +46,54 @@ figure.plan figcaption{color:var(--muted); font-size:14px; margin-top:8px}
 .src-list li{margin:8px 0; overflow-wrap:anywhere}
 .note{color:var(--muted); font-size:14px}
 footer{margin-top:44px; color:var(--muted); font-size:13.5px}
+
+/* ============================================================
+   Bilingual layer (full rollout, Plan A): paired .lz (Chinese,
+   verbatim) / .le (English) blocks; CSS keyed on <html data-lang>
+   hides the inactive language. Fonts are self-hosted — see
+   ../../assets/fonts/fonts.css. Three font layers (Gunson
+   2026-12-05): display = playful, body = readable, UI = neutral.
+   ============================================================ */
+html[data-lang="zh"] .le{display:none!important}
+html[data-lang="en"] .lz{display:none!important}
+.lang-toggle{display:flex; justify-content:flex-end; gap:0; margin:0 0 14px}
+.lang-toggle button{font:inherit; font-weight:800; cursor:pointer; padding:4px 18px;
+border:2.5px solid var(--border); background:var(--surface); color:var(--ink)}
+.lang-toggle button:first-child{border-radius:999px 0 0 999px}
+.lang-toggle button:last-child{border-radius:0 999px 999px 0; border-left:none}
+.lang-toggle button[aria-pressed="true"]{background:var(--sun); box-shadow:2px 2px 0 rgba(29,26,22,.8)}
+:root{
+--fd-zh:"ZCOOL KuaiLe","PingFang SC","Microsoft YaHei",sans-serif;
+--fd-en:"Fredoka","Nunito",system-ui,sans-serif;
+--fb-zh:"Noto Serif SC","Songti SC","SimSun",serif;
+--fb-en:"Newsreader",Georgia,serif;
+--fu-zh:"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;
+--fu-en:"Inter",system-ui,sans-serif;
+}
+/* body layer is the default inside the paired article chunks */
+.lz{font-family:var(--fb-zh)}
+.le{font-family:var(--fb-en)}
+.lz p,.lz li{font-size:18px;line-height:1.9}
+.le p,.le li{font-size:18px;line-height:1.9}
+/* display layer */
+.lz h1,.lz h2,.lz .tag,.lz .back{font-family:var(--fd-zh)}
+.le h1,.le h2,.le .tag,.le .back{font-family:var(--fd-en)}
+html[data-lang="zh"] .lang-toggle button{font-family:var(--fd-zh)}
+html[data-lang="en"] .lang-toggle button{font-family:var(--fd-en)}
+/* UI / meta layer (small text keeps its original sizes) */
+.lz .meta,.lz .src-list,.lz .note,.lz figcaption,.lz footer{font-family:var(--fu-zh)}
+.le .meta,.le .src-list,.le .note,.le figcaption,.le footer{font-family:var(--fu-en)}
+.lz .meta,.le .meta{font-size:14px;line-height:1.65}
+.lz .src-list,.le .src-list{font-size:14.5px;line-height:1.65}
+.lz .src-list li,.le .src-list li{font-size:14.5px;line-height:1.65}
+.lz .note,.le .note{font-size:14px;line-height:1.65}
+.lz figcaption,.le figcaption{font-size:14px;line-height:1.65}
+.lz footer,.le footer{font-size:13.5px;line-height:1.65}
 </style>
 </head>
 <body>
 <main>
-<a class="back" href="../../">← 回每日观察首页</a><br>
+<div class="lang-toggle" role="group" aria-label="Language / 语言"><button type="button" id="btn-zh" aria-pressed="true">中文</button><button type="button" id="btn-en" aria-pressed="false">EN</button></div><div class="lz"><a class="back" href="../../">← 回每日观察首页</a><br>
 <span class="tag">深度思考 · 订单 #6</span>
 <h1>「敢学」被说成拉开差距的品质：一条 21 分钟的视频，和它没能证明的那一步</h1>
 <p class="meta">原始信源：B 站视频《拉开差距的潜在品质，“敢于学习”》，UP 主「像素范」，2026-10-30 发布，时长 21:34<br>
@@ -65,35 +108,70 @@ alt：一张横向示意图，左侧是一个单独的人物案例，中间是�
 权利说明：本刊自制示意图，依据公开材料绘制，非现场拍摄、非视频截图；可转载，注明出处「每日观察」。（示意图，非实拍）</figcaption>
 </figure>
 
-<h2>一、一条 21 分钟的视频，先给了一个 n=1 的案例</h2>
+</div><div class="le"><a class="back" href="#top">â Back to the Daily Observation home page</a><br>
+<span class="tag">Deep Thinking Â· Order #6</span>
+<h1>âDaring to Learnâ Is Called the Quality That Opens the Gap: A 21-Minute Video, and the One Step It Couldnât Prove</h1>
+<p class="meta">Original source: Bilibili video ãæå¼å·®è·çæ½å¨åè´¨ï¼âæ¢äºå­¦ä¹ âã (âThe latent quality that opens the gap: âdaring to learnââ), by creator âåç´ èâ, published 2026-10-30, running time 21:34<br>
+<a href="https://www.bilibili.com/video/BV1WnxA62EbW/" target="_blank" rel="noopener">https://www.bilibili.com/video/BV1WnxA62EbW/</a> Â· Article completed 2026-11-22</p>
+<p class="lede">A computer novice of nearly 50 stayed up all night learning AI, pushed his token plan to the top until his account was locked by risk controls, and still kept paying for more traffic â this story is used to argue that âdaring to learnâ opens a bigger gap than talent. Put that claim against the existing evidence, and it can serve as a ticket in, but not as an explanation.</p>
+<figure class="plan">
+<strong></strong>An information diagram in three horizontal parts: on the left, âan n=1 caseâ points to the middle, âa three-part motto: dare to learn / be willing to learn / know how to learnâ; a dashed arrow runs from the middle to the right, âthe revision: the most crucial thing is daring to learn,â with a note beside the dashed line: âthe evidence is thinnest here.â Below, four test points sit side by side: S3, a randomised controlled trial of custom scaffolding; S2, an engagement experiment; S1, a UK employer study; S4, EU digital figures by age â with S1 marked in red as âpoints against the videoâs conclusionâ and S2 in yellow as âsupports âspeaking up is the bottleneck,â counts against âthe method is enough.ââ
+<figcaption>Caption: The videoâs line of argument, and where the four external test points sit. In the diagram, âredâ means the evidence points against the videoâs conclusion, and refers only to S1; âyellowâ means the evidence supports âspeaking up is the bottleneckâ and counts against âthe method is enoughâ â it is not a verdict of right or wrong.<br>
+Alt: A horizontal diagram: on the left, a single personâs case; in the middle, three items side by side â âdare to learn, be willing to learn, know how to learnâ; on the right, the conclusion revised to âthe most crucial thing is daring to learnâ; below, four boxes for four external studies, one marked red (S1) and one yellow (S2).<br>
+Rights note: Diagram made by this publication from public materials; not an on-site photograph and not a video screenshot; may be reproduced with attribution to âDaily Observation.â (Diagram, not a photograph)</figcaption>
+</figure>
+</div><div class="lz"><h2>一、一条 21 分钟的视频，先给了一个 n=1 的案例</h2>
 <p>2026 年 10 月 30 日上午 8 点 05 分，B 站账号「像素范」发布了一条 21 分 34 秒的视频，标题是《拉开差距的潜在品质，“敢于学习”》。截至 2026 年 11 月 22 日 12:39 UTC 采集，播放 18,382、点赞 833、收藏 1,878、投币 251、评论 84。收藏是点赞的 2.25 倍——这条片子主要被当成「方法论存档」消费，而不是「情绪爽片」。这个互动结构本身，说明了它想被怎样使用。</p>
 <p>视频开头没有讲道理，先讲人。UP 主说，他有一个朋友，「他其实没有什么互联网经验」（00:11），「电脑经验电脑小白」（00:13，ASR 转写），年近 50，最近开始学 AI：连续不睡觉，把 token 套餐冲到最高档，账号被风控锁了，还往里面充更多的钱去买流量（00:18–00:47）。后面的描述更具体：研究 loop、损失这类底层概念，拆 GitHub 上传流程，横向对比不同 AI 工具回答同一问题的速度（05:10–06:19）。</p>
 <p>需要先把一件事钉死：这是一个人的故事，n=1，没有对照组，没有前后测，没有可复现的任务清单。它能证明「有人这样学过」，不能证明「这样学有效」。全片 21 分钟里，所有关于「有效」的论证，都建立在这个案例和 UP 主自己的教学观察上。</p>
 
-<h2>二、「敢学」是怎么从三分之一变成决定性变量的</h2>
+</div><div class="le"><h2>1. A 21-minute video starts with an n=1 case</h2>
+<p>At 8:05 a.m. on 30 October 2026, the Bilibili account âåç´ èâ published a video 21 minutes 34 seconds long, titled ãæå¼å·®è·çæ½å¨åè´¨ï¼âæ¢äºå­¦ä¹ âã (âThe latent quality that opens the gap: âdaring to learnââ). As collected at 12:39 UTC on 22 November 2026, it had 18,382 views, 833 likes, 1,878 favourites, 251 coins and 84 comments. Favourites were 2.25 times the likes â this video is mainly consumed as a âmethodology archive,â not as an âemotional crowd-pleaser.â That engagement pattern itself shows how it wants to be used.</p>
+<p>The video opens not with an argument but with a person. The creator says he has a friend who âactually has no internet experienceâ (00:11), who is âa computer novice when it comes to computer experienceâ (00:13, ASR transcription), is nearly 50, and has recently started learning AI: going without sleep in stretches, pushing his token plan to the top tier, having his account locked by risk controls, and still putting more money in to buy traffic (00:18â00:47). The description gets more specific later: studying underlying concepts such as loops and loss, taking apart the GitHub upload process, and comparing side by side how fast different AI tools answer the same question (05:10â06:19).</p>
+<p>One thing needs nailing down first: this is one personâs story, n=1, with no control group, no before-and-after testing, and no reproducible task list. It can prove âsomeone learned this wayâ; it cannot prove âlearning this way works.â Across the videoâs 21 minutes, every argument about âeffectivenessâ rests on this case and on the creatorâs own teaching observations.</p>
+</div><div class="lz"><h2>二、「敢学」是怎么从三分之一变成决定性变量的</h2>
 <p>UP 主自己给出一套三段式校训：敢学、愿意学、会学——逐字稿写作「感学愿意学汇学」（01:00–01:01，ASR 有明显错字，按上下文应为敢学／愿意学／会学）。他先说这三条「同等重要在ai时代」（01:17），是「核心的动力的发射器」。</p>
 <p>十几秒后他改口了。讲完朋友的例子，他说「其实这个世界卡住普通人的」，接着是「最关键的事情」，然后落到「可能还真的就是那个感学」（01:33–01:37，ASR 原文按句切分，未加标点）。</p>
 <p>这次改口是全片的枢轴，而它恰好落在证据最薄的地方：从一个朋友的个人行为，推出「最关键」这个排序结论。视频自己也知道这一步不稳——01:31 用的是「我好像」，01:44 问的是「有多少人敢说出那句话」。限定词是诚实的，但结论被观众接走时，限定词通常最先掉。</p>
 <p>真正的论点在 13 分钟以后才显形（以下这句是编辑对其论证的概括，不是原话）：视频要说的不是「敢学就能学会」，而是——你以为的「学不会」，在 UP 主看来不是能力判断，而是身份判断。他要观众讲清楚的是「你为什么学不会」（15:00–15:02），而不是继续描述「什么人能学会」。这一段是整条视频里最有价值的部分，因为它把「我学不会」从句号改成了问号——这也正是简介里那四步法的第一句。</p>
 
-<h2>三、四步法没问题，卡住的是第三步之后：谁会真的开口</h2>
+</div><div class="le"><h2>2. How âdaring to learnâ went from one-third to the decisive variable</h2>
+<p>The creator himself offers a three-part motto: dare to learn, be willing to learn, know how to learn â the transcript renders it as âæå­¦æ¿æå­¦æ±å­¦â (01:00â01:01; the automatic speech recognition clearly contains errors, and from context it should read dare to learn / be willing to learn / know how to learn). He first says the three are âequally important in the AI eraâ (01:17), the âlauncherâ of the core drive.</p>
+<p>A dozen seconds later, he revises it. After telling his friendâs story, he says âactually, what this world gets ordinary people stuck on,â then âthe most crucial thing,â and lands on âit might really be that daring-to-learnâ (01:33â01:37; the ASR text is segmented as spoken, with no punctuation of its own).</p>
+<p>This revision is the pivot of the whole video, and it sits exactly where the evidence is thinnest: from one friendâs personal behaviour, it derives the ranking conclusion âmost crucial.â The video itself seems to know this step is shaky â at 01:31 it uses âit seems to me,â and at 01:44 it asks âhow many people dare to say that sentence.â The hedges are honest, but when audiences carry the conclusion away, the hedges are usually the first thing to drop.</p>
+<p>The real thesis only becomes visible after the 13-minute mark (the following sentence is the editorâs summary of its argument, not a quotation): what the video wants to say is not âdare to learn and you will learn,â but rather â what you take to be âI canât learn thisâ is, in the creatorâs view, not a judgement about ability but a judgement about identity. What he wants viewers to spell out is âwhy canât you learn itâ (15:00â15:02), instead of going on describing âwhat kind of person can learn.â This passage is the most valuable part of the whole video, because it turns âI canât learn itâ from a full stop into a question mark â and that is exactly the first line of the four-step method in the video description.</p>
+</div><div class="lz"><h2>三、四步法没问题，卡住的是第三步之后：谁会真的开口</h2>
 <p>简介把方法写成四条：找具体卡点、允许反复提问、用实践检验、给学习留时间。片内的表达更口语：让 AI「用大白话」（13:22）换成生活例子解释，别一上来就堆「那种代数的东西」（13:15，ASR 疑有错字），「你教不会我看不起你」（13:30）。</p>
 <p>这套方法有外部证据，但支撑是有条件的。哈佛一门本科物理课的交叉设计随机对照试验（N=194）发现，使用经过教学法专门设计系统提示与分步脚手架的 AI 导师自学，比课堂主动学习学得更多、用时更少，效应量从 0.63（回归）到 0.73–1.3 个标准差（S3）。注意前提：那位导师是定制开发的，把主动学习、认知负荷管理、成长型思维、自定进度都做进了设计里。它不是「打开一个聊天框随便问」。视频教的恰恰是后者——用户自己想办法把 AI 逼成前者。这条路走得通，但难度被视频略过了。</p>
 <p>更要紧的是「问」这个动作本身有多难发生。NBER 在田纳西州 18 所中学做了两年整群随机试验，把 Khanmigo 配成只教练、不直接给答案的模式（S2）：96% 的学生至少试过一次，但中位学生只在三分之一的练习日里给它发过消息；在出错的那类练习里，只有 17% 会去问。工具给了、场景给了，绝大多数人还是不开口。这条证据对「允许反复提问」是精准的补刀：方法不是瓶颈，开口才是。</p>
 <p>英国就业与养老金部与 Skills England 委托的研究简报给出第三个角度（S1）：AI 已在 44% 的受访机构里做到每天使用，但能力建设停在「知道」和「试水」阶段；员工主要靠试错、同事互助、看网上视频自学；约束被概括为 capacity, not awareness——受保护的时间、人手、预算，而不是「不知道 AI 重要」。这个结论与视频的框架方向不一致：视频把闸门放在「敢不敢」，这份简报把闸门放在「有没有时间、有没有人陪」。</p>
 
-<h2>四、把「50 岁」放进数据里：中间档，不是断崖</h2>
+</div><div class="le"><h2>3. The four-step method is fine; what gets stuck after step three is who actually speaks up</h2>
+<p>The description writes the method as four steps: find the specific sticking point, allow repeated questions, test through practice, and leave time for learning. In the video it is put more colloquially: get the AI to explain âin plain wordsâ (13:22), swapped into everyday examples, instead of piling on âthat algebra stuffâ right away (13:15; the ASR may contain an error here), and âif you canât teach me, I look down on youâ (13:30).</p>
+<p>There is external evidence for this method, but the support is conditional. A randomised controlled trial with a crossover design in a Harvard undergraduate physics course (N=194) found that students who taught themselves with an AI tutor built on a specially designed system prompt and step-by-step scaffolding, based on teaching method, learned more and in less time than students in in-class active learning, with effect sizes from 0.63 (regression) to 0.73â1.3 standard deviations (S3). Note the precondition: that tutor was custom-built, with active learning, cognitive-load management, a growth mindset and self-pacing all designed in. It is not âopen a chat box and ask whatever.â What the video teaches is precisely the latter â users figuring out for themselves how to push an AI into becoming the former. The path works, but the video glosses over its difficulty.</p>
+<p>More important still is how rarely the act of âaskingâ itself happens. In a two-year cluster-randomised trial across 18 middle schools in Tennessee, NBER researchers configured Khanmigo to coach only and never give answers directly (S2): 96% of students tried it at least once, but the median student sent it a message on only one-third of practice days; and on the kind of practice where they had made a mistake, only 17% asked it anything. The tool was provided, the setting was provided, and most people still didnât speak up. This evidence is a precise counterpoint to âallow repeated questionsâ: the method is not the bottleneck â speaking up is.</p>
+<p>A research briefing commissioned by the UK Department for Work and Pensions and Skills England offers a third angle (S1): AI was already in daily use at 44% of surveyed organisations, but capability-building was stuck at the âknowingâ and âdabblingâ stages; staff mainly learned by trial and error, by helping each other, and by watching online videos; the constraint was summarised as capacity, not awareness â protected time, staffing and budget, not ânot knowing that AI matters.â This conclusion does not line up with the videoâs framing: the video puts the gate at âdare or not,â while the briefing puts it at âis there time, and is there someone alongside.â</p>
+</div><div class="lz"><h2>四、把「50 岁」放进数据里：中间档，不是断崖</h2>
 <p>「将近 50 岁」是这条视频的情绪支点，也最容易被误读成「年龄不是问题」。欧盟 2025 年的官方统计给出了更精确的位置（S4）：16–74 岁人口中，60.4% 具备至少基本的整体数字技能；分年龄看，16–24 岁 74.6%、25–34 岁 74.5%、35–44 岁 70.1%、45–54 岁 62.3%、55–64 岁 50.5%、65–74 岁 33.0%。一个「接近 50 岁」的人站在 62% 这一档——不是异类，也不是断崖（这是数字技能的代理指标，不是 AI 能力测验；它只说明年龄梯度，不说明学 AI 的难度）；真正的塌陷在 65 岁之后。</p>
 <p>美国的调查方向一致：S5 的接触度梯度（30 岁以下 62% vs 65 岁以上 32%）与 S6 的职场使用率（18–29 岁 38%、30–49 岁 30%、50 岁及以上 18%，Pew，2026-03-12，汇总其 2025 年自有调查）同向。所以准确的表述是「年龄越大，接触 AI 的机会越少」，而不是「50 岁学不会」。这两句话的差别，决定了文章是在描述处境，还是在否认处境。</p>
 <p>中国语境下，本稿没有可核实的分年龄 AI 使用数据。广为流传的 CNNIC 数据在检索摘要里出现过，但原文未能逐字核到，因此不给任何百分比。能引的只有供给面：2021 年 11 月的《提升全民数字素养与技能行动纲要》把老年人、残疾人等群体的数字技能列为目标，配套动作包括互联网应用适老化改造、数字助老助残行动、依托老年大学与社区教育开展体验式培训（S8）。它证明这件事被当成结构性问题处理，不证明培训有效。</p>
 
-<h2>五、相关方各自意味着什么</h2>
+</div><div class="le"><h2>4. Putting âage 50â into the data: the middle band, not a cliff</h2>
+<p>âAlmost 50â is the videoâs emotional fulcrum, and the easiest thing to misread as âage is not an issue.â Official EU statistics for 2025 give a more precise position (S4): among people aged 16â74, 60.4% have at least basic overall digital skills; by age, 74.6% for 16â24, 74.5% for 25â34, 70.1% for 35â44, 62.3% for 45â54, 50.5% for 55â64 and 33.0% for 65â74. Someone âclose to 50â stands in the 62% band â not an outlier, and not a cliff edge (this is a proxy indicator of digital skills, not a test of AI ability; it shows only the age gradient, not how hard learning AI is); the real collapse comes after 65.</p>
+<p>US survey data point the same way: S5âs exposure gradient (62% for under-30s vs 32% for those 65 and over) and S6âs workplace usage rates (38% for ages 18â29, 30% for ages 30â49, 18% for ages 50 and over; Pew, 2026-03-12, summarising its own 2025 surveys) agree. So the accurate statement is âthe older you are, the fewer chances you get to encounter AI,â not âat 50 you canât learn it.â The difference between those two sentences decides whether an article is describing a situation, or denying it.</p>
+<p>For China, this article has no verifiable age breakdown of AI use. Widely circulated CNNIC figures appeared in search summaries, but the original text could not be verified word for word, so no percentages are given. What can be cited is only the supply side: the November 2021 Outline of Actions to Improve Digital Literacy and Skills for All treats the digital skills of groups such as older people and people with disabilities as a goal, with supporting measures including age-friendly adaptation of internet applications, digital assistance actions for older and disabled people, and experiential training delivered through universities for older adults and community education (S8). It proves the issue is treated as a structural problem; it does not prove the training works.</p>
+</div><div class="lz"><h2>五、相关方各自意味着什么</h2>
 <p>对 UP 主这类教育供给方，「敢学」是一个高效的内容框架：它把学习失败的原因从课程质量一侧移到学习者意愿一侧，招生漏斗的顶部因此变得顺滑。像素范有 30.6 万粉丝、1,475 条视频投稿，是一条稳定产出的教育号；这条视频收藏率超过点赞率两倍，说明受众在用「存下来以后用」的方式消费它。框架本身不算错，但它对供给方有利，读的时候要知道这一点。</p>
 <p>对 30–50 岁的非技术从业者，「敢学」是可以立刻用的筛选器，不是承诺。可执行的做法有三件：把「我学不会」改写成一句具体的卡点（视频第①条）；每周先划一段受保护的时间，而不是等有空（S1 指出的约束是时间，不是意愿）；把「提问次数」当成可见指标——S2 的 96% 与 17% 说明，不先让它可见，就无从判断自己是否真的在问。</p>
 <p>对企业与招聘方，S1 的结论更直接：预算与工时才是瓶颈，把资源投在「激励员工勇敢」上没有杠杆。评论区那条「岗位招聘写方向 写学校 入门券都拿不到」（读者留言，六六六兽，1 赞）说的是另一半：入口在用人方手里，不在学习者手里。</p>
 <p>对平台，这条视频被归入「人工智能 › AI学习」分区（tid_v2 2096）。这个归类本身有含义：至少说明这条视频被平台归入「AI 学习」；至于这是否代表一类内容的普遍归类，本稿没有平台侧数据。对读者意味着，这个标签下面混着方法课和心态课，需要自己分辨哪一条能落到任务上。</p>
 
-<h2>六、局限与未确认事项</h2>
+</div><div class="le"><h2>5. What it means for each party involved</h2>
+<p>For education providers like the creator, âdaring to learnâ is an efficient content frame: it moves the cause of learning failure from the quality of the course to the learnerâs willingness, which smooths the top of the enrolment funnel. åç´ è has 306,000 followers and 1,475 video uploads â a steadily producing education channel; this videoâs favourite rate is more than double its like rate, which shows the audience consumes it in a âsave it for laterâ way. The frame itself is not wrong, but it favours the provider, and readers should know that when they read.</p>
+<p>For non-technical workers aged 30â50, âdaring to learnâ is a filter you can use right away, not a promise. Three doable things: rewrite âI canât learn itâ as one specific sticking point (step 1 of the videoâs method); set aside a protected block of time each week first, instead of waiting until you happen to be free (the constraint S1 identifies is time, not willingness); and treat ânumber of questions askedâ as a visible metric â S2âs 96% and 17% show that unless you make it visible first, you cannot tell whether you are really asking.</p>
+<p>For employers and recruiters, S1âs conclusion is more direct: budget and working hours are the bottleneck, and putting resources into âencouraging staff to be braveâ has no leverage. That comment in the comments section â âjob postings list a direction, list a school; you canât even get the entry ticketâ (reader comment, å­å­å­å½, 1 like) â tells the other half: the entrance is in employersâ hands, not learnersâ.</p>
+<p>For the platform, this video is filed under the âArtificial Intelligence âº AI Learningâ section (tid_v2 2096). That categorisation itself carries meaning: it shows at least that this video was classed by the platform as âAI learningâ; whether it represents how a whole class of content is generally categorised, this article has no platform-side data. For readers it means this label mixes method lessons and mindset lessons, and you have to tell for yourself which ones can be put to work on a task.</p>
+</div><div class="lz"><h2>六、局限与未确认事项</h2>
 <ul>
 <li>置顶评论未取到。接口未返回 is_top 字段，匿名抓取只拿到 43 条顶层评论（接口自报总数 84），补抓时 B 站返回 412 风控。本稿因此不引用任何「置顶评论」。</li>
 <li>片内引述全部来自 faster-whisper small 模型的中文自动转写，不是官方字幕、也不是 UP 主字幕，存在错字、同音词与漏句。已确认的例子：逐字稿把「敢学」写成「感学」、把 DeepSeek 写成「Deep Sake」（07:14）、把郭靖写成「郭敬」（18:18）、把习得性无助写成「习德性无助」（04:29）。所有引述都标了时间码，引用前应回听原片。</li>
@@ -105,7 +183,18 @@ alt：一张横向示意图，左侧是一个单独的人物案例，中间是�
 </ul>
 <p>编辑判断是：这条视频的价值不在「敢学比天赋重要」这个结论——那个结论顶不住证据；它的价值在 15 分钟前后那句追问：不要描述「什么人能学会」，要讲清楚「你为什么学不会」。把笼统的自我否定拆成具体卡点，是这条片子唯一能落到行动上、而且被外部证据支持的部分（S3 的脚手架、S1 的模块化实践与受保护时间）。「敢」是必要的，但它解释不了差距；解释差距的是时间、指导，以及有没有人陪着把问题拆开。</p>
 
-<h2>来源清单（截至 2026-11-22）</h2>
+</div><div class="le"><h2>6. Limitations and unconfirmed matters</h2>
+<ul>
+<li>The pinned comment could not be retrieved. The interface did not return an is_top field; anonymous scraping obtained only 43 top-level comments (the interface itself reports 84 in total), and on a follow-up attempt Bilibili returned its 412 risk control. This article therefore quotes no âpinned comment.â</li>
+<li>All quotations from within the video come from an automatic Chinese transcription by the faster-whisper small model â not official subtitles, and not the creatorâs own subtitles â and contain wrong characters, homophones and missing lines. Confirmed examples: the transcript writes âæ¢å­¦â (dare to learn) as âæå­¦â, DeepSeek as âDeep Sakeâ (07:14), é­é as âé­æ¬â (18:18), and âä¹ å¾æ§æ å©â (learned helplessness) as âä¹ å¾·æ§æ å©â (04:29). All quotations carry timecodes; listen back to the original video before quoting them.</li>
+<li>The passage in the video about âa 17-year-old high-school student who left Kimi, rumoured to have gone to a US company on a million-dollar annual salaryâ (09:26â09:35, 11:33â11:35) is second-hand rumour and internet digging. This article has not verified where he went or his salary, and does not use it as evidence.</li>
+<li>Age breakdowns of AI use in China, and the scale of generative-AI users: there is no verifiable original text, so no figures are given.</li>
+<li>The video is a single case plus personal teaching observations, with no quantitative evidence of effect; the S2, S3 and S1 sources this article uses to test things are testing the âmechanism of the method,â not the effect of this video itself.</li>
+<li>Three inferences do not hold. First, âdaring to learn determines the gapâ â for adults, the correlation between a growth mindset and academic achievement is very weak: across all measures r=.02 (95% CI â.005â.05, p=.110); measured by GPA, r=.002 (95% CI â.03â.03, p=.892). This is the correlation between growth mindset and academic achievement, not a measurement of âdaring to learnâ against AI learning outcomes; the adult samples are mainly postsecondary students, so it can serve only as an analogy, with limits. Second, âlearning AI at 50 is no problemâ â this conflicts with the age gradients in S4 and S5. Third, âAI puts everyone back on the same starting lineâ â S2âs engagement figures, S4âs education gradient and S6âs age gradient each independently rule it out.</li>
+<li>This article assesses only this one video; it does not represent all of the creatorâs positions, and it does not assess his courses.</li>
+</ul>
+<p>The editorial judgement is: this videoâs value does not lie in the conclusion that âdaring to learn matters more than talentâ â that conclusion cannot stand up to the evidence. Its value lies in the challenge around the 15-minute mark: donât describe âwhat kind of person can learnâ; spell out âwhy you canât learn it.â Breaking a vague self-denial down into specific sticking points is the only part of this video that can be turned into action â and it is the part supported by external evidence (S3âs scaffolding, S1âs modular practice and protected time). âDaringâ is necessary, but it cannot explain the gap; what explains the gap is time, guidance, and whether someone is alongside you taking the problem apart.</p>
+</div><div class="lz"><h2>来源清单（截至 2026-11-22）</h2>
 <ul class="src-list">
 <li>〔原文信源〕像素范，《拉开差距的潜在品质，“敢于学习”》，哔哩哔哩，2026-10-30 发布，时长 21:34。<a href="https://www.bilibili.com/video/BV1WnxA62EbW/" target="_blank" rel="noopener">https://www.bilibili.com/video/BV1WnxA62EbW/</a></li>
 <li>〔S1〕Insight briefing based on research: What works for AI upskilling in the UK，英国就业与养老金部（DWP）与 Skills England，页面更新 2026-07-27。<a href="https://www.gov.uk/government/publications/skills-for-ai-what-works-for-ai-upskilling-in-the-uk/insight-briefing-based-on-research-what-works-for-ai-upskilling-in-the-uk" target="_blank" rel="noopener">gov.uk</a></li>
@@ -118,10 +207,67 @@ alt：一张横向示意图，左侧是一个单独的人物案例，中间是�
 <li>〔S8〕中央网络安全和信息化委员会办公室，《提升全民数字素养与技能行动纲要》，2021-11-05。<a href="http://www.cac.gov.cn/2021-11/05/c_1637708867754305.htm" target="_blank" rel="noopener">cac.gov.cn</a></li>
 </ul>
 
-<h2>素材与核验说明</h2>
+</div><div class="le"><h2>Sources (as of 2026-11-22)</h2>
+<ul class="src-list">
+<li>[Original source] åç´ è, ãæå¼å·®è·çæ½å¨åè´¨ï¼âæ¢äºå­¦ä¹ âã (âThe latent quality that opens the gap: âdaring to learnââ), Bilibili, published 2026-10-30, running time 21:34. <a href="https://www.bilibili.com/video/BV1WnxA62EbW/" target="_blank" rel="noopener">https://www.bilibili.com/video/BV1WnxA62EbW/</a></li>
+<li>[S1] Insight briefing based on research: What works for AI upskilling in the UK, UK Department for Work and Pensions (DWP) and Skills England, page updated 2026-07-27. <a href="https://www.gov.uk/government/publications/skills-for-ai-what-works-for-ai-upskilling-in-the-uk/insight-briefing-based-on-research-what-works-for-ai-upskilling-in-the-uk" target="_blank" rel="noopener">gov.uk</a></li>
+<li>[S2] Oreopoulos, P. &amp; Low, N., One Click Away: AI Tutoring with Khanmigo in a Two-Year School Experiment, NBER Working Paper 35620, 2026-08. <a href="https://www.nber.org/papers/w35620" target="_blank" rel="noopener">nber.org/papers/w35620</a></li>
+<li>[S3] Kestin, G. et al., AI tutoring outperforms in-class active learning: an RCT introducing a novel research-based design in an authentic educational setting, Scientific Reports, 2025-06-03. <a href="https://www.nature.com/articles/s41598-025-97652-6" target="_blank" rel="noopener">nature.com</a></li>
+<li>[S4] Eurostat, Skills for the digital age (Statistics Explained), data year 2025, page last edited 2026-06-02. <a href="https://ec.europa.eu/eurostat/statistics-explained/index.php?title=Skills_for_the_digital_age" target="_blank" rel="noopener">ec.europa.eu/eurostat</a></li>
+<li>[S5] Pew Research Center, Americans' awareness of AI and views of use in daily life, control over it, 2025-09-17. <a href="https://www.pewresearch.org/science/2025/09/17/ai-in-americans-lives-awareness-experiences-and-attitudes/" target="_blank" rel="noopener">pewresearch.org</a></li>
+<li>[S6] Pew Research Center, What the data says about Americans' views of artificial intelligence, 2026-03-12 (a summary of its own 2025 surveys). <a href="https://www.pewresearch.org/short-reads/2026/03/12/key-findings-about-how-americans-view-artificial-intelligence/" target="_blank" rel="noopener">pewresearch.org</a></li>
+<li>[S7] Sisk, V. F., Burgoyne, A. P., Sun, J., Butler, J. L. &amp; Macnamara, B. N., To What Extent and Under Which Circumstances Are Growth Mind-Sets Important to Academic Achievement? Two Meta-Analyses, Psychological Science 29(4): 549â571, first published online 2018-03-05. DOI: <a href="https://doi.org/10.1177/0956797617739704" target="_blank" rel="noopener">10.1177/0956797617739704</a></li>
+<li>[S8] Office of the Central Cyberspace Affairs Commission, ãæåå¨æ°æ°å­ç´ å»ä¸æè½è¡å¨çº²è¦ã (Outline of Actions to Improve Digital Literacy and Skills for All), 2021-11-05. <a href="http://www.cac.gov.cn/2021-11/05/c_1637708867754305.htm" target="_blank" rel="noopener">cac.gov.cn</a></li>
+</ul>
+</div><div class="lz"><h2>素材与核验说明</h2>
 <p class="note">视频元数据、简介、互动数由 B 站接口于 2026-11-22 采集存档；外部来源链接已于 2026-11-22 逐条复测（S7 以 PDF 全文核对）；片内逐字稿为 faster-whisper small 自动转写（全片 884 段，覆盖 00:00–21:33），非官方字幕；评论取顶层 43 条 + 楼中楼 41 条。本稿经采编生产、reviewer 两轮终审（修订 S7 口径、主图语义等九项后 PASS）后发布。</p>
 
 <footer>每日观察 · 深度思考 ｜ 订单 #6 ｜ 原始信源：<a href="https://www.bilibili.com/video/BV1WnxA62EbW/" target="_blank" rel="noopener">B 站 · 像素范《拉开差距的潜在品质，“敢于学习”》</a></footer>
-</main>
-</body>
+</div><div class="le"><h2>Materials and verification note</h2>
+<p class="note">Video metadata, description and engagement figures were collected and archived from Bilibiliâs interface on 2026-11-22; external source links were re-tested one by one on 2026-11-22 (S7 checked against the full PDF text); the in-video transcript is an automatic faster-whisper small transcription (884 segments in total, covering 00:00â21:33), not official subtitles; comments comprise 43 top-level comments plus 41 replies within threads. This article was published after editorial production and two rounds of reviewer final review (PASS after nine revisions, including the S7 wording and the semantics of the main diagram).</p>
+<footer>Daily Observation Â· Deep Thinking | Order #6 | Original source: <a href="https://www.bilibili.com/video/BV1WnxA62EbW/" target="_blank" rel="noopener">Bilibili Â· åç´ è ãæå¼å·®è·çæ½å¨åè´¨ï¼âæ¢äºå­¦ä¹ âã</a></footer>
+</div></main>
+<script>window.__QD_TITLES = { zh: '「敢学」被说成拉开差距的品质｜每日观察 · 深度思考', en: '“Daring to Learn” Is Called the Quality That Opens the Gap: A 21-Minute Video, and the One Step It Couldn’t Prove｜Daily Observation · Deep Thinking' };</script><script>(function(){
+  "use strict";
+  /* Bilingual toggle (Plan A pattern, as approved in the sample):
+     paired .lz (Chinese, verbatim) / .le (English) blocks; CSS keyed on
+     <html data-lang> hides the inactive language; the choice persists in
+     localStorage under "qdaily-lang" and defaults to Chinese.
+     A "qdaily-lang" event is dispatched so dynamic UI can re-render. */
+  var KEY = "qdaily-lang";
+  var PH = {
+    srcUrl: { zh: ["粘贴一条外部信源链接（http/https）", "信源链接"],
+              en: ["Paste a link to an external source (http/https)", "Source link"] },
+    srcTitle: { zh: ["标题（可选，不填用域名）", "标题（可选）"],
+                en: ["Title (optional — the domain is used if left blank)", "Title (optional)"] },
+    codeInput: { zh: ["邀请码", "邀请码"],
+                 en: ["Invite code", "Invite code"] }
+  };
+  function setLang(l){
+    document.documentElement.setAttribute("data-lang", l);
+    document.documentElement.setAttribute("lang", l === "en" ? "en" : "zh-CN");
+    try { localStorage.setItem(KEY, l); } catch (e) {}
+    var bz = document.getElementById("btn-zh"), be = document.getElementById("btn-en");
+    if (bz) bz.setAttribute("aria-pressed", l === "zh" ? "true" : "false");
+    if (be) be.setAttribute("aria-pressed", l === "en" ? "true" : "false");
+    Object.keys(PH).forEach(function(id){
+      var el = document.getElementById(id);
+      if (el) { el.placeholder = PH[id][l][0]; el.setAttribute("aria-label", PH[id][l][1]); }
+    });
+    if (window.__QD_TITLES) document.title = window.__QD_TITLES[l];
+    document.dispatchEvent(new CustomEvent("qdaily-lang", { detail: l }));
+  }
+  var saved = "zh";
+  try { saved = localStorage.getItem(KEY) || "zh"; } catch (e) {}
+  if (saved !== "en") saved = "zh";
+  var bz = document.getElementById("btn-zh"), be = document.getElementById("btn-en");
+  if (bz) bz.addEventListener("click", function(){ setLang("zh"); });
+  if (be) be.addEventListener("click", function(){ setLang("en"); });
+  /* every close button inside a dialog (both languages) closes its dialog */
+  document.querySelectorAll("dialog [data-close]").forEach(function(b){
+    b.addEventListener("click", function(){ var d = b.closest("dialog"); if (d) d.close(); });
+  });
+  setLang(saved);
+})();
+</script></body>
 </html>
