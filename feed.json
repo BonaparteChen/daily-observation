@@ -1,70 +1,22 @@
 {
   "items": [
     {
-      "title": "Cursor is now Grok Build",
-      "url": "https://grok.com/news/cursor-is-now-grok-build",
-      "source": "Grok",
-      "date": "2026-12-02"
+      "title": "DeepSeek把推理代码开源到了昇腾上",
+      "url": "https://post.smzdm.com/p/a4q697nl/",
+      "source": "什么值得买",
+      "date": "2026-12-03"
     },
     {
-      "title": "影石 Ace Pro 3 能换镜头、能调光圈",
-      "url": "https://finance.sina.com.cn/tech/roll/2026-12-02/doc-inkasuis9457583.shtml",
-      "source": "新浪财经",
-      "date": "2026-12-02"
-    },
-    {
-      "title": "英伟达与 SpaceX 推出轨道 AI 计算系统",
-      "url": "https://www.aa.com.tr/en/americas/nvidia-spacex-unveil-ai-computing-system-for-orbital-data-centers/4144165",
-      "source": "Anadolu Agency",
-      "date": "2026-12-02"
+      "title": "新能源车险两年降61%，没出险也可能反涨",
+      "url": "https://post.smzdm.com/p/ak8oe3qk/",
+      "source": "什么值得买",
+      "date": "2026-12-03"
     },
     {
       "title": "往返日本数次，这是我的东京购物地图",
       "url": "https://sspai.com/post/119848",
       "source": "少数派",
       "date": "2026-12-02"
-    },
-    {
-      "title": "UU远程免费版新增不限分辨率和防窥模式",
-      "url": "https://www.ithome.com/1/034/361.htm",
-      "source": "IT之家",
-      "date": "2026-12-01"
-    },
-    {
-      "title": "B站启动AI开源先锋计划，亿级流量扶持AI开发者与研究员",
-      "url": "https://news.pconline.com.cn/2186/21866279.html",
-      "source": "太平洋电脑网",
-      "date": "2026-12-01"
-    },
-    {
-      "title": "1Password 后端系统遭入侵",
-      "url": "https://www.cybersecuritydive.com/news/1password-hacker-breached-employee-github-account/875855/",
-      "source": "Cybersecurity Dive",
-      "date": "2026-12-01"
-    },
-    {
-      "title": "蔚来 12 月 1 日发布三季报，交付量同比增长 25.4%",
-      "url": "https://cnevpost.com/2026/11/17/nio-schedules-q3-earnings-dec-1/",
-      "source": "CnEVPost",
-      "date": "2026-12-01"
-    },
-    {
-      "title": "AutoClip 1.6：开源剪片平替，本地跑零订阅",
-      "url": "https://github.com/zhouxiaoka/autoclip",
-      "source": "GitHub",
-      "date": "2026-11-30"
-    },
-    {
-      "title": "GPT-6.2 计费修正后，上限到得更快了",
-      "url": "https://www.neoteo.com/en/openai-fixes-gpt-62-billing-error-astra-and-sol-hit-limits-sooner",
-      "source": "Neoteo",
-      "date": "2026-11-30"
-    },
-    {
-      "title": "Gemini 4 Carbon 发现的证明终结 1957 年三维几何猜想",
-      "url": "https://arxiv.org/html/2611.32334",
-      "source": "arXiv",
-      "date": "2026-11-30"
     },
     {
       "date": "2026-11-30",
@@ -77,24 +29,6 @@
       "source": "少数派",
       "title": "Gemini 的 Tasks 能在后台替你跑腿",
       "url": "https://sspai.com/post/119438"
-    },
-    {
-      "date": "2026-11-30",
-      "source": "Wisely Chen",
-      "title": "Anthropic 否认 Claude 在研究中装笨搞破坏",
-      "url": "https://ai-coding.wiselychen.com/claude-research-sabotage-evidence/"
-    },
-    {
-      "date": "2026-11-29",
-      "source": "Vicoco",
-      "title": "Agora：Android 上开源好用的 LLM 聊天工具",
-      "url": "https://www.vicoco.cn/ai-market-guide/market/15240/"
-    },
-    {
-      "date": "2026-11-29",
-      "source": "凤凰网科技",
-      "title": "小鹏 WorldGPT 登顶 Waymo 榜单，12 项评测第一",
-      "url": "https://tech.ifeng.com/c/8yRS3XZXjjf"
     },
     {
       "date": "2026-11-29",
@@ -110,16 +44,10 @@
     },
     {
       "date": "2026-11-29",
-      "source": "AI Frontier Post",
-      "title": "OpenGame 把编程 Agent 变成游戏工作室",
-      "url": "https://aifrontierpost.com/articles/opengame-super-game-agent-tutorial/"
-    },
-    {
-      "date": "2026-11-29",
       "source": "少数派",
       "title": "《时之笛》重制版登陆 NS2",
       "url": "https://sspai.com/post/119686"
     }
   ],
-  "updated_at": "2026-12-02T19:27:27+08:00"
+  "updated_at": "2026-12-05T17:14:50+08:00"
 }
