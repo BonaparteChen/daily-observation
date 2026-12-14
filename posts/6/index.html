@@ -90,10 +90,27 @@ html[data-lang="en"] .lang-toggle button{font-family:var(--fd-en)}
 .lz figcaption,.le figcaption{font-size:14px;line-height:1.65}
 .lz footer,.le footer{font-size:13.5px;line-height:1.65}
 </style>
-</head>
+<link rel="stylesheet" href="../../assets/article-nav.css"></head>
 <body>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="../../"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 64 64" width="28" height="28"><circle cx="32" cy="32" r="20" fill="#fffdf7" stroke="#1d1a16" stroke-width="5"/><circle cx="32" cy="32" r="8" fill="#ff5a4e" stroke="#1d1a16" stroke-width="4"/></svg></span><span class="brand-name"><span class="lz">每日观察</span><span class="le">Daily Observation</span></span></a>
+    <nav class="desktop-nav" aria-label="主导航">
+      <a class="nav-link" href="../../"><span class="lz">首页</span><span class="le">Home</span></a>
+      <a class="nav-link" href="../../tips/"><span class="lz">技巧</span><span class="le">Tips</span></a>
+      <a class="nav-link" href="../../long/" aria-current="page"><span class="lz">长文</span><span class="le">Long reads</span></a>
+    </nav>
+    <div class="header-tools"><div class="lang-toggle" role="group" aria-label="Language / 语言"><button type="button" id="btn-zh" aria-pressed="true">中文</button><button type="button" id="btn-en" aria-pressed="false">EN</button></div>
+    <button type="button" class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="mobileDrawer"><span class="lz">菜单</span><span class="le">Menu</span></button></div>
+  </div>
+  <nav class="mobile-drawer" id="mobileDrawer" hidden aria-label="移动端导航">
+      <a href="../../"><span class="lz">首页</span><span class="le">Home</span></a>
+      <a href="../../tips/"><span class="lz">技巧</span><span class="le">Tips</span></a>
+      <a href="../../long/" aria-current="page"><span class="lz">长文</span><span class="le">Long reads</span></a>
+  </nav>
+</header>
 <main>
-<div class="lang-toggle" role="group" aria-label="Language / 语言"><button type="button" id="btn-zh" aria-pressed="true">中文</button><button type="button" id="btn-en" aria-pressed="false">EN</button></div><div class="lz"><a class="back" href="../../">← 回每日观察首页</a><br>
+<div class="lz"><a class="back" href="../../long/">← 返回长文</a><br>
 <span class="tag">深度思考 · 订单 #6</span>
 <h1>「敢学」被说成拉开差距的品质：一条 21 分钟的视频，和它没能证明的那一步</h1>
 <p class="meta">原始信源：B 站视频《拉开差距的潜在品质，“敢于学习”》，UP 主「像素范」，2026-10-30 发布，时长 21:34<br>
@@ -108,7 +125,7 @@ alt：一张横向示意图，左侧是一个单独的人物案例，中间是�
 权利说明：本刊自制示意图，依据公开材料绘制，非现场拍摄、非视频截图；可转载，注明出处「每日观察」。（示意图，非实拍）</figcaption>
 </figure>
 
-</div><div class="le"><a class="back" href="../../">← Back to the Daily Observation home page</a><br>
+</div><div class="le"><a class="back" href="../../long/">← Back to long reads</a><br>
 <span class="tag">Deep Thinking · Order #6</span>
 <h1>“Daring to Learn” Is Called the Quality That Opens the Gap: A 21-Minute Video, and the One Step It Couldn’t Prove</h1>
 <p class="meta">Original source: Bilibili video 《拉开差距的潜在品质，“敢于学习”》 (“The latent quality that opens the gap: ‘daring to learn’”), by creator “像素范”, published 2026-10-30, running time 21:34<br>
@@ -277,5 +294,5 @@ Rights note: Diagram made by this publication from public materials; not an on-s
   });
   setLang(saved, false);
 })();
-</script></body>
+</script><script>(function(){var b=document.getElementById("menuToggle"),d=document.getElementById("mobileDrawer");if(!b||!d)return;b.addEventListener("click",function(){var o=b.getAttribute("aria-expanded")==="true";b.setAttribute("aria-expanded",o?"false":"true");d.hidden=o;});})();</script></body>
 </html>

@@ -159,7 +159,8 @@
             "If it slips back into tiny tweaks, ask: “First, tell me which two steps in my old routine could we throw away?” If the task is too big, shrink it and try one small part."
           ]
         }
-      }
+      },
+      "published_at": "2026-12-15"
     },
     {
       "id": "t02",
@@ -318,7 +319,8 @@
             "If it asks a pile of questions at once, remind it: one at a time. If you cannot answer, ask it for two concrete options and simply pick one."
           ]
         }
-      }
+      },
+      "published_at": "2026-12-15"
     },
     {
       "id": "sample-no-prompt",

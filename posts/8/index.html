@@ -90,10 +90,27 @@ html[data-lang="en"] .lang-toggle button{font-family:var(--fd-en)}
 .lz figcaption,.le figcaption{font-size:14px;line-height:1.65}
 .lz footer,.le footer{font-size:13.5px;line-height:1.65}
 </style>
-</head>
+<link rel="stylesheet" href="../../assets/article-nav.css"></head>
 <body>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="../../"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 64 64" width="28" height="28"><circle cx="32" cy="32" r="20" fill="#fffdf7" stroke="#1d1a16" stroke-width="5"/><circle cx="32" cy="32" r="8" fill="#ff5a4e" stroke="#1d1a16" stroke-width="4"/></svg></span><span class="brand-name"><span class="lz">每日观察</span><span class="le">Daily Observation</span></span></a>
+    <nav class="desktop-nav" aria-label="主导航">
+      <a class="nav-link" href="../../"><span class="lz">首页</span><span class="le">Home</span></a>
+      <a class="nav-link" href="../../tips/"><span class="lz">技巧</span><span class="le">Tips</span></a>
+      <a class="nav-link" href="../../long/" aria-current="page"><span class="lz">长文</span><span class="le">Long reads</span></a>
+    </nav>
+    <div class="header-tools"><div class="lang-toggle" role="group" aria-label="Language / 语言"><button type="button" id="btn-zh" aria-pressed="true">中文</button><button type="button" id="btn-en" aria-pressed="false">EN</button></div>
+    <button type="button" class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="mobileDrawer"><span class="lz">菜单</span><span class="le">Menu</span></button></div>
+  </div>
+  <nav class="mobile-drawer" id="mobileDrawer" hidden aria-label="移动端导航">
+      <a href="../../"><span class="lz">首页</span><span class="le">Home</span></a>
+      <a href="../../tips/"><span class="lz">技巧</span><span class="le">Tips</span></a>
+      <a href="../../long/" aria-current="page"><span class="lz">长文</span><span class="le">Long reads</span></a>
+  </nav>
+</header>
 <main>
-<div class="lang-toggle" role="group" aria-label="Language / 语言"><button type="button" id="btn-zh" aria-pressed="true">中文</button><button type="button" id="btn-en" aria-pressed="false">EN</button></div><div class="lz"><a class="back" href="../../">← 回每日观察首页</a><br>
+<div class="lz"><a class="back" href="../../long/">← 返回长文</a><br>
 <span class="tag">深度思考 · 订单 #8</span>
 <h1>黎曼猜想的 Lean 证明通过多重机器复核，数学家还在拆解它</h1>
 <p class="meta">原始信源：Scientific American／Clara Moskowitz，初版 2026-11-20，2026-11-21 16:45 UTC 更新 [S1]<br>
@@ -108,7 +125,7 @@ html[data-lang="en"] .lang-toggle button{font-family:var(--fd-en)}
 <strong>权利与来源</strong>：《每日观察》编辑部拟原创绘制，信息依据 [S4][S5][S10][S15]；不使用第三方图片、网页截图或机构标识。</figcaption>
 </figure>
 
-</div><div class="le"><a class="back" href="../../">← Back to the Daily Observation home page</a><br><span class="tag">Deep Thinking · Order #8</span><h1>A Lean Proof of the Riemann Hypothesis Has Passed Multiple Machine Checks; Mathematicians Are Still Taking It Apart</h1><p class="meta">Original source: Scientific American / Clara Moskowitz, first version 2026-11-20, updated 2026-11-21 16:45 UTC [S1]<br><a href="https://www.scientificamerican.com/article/the-ai-riemann-hypothesis-proof-is-almost-certainly-true-independent-mathematicians-attest/" target="_blank" rel="noopener">https://www.scientificamerican.com/article/the-ai-riemann-hypothesis-proof-is-almost-certainly-true-independent-mathematicians-attest/</a> · Article completed 2026-11-22</p><p>The Lean and Mathlib communities have certified the formal statement and proof of the Riemann hypothesis, but the public record does not yet show that anyone has understood the complete argument, and the Clay Mathematics Institute still lists the problem as unsolved. [S4][S10][S15]</p>
+</div><div class="le"><a class="back" href="../../long/">← Back to long reads</a><br><span class="tag">Deep Thinking · Order #8</span><h1>A Lean Proof of the Riemann Hypothesis Has Passed Multiple Machine Checks; Mathematicians Are Still Taking It Apart</h1><p class="meta">Original source: Scientific American / Clara Moskowitz, first version 2026-11-20, updated 2026-11-21 16:45 UTC [S1]<br><a href="https://www.scientificamerican.com/article/the-ai-riemann-hypothesis-proof-is-almost-certainly-true-independent-mathematicians-attest/" target="_blank" rel="noopener">https://www.scientificamerican.com/article/the-ai-riemann-hypothesis-proof-is-almost-certainly-true-independent-mathematicians-attest/</a> · Article completed 2026-11-22</p><p>The Lean and Mathlib communities have certified the formal statement and proof of the Riemann hypothesis, but the public record does not yet show that anyone has understood the complete argument, and the Clay Mathematics Institute still lists the problem as unsolved. [S4][S10][S15]</p>
 <figure class="plan">
 <strong>Main image plan</strong>: one wide, three-column diagram, the columns headed “machine checking,” “human interpretation” and “prize adjudication”; each column lists checkable statuses, with no progress bars or arrows implying an inevitable direction.
 <figcaption><strong>Caption</strong>: Multiple machine checks have passed; the complete argument still awaits interpretation, and the Millennium Prize has its own adjudication threshold. Diagram; not on-site, not a photograph.<br>
@@ -246,5 +263,5 @@ Direct access to Science.org is blocked; S9 was checked only against the page fr
   });
   setLang(saved, false);
 })();
-</script></body>
+</script><script>(function(){var b=document.getElementById("menuToggle"),d=document.getElementById("mobileDrawer");if(!b||!d)return;b.addEventListener("click",function(){var o=b.getAttribute("aria-expanded")==="true";b.setAttribute("aria-expanded",o?"false":"true");d.hidden=o;});})();</script></body>
 </html>

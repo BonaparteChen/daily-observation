@@ -4,8 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Ccircle cx=%2732%27 cy=%2732%27 r=%2726%27 fill=%27%23ffc531%27 stroke=%27%231d1a16%27 stroke-width=%275%27/%3E%3Ccircle cx=%2732%27 cy=%2732%27 r=%278%27 fill=%27%23ff5a4e%27 stroke=%27%231d1a16%27 stroke-width=%274%27/%3E%3C/svg%3E">
-<title>以前的全部文章｜每日观察</title>
-<meta name="description" content="每日观察以前写过的全部文章：深度文章、以前的摘要，还有和 AI 没那么相关的旧文章。">
+<title>以前写的摘要｜每日观察</title>
+<meta name="description" content="每日观察改版前的 4 篇摘要。">
 <link rel="stylesheet" href="../assets/fonts/fonts.css">
 <style>
   :root{
@@ -249,115 +249,32 @@
 
 <header class="site-header">
   <div class="header-inner">
-    <a class="brand" href="../">
-      <span class="brand-mark" aria-hidden="true">
-        <svg viewBox="0 0 64 64" width="28" height="28"><circle cx="32" cy="32" r="20" fill="#fffdf7" stroke="#1d1a16" stroke-width="5"/><circle cx="32" cy="32" r="8" fill="#ff5a4e" stroke="#1d1a16" stroke-width="4"/></svg>
-      </span>
-      <span class="brand-name"><span class="lz">每日观察</span><span class="le">Daily Observation</span></span>
-    </a>
+    <a class="brand" href="../"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 64 64" width="28" height="28"><circle cx="32" cy="32" r="20" fill="#fffdf7" stroke="#1d1a16" stroke-width="5"/><circle cx="32" cy="32" r="8" fill="#ff5a4e" stroke="#1d1a16" stroke-width="4"/></svg></span><span class="brand-name"><span class="lz">每日观察</span><span class="le">Daily Observation</span></span></a>
     <nav class="desktop-nav" aria-label="主导航">
       <a class="nav-link" href="../"><span class="lz">首页</span><span class="le">Home</span></a>
-      <a class="nav-link" href="../#tips"><span class="lz">技巧</span><span class="le">Tips</span></a>
-      <a class="nav-link" href="../#deep"><span class="lz">深度文章</span><span class="le">Deep Reads</span></a>
-      <a class="nav-link" href="../#pool"><span class="lz">点单</span><span class="le">Order Desk</span></a>
+      <a class="nav-link" href="../tips/"><span class="lz">技巧</span><span class="le">Tips</span></a>
+      <a class="nav-link" href="../long/" aria-current="page"><span class="lz">长文</span><span class="le">Long reads</span></a>
     </nav>
-    <div class="header-tools">
-      <div class="lang-toggle" role="group" aria-label="Language / 语言">
-        <button type="button" id="btn-zh" aria-pressed="true">中文</button>
-        <button type="button" id="btn-en" aria-pressed="false">EN</button>
-      </div>
-      <button type="button" class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="mobileDrawer">
-        <span class="lz">菜单</span><span class="le">Menu</span>
-      </button>
-    </div>
+    <div class="header-tools"><div class="lang-toggle" role="group" aria-label="Language / 语言"><button type="button" id="btn-zh" aria-pressed="true">中文</button><button type="button" id="btn-en" aria-pressed="false">EN</button></div>
+    <button type="button" class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="mobileDrawer"><span class="lz">菜单</span><span class="le">Menu</span></button></div>
   </div>
   <nav class="mobile-drawer" id="mobileDrawer" hidden aria-label="移动端导航">
-    <a href="../"><span class="lz">首页</span><span class="le">Home</span></a>
-    <a href="../#tips"><span class="lz">技巧</span><span class="le">Tips</span></a>
-    <a href="../#deep"><span class="lz">深度文章</span><span class="le">Deep Reads</span></a>
-    <a href="../#pool"><span class="lz">点单</span><span class="le">Order Desk</span></a>
-    <a href="../#orderList"><span class="lz">我点的单</span><span class="le">My orders</span></a>
+      <a href="../"><span class="lz">首页</span><span class="le">Home</span></a>
+      <a href="../tips/"><span class="lz">技巧</span><span class="le">Tips</span></a>
+      <a href="../long/" aria-current="page"><span class="lz">长文</span><span class="le">Long reads</span></a>
   </nav>
 </header>
 
 <main id="main" class="wrap">
   <div class="hero-box">
-    <span class="kicker"><span class="lz">以前的全部文章</span><span class="le">Everything from before</span></span>
-    <h1><span class="lz">以前写过的，都在这里</span><span class="le">Everything we wrote before</span></h1>
-    <p class="lede lz">深度文章、以前的摘要，还有和 AI 没那么相关的旧文章，都留在这里。</p>
-    <p class="lede le">Deep reads, older summaries, and older pieces that are not really about AI all stay here.</p>
+    <span class="kicker"><span class="lz">以前写的摘要</span><span class="le">Summaries from before</span></span>
+    <h1><span class="lz">改版前写的摘要</span><span class="le">Summaries from before the redesign</span></h1>
+    <p class="lede lz">长文已经搬到长文页；这里留着改版前的 4 篇摘要。</p>
+    <p class="lede le">Long reads now have their own page. The four older summaries stay here.</p>
   </div>
 
   <div class="zig"></div>
 
-  <!-- 一、AI 深度归档 -->
-  <section id="deep-archive">
-    <span class="tag coral lz">AI 深度</span>
-    <span class="tag coral le">AI Deep Reads</span>
-    <h2 class="lz">AI 深度文章</h2>
-    <h2 class="le">AI deep reads</h2>
-    <p class="sec-note lz">一共 3 篇。前两篇也在首页；第三篇写于 2026-11-22，后续还在更新。</p>
-    <p class="sec-note le">Three pieces. The first two are also on the homepage; the third was written on 2026-11-22 and is still being updated.</p>
-    <div class="pub-grid">
-      <article class="card pub">
-        <div>
-          <span class="tag coral lz">深度文章</span>
-          <span class="tag coral le">Deep read</span>
-          <span class="tag muted lz">中英双语</span>
-          <span class="tag muted le">Bilingual</span>
-        </div>
-        <h3 class="lz">「敢学」被说成拉开差距的品质：一条 21 分钟的视频，和它没能证明的那一步</h3>
-        <h3 class="le">“Daring to Learn” Is Called the Quality That Opens the Gap: A 21-Minute Video, and the One Step It Couldn’t Prove</h3>
-        <p class="meta-line"><span class="lz">写于 2026-11-22 · 原来的文章或视频：B 站像素范</span><span class="le">Written 2026-11-22 · Source: Bilibili creator 像素范</span></p>
-        <p class="summary lz">一个近 50 岁的电脑小白，通宵学 AI，把账号冲到被风控锁定，还继续充钱买流量——这个故事被用来论证「敢学」比天赋更能拉开差距。把这句话放进现有证据里，它只能当入场券，当不了解释项。</p>
-        <p class="summary le">A computer novice of nearly 50 stayed up all night learning AI, pushed his token plan to the top until his account was locked by risk controls, and still kept paying for more traffic — this story is used to argue that “daring to learn” opens a bigger gap than talent. Put that claim against the existing evidence, and it can serve as a ticket in, but not as an explanation.</p>
-        <div class="acts">
-          <a class="pill primary" href="../posts/6/"><span class="lz">读全文</span><span class="le">Read the article</span></a>
-          <a class="pill" href="https://www.bilibili.com/video/BV1WnxA62EbW/" target="_blank" rel="noopener"><span class="lz">原来的文章或视频</span><span class="le">Original article or video</span></a>
-        </div>
-      </article>
-
-      <article class="card pub">
-        <div>
-          <span class="tag coral lz">深度文章</span>
-          <span class="tag coral le">Deep read</span>
-          <span class="tag muted lz">中英双语</span>
-          <span class="tag muted le">Bilingual</span>
-        </div>
-        <h3 class="lz">美国部分入门岗位在收缩，学位仍是招聘信号</h3>
-        <h3 class="le">Some US Entry-Level Jobs Are Shrinking, While a Degree Remains a Hiring Signal</h3>
-        <p class="meta-line"><span class="lz">写于 2026-11-22 · 主要看美国和英国的数据</span><span class="le">Written 2026-11-22 · Mostly US and UK data</span></p>
-        <p class="summary lz">美国部分职业的年轻人就业落后于低 AI 暴露职业的同龄人，但不少受访招聘决策者仍偏好有学位的候选人；对大学和求职者来说，更具体的问题是新人还有多少机会练手，又能拿什么证明自己会做事。</p>
-        <p class="summary le">Young workers in some US occupations are falling behind their peers in low-AI-exposure occupations, yet many surveyed hiring decision-makers still prefer candidates with degrees; for universities and jobseekers, the more concrete questions are how many chances newcomers still get to practise, and what they can offer as proof that they can do the work.</p>
-        <div class="acts">
-          <a class="pill primary" href="../posts/7/"><span class="lz">读全文</span><span class="le">Read the article</span></a>
-          <a class="pill" href="https://www.bilibili.com/video/BV1zCs56iEgM/" target="_blank" rel="noopener"><span class="lz">原来的文章或视频</span><span class="le">Original article or video</span></a>
-        </div>
-      </article>
-
-      <article class="card pub">
-        <div>
-          <span class="tag sun lz">后续还在更新</span>
-          <span class="tag sun le">Still being updated</span>
-          <span class="tag muted lz">中英双语</span>
-          <span class="tag muted le">Bilingual</span>
-        </div>
-        <h3 class="lz">黎曼猜想的 Lean 证明通过多重机器复核，数学家还在拆解它</h3>
-        <h3 class="le">A Lean Proof of the Riemann Hypothesis Has Passed Multiple Machine Checks; Mathematicians Are Still Taking It Apart</h3>
-        <p class="meta-line"><span class="lz">写于 2026-11-22 · 后面的进展还在更新</span><span class="le">Written 2026-11-22 · Later developments are still being updated</span></p>
-        <p class="summary lz">Lean 与 Mathlib 社区认证了黎曼猜想的形式化陈述和证明，但公开材料还没有显示有人读懂了完整论证，克雷数学研究所也仍把这个问题列为未解决。</p>
-        <p class="summary le">The Lean and Mathlib communities have certified the formal statement and proof of the Riemann hypothesis, but the public record does not yet show that anyone has understood the complete argument, and the Clay Mathematics Institute still lists the problem as unsolved.</p>
-        <div class="acts">
-          <a class="pill primary" href="../posts/8/"><span class="lz">读全文</span><span class="le">Read the article</span></a>
-          <a class="pill" href="https://www.scientificamerican.com/article/the-ai-riemann-hypothesis-proof-is-almost-certainly-true-independent-mathematicians-attest/" target="_blank" rel="noopener"><span class="lz">原来的文章或视频</span><span class="le">Original article or video</span></a>
-        </div>
-      </article>
-    </div>
-  </section>
-
-  <div class="zig sun"></div>
-
-  <!-- 二、以前的摘要（4 篇） -->
   <section id="legacy-summaries">
     <span class="tag sun lz">以前的摘要</span>
     <span class="tag sun le">Older summaries</span>
@@ -617,56 +534,15 @@
 </div></dialog>
   </section>
 
-  <div class="zig teal"></div>
-
-  <!-- 三、非 AI 主线旧文归档 -->
-  <section id="offtrack-archive">
-    <span class="tag muted lz">和 AI 没那么相关</span>
-    <span class="tag muted le">Not really about AI</span>
-    <h2 class="lz">和 AI 没那么相关的旧文章</h2>
-    <h2 class="le">Older pieces that are not really about AI</h2>
-    <p class="sec-note lz">这些文章和怎么用 AI 没那么相关，但还是能在这里读全文。</p>
-    <p class="sec-note le">These are not really about using AI, but you can still read them here.</p>
-    <div class="pub-grid">
-      <article class="card pub">
-        <div>
-          <span class="tag muted lz">以前的文章</span>
-          <span class="tag muted le">Older piece</span>
-          <span class="tag muted lz">写于 2026-11-24</span>
-          <span class="tag muted le">Written 2026-11-24</span>
-        </div>
-        <h3 class="lz">黄仁勋重返英伟达：董事会逆转之后，调查并未结束</h3>
-        <h3 class="le">Jensen Huang Returns to Nvidia: After the Board’s Reversal, the Investigation Is Not Over</h3>
-        <p class="meta-line"><span class="lz">主题：公司治理、国会质询与出口管制（写于 2026-11-24，后面的事没有更新）</span><span class="le">Topic: corporate governance, hearings &amp; export controls (written 2026-11-24; later events are not updated)</span></p>
-        <p class="summary lz">英伟达董事会让黄仁勋重返首席执行官岗位，但公司内部调查还没有结论，国会两场质询也仍在日程上：复职改变了谁来管理公司，没有替调查回答任何问题。</p>
-        <p class="summary le">Nvidia’s board has brought Jensen Huang back as chief executive, but the company’s internal investigation has reached no conclusion, and two congressional hearings are still on the schedule: the reinstatement changed who runs the company; it answered none of the investigation’s questions.</p>
-        <div class="acts">
-          <a class="pill" href="../posts/9/"><span class="lz">读全文</span><span class="le">Read the article</span></a>
-          <a class="pill" href="https://techcrunch.com/2026/11/23/nvidia-reverses-course-and-brings-jensen-huang-back-as-ceo/" target="_blank" rel="noopener"><span class="lz">原来的文章或视频</span><span class="le">Original article or video</span></a>
-        </div>
-      </article>
-    </div>
-  </section>
-
-  <footer>
-    <div>
-      <span class="lz"><strong>每日观察 · Daily Observation</strong> — 以前的全部文章</span>
-      <span class="le"><strong>Daily Observation · 每日观察</strong> — Everything from before</span>
-    </div>
-    <div class="foot-links">
-      <a href="../"><span class="lz">返回首页</span><span class="le">Home</span></a>
-      <a href="../#tips"><span class="lz">AI 技巧</span><span class="le">AI Tips</span></a>
-      <a href="../#pool"><span class="lz">点单台</span><span class="le">Order Desk</span></a>
-      <a href="../#orderList"><span class="lz">我点的单</span><span class="le">My Orders</span></a>
-    </div>
-  </footer>
+  <footer><div><span class="lz"><strong>每日观察 · Daily Observation</strong> — 马上能试的 AI 技巧，和慢慢看的长文</span><span class="le"><strong>Daily Observation · 每日观察</strong> — AI tips you can try, and long reads for later</span></div>
+<div class="foot-links"><a href="../"><span class="lz">首页</span><span class="le">Home</span></a><a href="../tips/"><span class="lz">技巧</span><span class="le">Tips</span></a><a href="../long/"><span class="lz">长文</span><span class="le">Long reads</span></a><a href="../#pool"><span class="lz">点单台</span><span class="le">Order desk</span></a></div></footer>
 </main>
 
 <script>(function(){
   "use strict";
   var KEY = "qdaily-lang";
   var TITLES = {
-    zh: "以前的全部文章｜每日观察",
+    zh: "以前写的摘要｜每日观察",
     en: "Everything from Before | Daily Observation"
   };
   function setLang(l, persist){

@@ -90,10 +90,27 @@ html[data-lang="en"] .lang-toggle button{font-family:var(--fd-en)}
 .lz figcaption,.le figcaption{font-size:14px;line-height:1.65}
 .lz footer,.le footer{font-size:13.5px;line-height:1.65}
 </style>
-</head>
+<link rel="stylesheet" href="../../assets/article-nav.css"></head>
 <body>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="../../"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 64 64" width="28" height="28"><circle cx="32" cy="32" r="20" fill="#fffdf7" stroke="#1d1a16" stroke-width="5"/><circle cx="32" cy="32" r="8" fill="#ff5a4e" stroke="#1d1a16" stroke-width="4"/></svg></span><span class="brand-name"><span class="lz">每日观察</span><span class="le">Daily Observation</span></span></a>
+    <nav class="desktop-nav" aria-label="主导航">
+      <a class="nav-link" href="../../"><span class="lz">首页</span><span class="le">Home</span></a>
+      <a class="nav-link" href="../../tips/"><span class="lz">技巧</span><span class="le">Tips</span></a>
+      <a class="nav-link" href="../../long/" aria-current="page"><span class="lz">长文</span><span class="le">Long reads</span></a>
+    </nav>
+    <div class="header-tools"><div class="lang-toggle" role="group" aria-label="Language / 语言"><button type="button" id="btn-zh" aria-pressed="true">中文</button><button type="button" id="btn-en" aria-pressed="false">EN</button></div>
+    <button type="button" class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="mobileDrawer"><span class="lz">菜单</span><span class="le">Menu</span></button></div>
+  </div>
+  <nav class="mobile-drawer" id="mobileDrawer" hidden aria-label="移动端导航">
+      <a href="../../"><span class="lz">首页</span><span class="le">Home</span></a>
+      <a href="../../tips/"><span class="lz">技巧</span><span class="le">Tips</span></a>
+      <a href="../../long/" aria-current="page"><span class="lz">长文</span><span class="le">Long reads</span></a>
+  </nav>
+</header>
 <main>
-<div class="lang-toggle" role="group" aria-label="Language / 语言"><button type="button" id="btn-zh" aria-pressed="true">中文</button><button type="button" id="btn-en" aria-pressed="false">EN</button></div><div class="lz"><a class="back" href="../../">← 回每日观察首页</a><br>
+<div class="lz"><a class="back" href="../../long/">← 返回长文</a><br>
 <span class="tag">深度思考 · 订单 #9</span>
 <h1>黄仁勋重返英伟达：董事会逆转之后，调查并未结束</h1>
 <p class="meta"><strong>订单</strong>：#9｜深挖长文｜核验截至 2026 年 11 月 24 日（北京时间）<br>
@@ -102,7 +119,7 @@ html[data-lang="en"] .lang-toggle button{font-family:var(--fd-en)}
 <figure class="plan"><strong>主图方案</strong>：横版双轨时间线。上轨标出辞职公告、复任生效和复任公告；下轨标出仍在进行的内部调查，以及国会两场已排期的质询。预定事项用虚线标记，不预画调查结束日期。<figcaption><strong>图注</strong>：复任已生效；公司内部调查仍在进行，国会两场质询尚未举行。示意图，非现场、非实拍。<br>
 <strong>alt</strong>：上轨为 11 月 12 日辞职公告、22 日复任生效、23 日对外公告；下轨为持续调查和预定于 12 月 1 日、3 日举行的两场国会质询。<br>
 <strong>权利与来源</strong>：《每日观察》编辑部拟原创绘制；信息依据 [2][3][4][5][7]，不使用第三方照片、截图或标识。</figcaption></figure>
-</div><div class="le"><a class="back" href="../../">← Back to the Daily Observation home page</a><br><span class="tag">Deep Thinking · Order #9</span><h1>Jensen Huang Returns to Nvidia: After the Board’s Reversal, the Investigation Is Not Over</h1><p class="meta"><strong>Order</strong>: #9 | Deep-dive long read | Verified as of 24 November 2026 (Beijing time)<br>
+</div><div class="le"><a class="back" href="../../long/">← Back to long reads</a><br><span class="tag">Deep Thinking · Order #9</span><h1>Jensen Huang Returns to Nvidia: After the Board’s Reversal, the Investigation Is Not Over</h1><p class="meta"><strong>Order</strong>: #9 | Deep-dive long read | Verified as of 24 November 2026 (Beijing time)<br>
 <strong>Original order link</strong>: <a href="https://techcrunch.com/2026/11/23/nvidia-reverses-course-and-brings-jensen-huang-back-as-ceo/" target="_blank" rel="noopener">TechCrunch, report of 23 November 2026</a>; author Kirsten Korosec.</p>
 <p class="lede">Nvidia’s board has brought Jensen Huang back as chief executive, but the company’s internal investigation has reached no conclusion, and two congressional hearings are still on the schedule: the reinstatement changed who runs the company; it answered none of the investigation’s questions. [2][3][4][7]</p>
 <figure class="plan"><strong>Main image plan</strong>: a wide, two-track timeline. The upper track marks the resignation announcement, the reinstatement taking effect and the reinstatement announcement; the lower track marks the still-running internal investigation and the two scheduled congressional hearings. Scheduled items are marked with dashed lines; no end date for the investigation is drawn in advance. <figcaption><strong>Caption</strong>: The reinstatement has taken effect; the company’s internal investigation is still running, and the two congressional hearings have not yet been held. Diagram; not on-site, not a photograph.<br>
@@ -238,5 +255,5 @@ html[data-lang="en"] .lang-toggle button{font-family:var(--fd-en)}
   });
   setLang(saved, false);
 })();
-</script></body>
+</script><script>(function(){var b=document.getElementById("menuToggle"),d=document.getElementById("mobileDrawer");if(!b||!d)return;b.addEventListener("click",function(){var o=b.getAttribute("aria-expanded")==="true";b.setAttribute("aria-expanded",o?"false":"true");d.hidden=o;});})();</script></body>
 </html>

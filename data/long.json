@@ -1,0 +1,57 @@
+{
+  "schema_version": "1.0",
+  "items": [
+    {
+      "id": "post-9",
+      "published_at": "2026-11-24",
+      "url": "posts/9/",
+      "title": {
+        "zh": "黄仁勋重返英伟达：董事会逆转之后，调查并未结束",
+        "en": "Jensen Huang Returns to Nvidia: After the Board’s Reversal, the Investigation Is Not Over"
+      },
+      "summary": {
+        "zh": "英伟达董事会让黄仁勋重返首席执行官岗位，但公司内部调查还没有结论，国会两场质询也仍在日程上：复职改变了谁来管理公司，没有替调查回答任何问题。",
+        "en": "Nvidia’s board has brought Jensen Huang back as chief executive, but the company’s internal investigation has reached no conclusion, and two congressional hearings are still on the schedule: the reinstatement changed who runs the company; it answered none of the investigation’s questions."
+      }
+    },
+    {
+      "id": "post-8",
+      "published_at": "2026-11-22",
+      "url": "posts/8/",
+      "title": {
+        "zh": "黎曼猜想的 Lean 证明通过多重机器复核，数学家还在拆解它",
+        "en": "A Lean Proof of the Riemann Hypothesis Has Passed Multiple Machine Checks; Mathematicians Are Still Taking It Apart"
+      },
+      "summary": {
+        "zh": "Lean 与 Mathlib 社区认证了黎曼猜想的形式化陈述和证明，但公开材料还没有显示有人读懂了完整论证，克雷数学研究所也仍把这个问题列为未解决。",
+        "en": "The Lean and Mathlib communities have certified the formal statement and proof of the Riemann hypothesis, but the public record does not yet show that anyone has understood the complete argument, and the Clay Mathematics Institute still lists the problem as unsolved."
+      }
+    },
+    {
+      "id": "post-7",
+      "published_at": "2026-11-22",
+      "url": "posts/7/",
+      "title": {
+        "zh": "美国部分入门岗位在收缩，学位仍是招聘信号",
+        "en": "Some US Entry-Level Jobs Are Shrinking, While a Degree Remains a Hiring Signal"
+      },
+      "summary": {
+        "zh": "美国部分职业的年轻人就业落后于低 AI 暴露职业的同龄人，但不少受访招聘决策者仍偏好有学位的候选人；对大学和求职者来说，更具体的问题是新人还有多少机会练手，又能拿什么证明自己会做事。",
+        "en": "Young workers in some US occupations are falling behind their peers in low-AI-exposure occupations, yet many surveyed hiring decision-makers still prefer candidates with degrees; for universities and jobseekers, the more concrete questions are how many chances newcomers still get to practise, and what they can offer as proof that they can do the work."
+      }
+    },
+    {
+      "id": "post-6",
+      "published_at": "2026-11-22",
+      "url": "posts/6/",
+      "title": {
+        "zh": "「敢学」被说成拉开差距的品质：一条 21 分钟的视频，和它没能证明的那一步",
+        "en": "“Daring to Learn” Is Called the Quality That Opens the Gap: A 21-Minute Video, and the One Step It Couldn’t Prove"
+      },
+      "summary": {
+        "zh": "一个近 50 岁的电脑小白，通宵学 AI，把账号冲到被风控锁定，还继续充钱买流量——这个故事被用来论证「敢学」比天赋更能拉开差距。把这句话放进现有证据里，它只能当入场券，当不了解释项。",
+        "en": "A computer novice of nearly 50 stayed up all night learning AI, pushed his token plan to the top until his account was locked by risk controls, and still kept paying for more traffic — this story is used to argue that “daring to learn” opens a bigger gap than talent. Put that claim against the existing evidence, and it can serve as a ticket in, but not as an explanation."
+      }
+    }
+  ]
+}

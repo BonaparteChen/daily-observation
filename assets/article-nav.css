@@ -1,0 +1,14 @@
+
+.site-header{position:sticky;top:0;z-index:90;background:var(--bg);border-bottom:3px solid var(--border);font-family:"Noto Sans SC","PingFang SC",sans-serif}
+.header-inner{max-width:1160px;margin:auto;padding:10px 18px;min-height:68px;display:flex;align-items:center;gap:14px}
+.brand{display:inline-flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);min-height:44px}
+.brand-mark{width:42px;height:42px;border-radius:50%;border:3px solid #1d1a16;background:var(--sun);display:grid;place-items:center}
+.brand-name{font-family:"Chill Round Gothic","Noto Sans SC",sans-serif;font-size:24px;white-space:nowrap}
+.desktop-nav{display:flex;gap:4px;margin-left:8px}.nav-link{display:inline-flex;align-items:center;min-height:44px;padding:8px 14px;border:2.5px solid transparent;border-radius:999px;text-decoration:none;color:var(--ink);font-weight:800}
+.nav-link[aria-current="page"]{background:var(--coral);color:#1d1a16;border-color:#1d1a16}
+.header-tools{margin-left:auto;display:flex;gap:8px}.site-header .lang-toggle{margin:0}
+.menu-toggle{display:none;min-height:44px;border:2.5px solid var(--border);border-radius:999px;background:var(--surface);color:var(--ink);font-weight:800;padding:0 12px}
+.mobile-drawer{border-top:2.5px solid var(--border);background:var(--surface);padding:12px 18px 16px;display:grid;gap:8px}
+.mobile-drawer[hidden]{display:none}.mobile-drawer a{display:flex;align-items:center;min-height:44px;padding:8px 14px;border:2.5px solid var(--border);border-radius:12px;text-decoration:none;color:var(--ink);font-weight:800}
+.mobile-drawer a[aria-current="page"]{background:var(--coral);color:#1d1a16}
+@media(max-width:760px){.desktop-nav{display:none}.menu-toggle{display:inline-flex;align-items:center}.brand-name{font-size:20px}}
