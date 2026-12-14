@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Ccircle cx=%2732%27 cy=%2732%27 r=%2726%27 fill=%27%23ffc531%27 stroke=%27%231d1a16%27 stroke-width=%275%27/%3E%3Ccircle cx=%2732%27 cy=%2732%27 r=%278%27 fill=%27%23ff5a4e%27 stroke=%27%231d1a16%27 stroke-width=%274%27/%3E%3C/svg%3E">
 <title>每日观察 · Daily Observation</title>
-<meta name="description" content="每日观察 AI 内容平台：每周深度头条、普通人马上能试的 AI 技巧，以及公开候选点单台。">
+<meta name="description" content="每日观察：本周深度文章、普通人马上能试的 AI 技巧，还有想让我们写什么的点单台。">
 <link rel="stylesheet" href="assets/fonts/fonts.css">
 <style>
   :root{
@@ -265,7 +265,7 @@
   .hl-dot[aria-current="true"]::before{background:var(--coral); transform:scale(1.15)}
   .hl-status{font-size:12.5px; font-weight:700; color:var(--on-color)}
 
-  /* ② AI 技巧 Feed */
+  /* ② AI 技巧 */
   .tips-grid{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:22px}
   .tip-card{
     background:var(--surface); border:3px solid var(--border); border-radius:18px;
@@ -567,16 +567,16 @@
 <!-- 仅 ?preview=1 渲染的预览横幅 -->
 <div class="preview-bar" id="previewBar" hidden role="region" aria-label="本地预览控制条">
   <div class="preview-inner">
-    <span class="preview-label"><span class="preview-dot" aria-hidden="true"></span><span class="lz">本地预览 · 含未发布/未实测试稿，非正式上线状态</span><span class="le">Local preview · Includes unpublished / unverified trial drafts, not live production</span></span>
+    <span class="preview-label"><span class="preview-dot" aria-hidden="true"></span><span class="lz">本地预览 · 这里有还没发出来的文章</span><span class="le">Local preview · Includes articles that are not out yet</span></span>
     <div class="preview-links" id="previewLinks">
       <a href="?preview=1" data-pv="home"><span class="lz">预览首页</span><span class="le">Preview Home</span></a>
-      <a href="?preview=1&tip=t01" data-pv="t01">T01</a>
-      <a href="?preview=1&tip=t02" data-pv="t02">T02</a>
-      <a href="?preview=1&tip=sample-no-prompt" data-pv="sample-no-prompt"><span class="lz">无需 Prompt 样张</span><span class="le">No-Prompt Sample</span></a>
+      <a href="?preview=1&tip=t01" data-pv="t01">第一篇</a>
+      <a href="?preview=1&tip=t02" data-pv="t02">第二篇</a>
+      <a href="?preview=1&tip=sample-no-prompt" data-pv="sample-no-prompt"><span class="lz">不用 Prompt 的样子</span><span class="le">No-Prompt example</span></a>
       <a href="?preview=1&state=loading" data-pv="loading"><span class="lz">加载态</span><span class="le">Loading</span></a>
       <a href="?preview=1&state=empty" data-pv="empty"><span class="lz">空状态</span><span class="le">Empty</span></a>
       <a href="?preview=1&state=error" data-pv="error"><span class="lz">错误态</span><span class="le">Error</span></a>
-      <a href="./"><span class="lz">回生产态</span><span class="le">Exit Preview</span></a>
+      <a href="./"><span class="lz">回正式页面</span><span class="le">Back to live page</span></a>
     </div>
   </div>
 </div>
@@ -593,7 +593,7 @@
     <nav class="desktop-nav" aria-label="主导航">
       <a class="nav-link" id="navHome" href="./" aria-current="page"><span class="lz">首页</span><span class="le">Home</span></a>
       <a class="nav-link" id="navTips" href="#tips"><span class="lz">技巧</span><span class="le">Tips</span></a>
-      <a class="nav-link" href="archive/"><span class="lz">深度归档</span><span class="le">Archive</span></a>
+      <a class="nav-link" id="navDeep" href="#deep"><span class="lz">深度文章</span><span class="le">Deep Reads</span></a>
       <a class="nav-link" id="navPool" href="#pool"><span class="lz">点单</span><span class="le">Order Desk</span></a>
     </nav>
     <div class="header-tools">
@@ -609,9 +609,9 @@
   <nav class="mobile-drawer" id="mobileDrawer" hidden aria-label="移动端导航">
     <a href="./" id="mNavHome" aria-current="page"><span class="lz">首页</span><span class="le">Home</span></a>
     <a href="#tips" id="mNavTips"><span class="lz">技巧</span><span class="le">Tips</span></a>
-    <a href="archive/"><span class="lz">深度归档</span><span class="le">Archive</span></a>
+    <a href="#deep" id="mNavDeep"><span class="lz">深度文章</span><span class="le">Deep Reads</span></a>
     <a href="#pool" id="mNavPool"><span class="lz">点单</span><span class="le">Order Desk</span></a>
-    <a href="#orderList" id="mNavOrders"><span class="lz">我的订单·状态</span><span class="le">My Orders · Status</span></a>
+    <a href="#orderList" id="mNavOrders"><span class="lz">我点的单</span><span class="le">My orders</span></a>
   </nav>
 </header>
 
@@ -619,28 +619,28 @@
   <!-- 首页三段主线 -->
   <div id="homeView">
     <!-- ① 每周深度头条跑马灯（仅 posts/6、posts/7 两张真实双语卡） -->
-    <section id="headline" aria-roledescription="carousel" aria-label="每周深度头条">
+    <section id="headline" aria-roledescription="carousel" aria-label="本周深度文章">
       <div class="headline-shell" id="hlRegion">
         <div class="hl-topbar">
-          <span class="hl-kicker"><span class="lz">每周深度头条 · 真实核验长文</span><span class="le">Weekly Deep-Read Headlines · Verified Long Reads</span></span>
+          <span class="hl-kicker"><span class="lz">本周深度文章</span><span class="le">This week’s deep reads</span></span>
           <div class="hl-meta-right">
             <span class="hl-counter" id="hlCounter" aria-live="off">01 / 02</span>
-            <a class="pill" style="min-height:36px;padding:4px 12px;font-size:12.5px" href="archive/"><span class="lz">深度归档 →</span><span class="le">Archive →</span></a>
+            <a class="pill" style="min-height:36px;padding:4px 12px;font-size:12.5px" href="#deep"><span class="lz">看深度文章 ↓</span><span class="le">Deep reads ↓</span></a>
           </div>
         </div>
         <div class="hl-viewport">
           <div class="hl-track" id="hlTrack">
             <article class="hl-slide" data-slide="0" aria-hidden="false">
               <div>
-                <span class="tag coral lz">深度长文 · 订单 #6</span>
-                <span class="tag coral le">Deep Read · Order #6</span>
+                <span class="tag coral lz">深度文章</span>
+                <span class="tag coral le">Deep read</span>
                 <span class="tag muted lz">中英双语</span>
                 <span class="tag muted le">Bilingual</span>
                 <h1 class="hl-title lz">「敢学」被说成拉开差距的品质：一条 21 分钟的视频，和它没能证明的那一步</h1>
                 <h1 class="hl-title le">“Daring to Learn” Is Called the Quality That Opens the Gap: A 21-Minute Video, and the One Step It Couldn’t Prove</h1>
                 <p class="hl-lede lz">一个近 50 岁的电脑小白通宵学 AI 的故事，被用来论证「敢学」最关键。放进哈佛 AI 导师 RCT、Khanmigo 与英国雇主研究里看：敢学只能当入场券，当不了解释项。</p>
                 <p class="hl-lede le">A novice learner’s all-night AI story is used to argue “daring to learn” explains the gap. Checked against a Harvard AI-tutor RCT, Khanmigo data, and a UK employer briefing, it serves as a ticket in, not an explanation.</p>
-                <a class="btn coral" href="posts/6/"><span class="lz">阅读深度全文 →</span><span class="le">Read Full Article →</span></a>
+                <a class="btn coral" href="posts/6/"><span class="lz">读全文 →</span><span class="le">Read the article →</span></a>
               </div>
               <div class="hl-art" aria-hidden="true">
                 <svg viewBox="0 0 240 180">
@@ -657,15 +657,15 @@
 
             <article class="hl-slide" data-slide="1" aria-hidden="true">
               <div>
-                <span class="tag coral lz">深度长文 · 订单 #7</span>
-                <span class="tag coral le">Deep Read · Order #7</span>
-                <span class="tag muted lz">美/英数据口径 · 中英双语</span>
-                <span class="tag muted le">US/UK Data Scope · Bilingual</span>
+                <span class="tag coral lz">深度文章</span>
+                <span class="tag coral le">Deep read</span>
+                <span class="tag muted lz">主要看美国和英国的数据 · 中英双语</span>
+                <span class="tag muted le">Mostly US and UK data · Bilingual</span>
                 <h2 class="hl-title lz" style="text-decoration:none;display:block">美国部分入门岗位在收缩，学位仍是招聘信号</h2>
                 <h2 class="hl-title le" style="text-decoration:none;display:block">Some US Entry-Level Jobs Are Shrinking, While a Degree Remains a Hiring Signal</h2>
                 <p class="hl-lede lz">美国部分高 AI 暴露职业的年轻劳动者就业落后于同龄人，但受访招聘决策者仍普遍偏好学位（硬数据以美、英研究为主）：更具体的问题是新人还有多少可复核的练手机会。</p>
                 <p class="hl-lede le">Young workers in some high-AI-exposure US occupations lag peers, yet surveyed hiring decision-makers still favour degrees (US/UK evidence): the concrete question is how newcomers build verifiable practice.</p>
-                <a class="btn coral" href="posts/7/" tabindex="-1"><span class="lz">阅读深度全文 →</span><span class="le">Read Full Article →</span></a>
+                <a class="btn coral" href="posts/7/" tabindex="-1"><span class="lz">读全文 →</span><span class="le">Read the article →</span></a>
               </div>
               <div class="hl-art" aria-hidden="true">
                 <svg viewBox="0 0 240 180">
@@ -697,19 +697,52 @@
 
     <div class="zig sun"></div>
 
-    <!-- ② AI 技巧 Feed -->
+    <!-- ② AI 技巧 -->
     <section id="tips">
       <div class="sec-head">
         <div>
-          <span class="tag teal lz">AI 技巧 Feed</span>
-          <span class="tag teal le">AI Tips Feed</span>
+          <span class="tag teal lz">AI 技巧</span>
+          <span class="tag teal le">AI tips</span>
           <h2 class="lz">今天就能试的 AI 技巧</h2>
           <h2 class="le">AI Tips You Can Try Today</h2>
-          <p class="sec-note lz">一篇只拆一个核心技巧：先说结论，拆开看清做法，对号入座场景，最后复制就能试第一轮。</p>
-          <p class="sec-note le">One practical AI technique per card: key takeaway first, how it works, when it fits, and a small step you can try right now.</p>
+          <p class="sec-note lz">一篇只讲一招：先说有什么用，再讲怎么做，最后给你能直接复制的话。</p>
+          <p class="sec-note le">One trick at a time: why it helps, how it works, and words you can copy and try.</p>
         </div>
       </div>
       <div id="tipsBody" aria-live="polite"></div>
+    </section>
+
+
+    <div class="zig"></div>
+
+    <section id="deep">
+      <div class="sec-head"><div>
+        <span class="tag coral lz">深度文章</span><span class="tag coral le">Deep Reads</span>
+        <h2 class="lz">想看得深一点，就看这些</h2><h2 class="le">When you want the longer story</h2>
+        <p class="sec-note lz">这里是已经写好的深度文章。点标题就能读全文。</p>
+        <p class="sec-note le">These deep reads are ready now. Open one to read the full article.</p>
+      </div></div>
+      <div class="tips-grid">
+        <article class="tip-card accent-coral"><div><span class="tag coral lz">深度文章</span><span class="tag coral le">Deep read</span></div>
+          <h3 class="lz">「敢学」被说成拉开差距的品质：一条 21 分钟的视频，和它没能证明的那一步</h3>
+          <h3 class="le">“Daring to Learn” Is Called the Quality That Opens the Gap: A 21-Minute Video, and the One Step It Couldn’t Prove</h3>
+          <p class="tip-card-summary lz">一个近 50 岁的电脑小白，通宵学 AI，把账号冲到被风控锁定，还继续充钱买流量——这个故事被用来论证「敢学」比天赋更能拉开差距。把这句话放进现有证据里，它只能当入场券，当不了解释项。</p>
+          <p class="tip-card-summary le">A computer novice of nearly 50 stayed up all night learning AI, pushed his token plan to the top until his account was locked by risk controls, and still kept paying for more traffic — this story is used to argue that “daring to learn” opens a bigger gap than talent. Put that claim against the existing evidence, and it can serve as a ticket in, but not as an explanation.</p>
+          <a class="btn primary" href="posts/6/"><span class="lz">读全文 →</span><span class="le">Read the article →</span></a></article>
+        <article class="tip-card accent-teal"><div><span class="tag coral lz">深度文章</span><span class="tag coral le">Deep read</span></div>
+          <h3 class="lz">美国部分入门岗位在收缩，学位仍是招聘信号</h3>
+          <h3 class="le">Some US Entry-Level Jobs Are Shrinking, While a Degree Remains a Hiring Signal</h3>
+          <p class="tip-card-summary lz">美国部分职业的年轻人就业落后于低 AI 暴露职业的同龄人，但不少受访招聘决策者仍偏好有学位的候选人；对大学和求职者来说，更具体的问题是新人还有多少机会练手，又能拿什么证明自己会做事。</p>
+          <p class="tip-card-summary le">Young workers in some US occupations are falling behind their peers in low-AI-exposure occupations, yet many surveyed hiring decision-makers still prefer candidates with degrees; for universities and jobseekers, the more concrete questions are how many chances newcomers still get to practise, and what they can offer as proof that they can do the work.</p>
+          <a class="btn primary" href="posts/7/"><span class="lz">读全文 →</span><span class="le">Read the article →</span></a></article>
+        <article class="tip-card accent-coral"><div><span class="tag sun lz">后续还在更新</span><span class="tag sun le">Still being updated</span></div>
+          <h3 class="lz">黎曼猜想的 Lean 证明通过多重机器复核，数学家还在拆解它</h3>
+          <h3 class="le">A Lean Proof of the Riemann Hypothesis Has Passed Multiple Machine Checks; Mathematicians Are Still Taking It Apart</h3>
+          <p class="tip-card-summary lz">Lean 与 Mathlib 社区认证了黎曼猜想的形式化陈述和证明，但公开材料还没有显示有人读懂了完整论证，克雷数学研究所也仍把这个问题列为未解决。</p>
+          <p class="tip-card-summary le">The Lean and Mathlib communities have certified the formal statement and proof of the Riemann hypothesis, but the public record does not yet show that anyone has understood the complete argument, and the Clay Mathematics Institute still lists the problem as unsolved.</p>
+          <a class="btn primary" href="posts/8/"><span class="lz">读全文 →</span><span class="le">Read the article →</span></a></article>
+      </div>
+      <p style="margin:20px 0 0"><a class="pill" href="archive/"><span class="lz">看以前的全部文章 →</span><span class="le">See everything from before →</span></a></p>
     </section>
 
     <div class="zig"></div>
@@ -717,56 +750,56 @@
     <!-- ③ 点单台（硬分隔 + 保留全部现站 DOM ID 与后端契约） -->
     <section id="pool">
       <div class="desk-ribbon">
-        <span><span class="lz">候选 / 可点单 · 与上方已发布 AI 技巧分开</span><span class="le">Candidates / Orderable · Separate from Published AI Tips</span></span>
-        <small><span class="lz">候选线索正文待核，不等于已发布文章</span><span class="le">Candidate leads are unverified and not published articles</span></small>
+        <span><span class="lz">下面这些还没写成文章</span><span class="le">These are not articles yet</span></span>
+        <small><span class="lz">你挑中哪条，我们再去查、再写</span><span class="le">Pick one, and we will check it before writing</span></small>
       </div>
       <span class="tag sun lz">点单台</span>
       <span class="tag sun le">Order Desk</span>
-      <h2 class="lz">公开候选与点单台</h2>
-      <h2 class="le">Public Candidates &amp; Order Desk</h2>
-      <p class="sec-note lz">从下方 AI 公开候选里挑一条，或粘贴外部信源链接加入当前列表，再点「深挖成长文」或「做成摘要」填写邀请码下单。点单类型沿用现有后端值（深挖长文 / 做成摘要）。</p>
-      <p class="sec-note le">Pick a public AI candidate below or paste an external link into this page’s list, then choose “Turn into a long article” or “Make a summary” with an invite code. Order backend types remain the original Chinese values.</p>
+      <h2 class="lz">想让我们写什么？</h2>
+      <h2 class="le">What should we write?</h2>
+      <p class="sec-note lz">从下面挑一条，或者贴一个你看到的链接。选好想读深度文章还是简短摘要，填邀请码就能下单。</p>
+      <p class="sec-note le">Pick something below or paste a link you found. Choose a deep read or a short summary, add your invite code, and place the order.</p>
 
       <div class="card">
         <form class="add" id="addForm" novalidate>
-          <input type="url" id="srcUrl" placeholder="粘贴一条外部信源链接（http/https）" aria-label="信源链接">
+          <input type="url" id="srcUrl" placeholder="贴一个文章或视频链接" aria-label="信源链接">
           <input type="text" id="srcTitle" placeholder="标题（可选，不填用域名）" aria-label="标题（可选）">
-          <button type="submit"><span class="lz">加一条外部信源</span><span class="le">Add an external source</span></button>
+          <button type="submit"><span class="lz">加进来</span><span class="le">Add it</span></button>
         </form>
         <p class="err" id="formErr" role="alert"></p>
         <p class="pool-note" id="orderMsg" role="status" aria-live="polite" style="display:none"></p>
 
-        <h3 style="margin:18px 0 8px"><span class="lz">我的订单 · 状态</span><span class="le">My orders · Status</span></h3>
-        <ul class="feed" id="orderList"><li class="none"><span class="lz">正在同步订单状态…</span><span class="le">Syncing order statuses…</span></li></ul>
-        <p class="pool-note lz">状态来自仓库订单箱（GitHub Issues）：待接单 → 已接单 → 生产中 → 已发布。点订单标题可查看详情。</p>
-        <p class="pool-note le">Statuses come from the repository order box (GitHub Issues): Awaiting pickup → Picked up → In production → Published. Click an order title to inspect.</p>
+        <h3 style="margin:18px 0 8px"><span class="lz">我点的单</span><span class="le">My orders</span></h3>
+        <ul class="feed" id="orderList"><li class="none"><span class="lz">正在看订单到哪一步了…</span><span class="le">Checking your orders…</span></li></ul>
+        <p class="pool-note lz">顺序很简单：等着接单 → 已经接单 → 正在写 → 已经发出来。点标题能看详情。</p>
+        <p class="pool-note le">Waiting → picked up → being written → out now. Click a title for details.</p>
 
-        <h3 style="margin:22px 0 6px"><span class="lz">公开候选动态</span><span class="le">Public Candidate Feed</span></h3>
+        <h3 style="margin:22px 0 6px"><span class="lz">可以点的文章和视频</span><span class="le">Articles and videos you can order</span></h3>
         <ul class="feed" id="feedList"></ul>
-        <div class="feed-empty" id="feedEmpty" hidden><span class="lz">候选列表是空的。粘贴一条外部信源链接加进来，它会出现在这里等你点单。</span><span class="le">No candidate items right now. Paste an external link above to add one to this page.</span></div>
-        <button type="button" class="pill feed-more" id="feedMore" data-dialog="feedDialog" aria-haspopup="dialog"><span class="lz">查看全部动态（共 0 条）</span><span class="le">View all feed items (0 in total)</span></button>
+        <div class="feed-empty" id="feedEmpty" hidden><span class="lz">这里现在是空的。贴一个链接进来，就能点它。</span><span class="le">Nothing here yet. Paste a link above to add one.</span></div>
+        <button type="button" class="pill feed-more" id="feedMore" data-dialog="feedDialog" aria-haspopup="dialog"><span class="lz">看全部（共 0 条）</span><span class="le">See all (0)</span></button>
 
         <div class="done-cols">
           <div>
-            <h3><span class="lz">本页已点 · 深度思考 · </span><span class="le">Ordered · Deep Dive · </span><span class="counts" id="deepCount">0</span></h3>
+            <h3><span class="lz">刚点的深度文章 · </span><span class="le">Deep reads ordered here · </span><span class="counts" id="deepCount">0</span></h3>
             <ul id="deepDone"><li class="none"><span class="lz">暂无</span><span class="le">None yet</span></li></ul>
           </div>
           <div>
-            <h3><span class="lz">本页已点 · 摘要 · </span><span class="le">Ordered · Summary · </span><span class="counts" id="shareCount">0</span></h3>
+            <h3><span class="lz">刚点的摘要 · </span><span class="le">Summaries ordered here · </span><span class="counts" id="shareCount">0</span></h3>
             <ul id="shareDone"><li class="none"><span class="lz">暂无</span><span class="le">None yet</span></li></ul>
           </div>
         </div>
-        <p class="pool-note"><span class="lz">已划过 <span class="counts" id="skipCount">0</span> 条。划过只是本页忽略，不会下单。</span><span class="le"><span class="counts" id="skipCountEn">0</span> items skipped. Skipping only hides an item on this page and places no order.</span></p>
+        <p class="pool-note"><span class="lz">跳过了 <span class="counts" id="skipCount">0</span> 条。跳过只是不在这里显示，不会下单。</span><span class="le"><span class="counts" id="skipCountEn">0</span> skipped. Skipping only hides an item here; it does not place an order.</span></p>
       </div>
 
       <dialog class="modal detail" id="feedDialog" aria-labelledby="feedDialogTitle">
         <div class="detail-head">
-          <h3 id="feedDialogTitle"><span class="lz">全部动态（已筛选公开候选）</span><span class="le">All Candidate Items</span></h3>
+          <h3 id="feedDialogTitle"><span class="lz">可以点的全部内容</span><span class="le">Everything you can order</span></h3>
           <button type="button" class="pill" data-close autofocus><span class="lz">关闭</span><span class="le">Close</span></button>
         </div>
         <ul class="feed" id="feedAll"></ul>
-        <p class="feed-empty" id="feedAllEmpty" hidden><span class="lz">暂无公开候选动态。</span><span class="le">No public candidate items yet.</span></p>
-        <p class="pool-note" id="feedLimit" hidden><span class="lz">此处显示最新 20 条。</span><span class="le">Showing the latest 20 items.</span></p>
+        <p class="feed-empty" id="feedAllEmpty" hidden><span class="lz">暂无可以点的文章和视频。</span><span class="le">Nothing to order yet.</span></p>
+        <p class="pool-note" id="feedLimit" hidden><span class="lz">这里只看最新 20 条。</span><span class="le">Showing the latest 20.</span></p>
       </dialog>
 
       <dialog class="modal" id="codeModal" aria-labelledby="codeModalTitle">
@@ -787,15 +820,16 @@
 
   <footer>
     <div>
-      <span class="lz"><strong>每日观察 · Daily Observation</strong> — AI 深度思考与实用技巧</span>
-      <span class="le"><strong>Daily Observation · 每日观察</strong> — AI Deep Reads &amp; Practical Tips</span>
+      <span class="lz"><strong>每日观察 · Daily Observation</strong> — 深度文章和马上能试的 AI 技巧</span>
+      <span class="le"><strong>Daily Observation · 每日观察</strong> — Deep reads and AI tips you can try</span>
     </div>
     <div class="foot-links">
       <a href="./"><span class="lz">首页</span><span class="le">Home</span></a>
       <a href="#tips"><span class="lz">AI 技巧</span><span class="le">AI Tips</span></a>
-      <a href="archive/"><span class="lz">深度归档</span><span class="le">Archive</span></a>
+      <a href="#deep"><span class="lz">深度文章</span><span class="le">Deep Reads</span></a>
+      <a href="archive/"><span class="lz">以前的全部文章</span><span class="le">Everything from before</span></a>
       <a href="#pool"><span class="lz">点单台</span><span class="le">Order Desk</span></a>
-      <a href="#orderList"><span class="lz">我的订单·状态</span><span class="le">My Orders</span></a>
+      <a href="#orderList"><span class="lz">我点的单</span><span class="le">My Orders</span></a>
     </div>
   </footer>
 </main>
@@ -804,7 +838,7 @@
 "use strict";
 var KEY = "qdaily-lang";
 var PH = {
-  srcUrl: { zh: ["粘贴一条外部信源链接（http/https）", "信源链接"], en: ["Paste a link to an external source (http/https)", "Source link"] },
+  srcUrl: { zh: ["贴一个文章或视频链接", "信源链接"], en: ["Paste an article or video link", "Source link"] },
   srcTitle: { zh: ["标题（可选，不填用域名）", "标题（可选）"], en: ["Title (optional — the domain is used if left blank)", "Title (optional)"] },
   codeInput: { zh: ["邀请码", "邀请码"], en: ["Invite code", "Invite code"] }
 };
@@ -989,66 +1023,66 @@ hlRestartTimer();
 /* 双语文案表（点单契约 + AI 技巧详情） */
 var STR = {
   zh: {
-    viewAll: function(n){ return "查看全部动态（共 " + n + " 条）"; },
-    sourcePrefix: "信源：",
-    fromFeed: "来自动态 · ",
+    viewAll: function(n){ return "看全部（共 " + n + " 条）"; },
+    sourcePrefix: "来自：",
+    fromFeed: "来自 ",
     unknownSource: "未知来源",
     srcManual: "手动添加",
-    btnDeep: "深挖成长文", btnShare: "做成摘要", btnSkip: "划过",
-    typeDeep: "深挖长文", typeShare: "做成摘要",
-    badgeCand: "候选 / 可点单", badgeUnverified: "正文待核", badgeManual: "外部链接",
+    btnDeep: "写成深度文章", btnShare: "写成简短摘要", btnSkip: "跳过",
+    typeDeep: "深度文章", typeShare: "简短摘要",
+    badgeCand: "可以点", badgeUnverified: "还没查过", badgeManual: "你贴的链接",
     errLink: "链接格式不对：请粘贴一条以 http:// 或 https:// 开头的完整链接。",
     noneYet: "暂无",
     noOrders: "还没有订单。下第一张单试试。",
-    ordersFail: "订单状态暂时同步不到，稍后再看。",
+    ordersFail: "订单现在看不到，稍后再看。",
     submitOrder: "提交订单", submitting: "提交中…", resubmit: "重新提交",
     codeEmpty: "先填邀请码再提交。",
     codeWrong: "邀请码不对，请重新填写；也可以点「放弃下单」关掉弹窗。",
     submitFailStatus: function(s){ return "提交失败（" + s + "），可以重试，或点「放弃下单」关掉弹窗。"; },
     submitFailNet: "提交失败：网络问题，可以重试，或点「放弃下单」关掉弹窗。",
-    orderOk: function(n){ return "已下单，订单号 #" + n + "。全自动流程已排队，上方「我的订单」会同步状态。"; },
-    previewNoSubmit: "预览模式不提交真实订单：已清空输入框并拦截网络写入。",
-    st_published: "已发布", st_producing: "生产中", st_accepted: "已接单", st_waiting: "待接单",
+    orderOk: function(n){ return "已下单，订单号 #" + n + "。已经排上了，进度会显示在上面的「我点的单」里。"; },
+    previewNoSubmit: "预览里不会真的下单，输入框已经清空。",
+    st_published: "已经发出来", st_producing: "正在写", st_accepted: "已经接单", st_waiting: "等着接单",
     /* 技巧四段严格定名 */
     sec1: "先说结论", sec2: "拆开看就这么点事", sec3: "适合什么情况", sec4: "现在就试",
-    tocTitle: "本页目录", statusTitle: "内容状态",
-    backTips: "← 返回 AI 技巧", backHome: "返回首页", goArchive: "查看深度归档", goPool: "去点单台提线索",
+    tocTitle: "这篇讲什么", statusTitle: "这篇怎么来的",
+    backTips: "← 返回 AI 技巧", backHome: "返回首页", goArchive: "看以前的全部文章", goPool: "去点单",
     seeHow: "看看怎么做 →", tryStep1: "现在就试第一步 ↓", viewSteps: "查看步骤 ↓",
-    trialTag: "技巧试稿 · 未发布", sampleTag: "通用状态样张 · 设计占位",
-    origin_editorial_adapted: "编辑适配", origin_adapted_method: "按原文方法整理", origin_original: "原文 Prompt", origin_placeholder: "设计占位",
-    verify_unverified: "未实测", verify_editorial_tested: "编辑实测", verify_original_demo: "原文演示", verify_placeholder: "设计占位",
-    mode_multi: "多轮 Prompt", mode_single: "可复制 Prompt", mode_none: "无需 Prompt",
+    trialTag: "还没发出来", sampleTag: "只是个样子",
+    origin_editorial_adapted: "我们改写过", origin_adapted_method: "按原方法整理", origin_original: "原文里的话", origin_placeholder: "只是个样子",
+    verify_unverified: "我们还没试过", verify_editorial_tested: "我们真试过", verify_original_demo: "原文里演示过", verify_placeholder: "只是个样子",
+    mode_multi: "分几轮发", mode_single: "复制就能用", mode_none: "不用 Prompt",
     roundOf: function(r, total){ return "第 " + r + " 轮 · 共 " + total + " 轮"; },
     copyRound: function(r, total){ return total > 1 ? "复制第 " + r + " 轮" : "复制 Prompt"; },
-    copied: "已复制", copyOkMsg: "已复制本轮纯文本 Prompt，把方括号替换成你的内容即可。",
+    copied: "已复制", copyOkMsg: "复制好了。把方括号换成你自己的事就能发。",
     copyFailBtn: "再试一次复制", copyFailMsg: "自动复制未成功，请手动选中上方文本复制。",
     varsLabel: "需替换：",
-    privacyNote: "隐私提醒：不要粘贴密码、密钥、验证码、客户敏感资料或未授权文件。",
-    noPromptTitle: "这条技巧无需 Prompt",
-    noPromptDesc: "没有可直接复制的 Prompt，按上面的操作步骤试一次即可。",
+    privacyNote: "别把密码、验证码和不能给别人看的资料贴进去。",
+    noPromptTitle: "这招不用 Prompt",
+    noPromptDesc: "没有要复制的话，照上面的步骤做一次就行。",
     srcPrefix: "来源：", srcLinkText: "查看原文 ↗",
-    srcSampleLine: "通用状态样张：无真实来源、作者或外链",
-    stOriginLbl: "来源标记", stVerifyLbl: "验证状态", stPubLbl: "发布状态",
-    pubStateTrial: "试稿 · 未发布", pubStateSample: "通用样张", pubStatePub: "已发布",
-    emptyTitle: "第一批 AI 技巧正在打磨与核验中",
-    emptyDesc: "每篇技巧都要过材料核查、实操与中英双语终审才会正式上架。你可以先看上方每周深度头条、浏览历史归档，或到下方点单台提交你想拆解的 AI 线索。",
+    srcSampleLine: "这只是个样子，没有真文章",
+    stOriginLbl: "这些话从哪来", stVerifyLbl: "我们试过没有", stPubLbl: "现在能看吗",
+    pubStateTrial: "还没发出来", pubStateSample: "只是个样子", pubStatePub: "已经发出来",
+    emptyTitle: "第一批 AI 技巧还在写",
+    emptyDesc: "写好、试过，中英文都齐了才会放出来。你可以先看深度文章，或者去下面点一单。",
     loadTitle: "正在把 AI 技巧搬过来，稍等一下…",
-    errTitle: "技巧列表暂时没拉下来",
-    errDesc: "网络或静态数据暂时没响应，你可以点下面再试一次。",
+    errTitle: "技巧没加载出来",
+    errDesc: "可能是网络问题，点下面再试一次。",
     retryBtn: "再试一次",
-    unpubTitle: "这篇技巧尚未正式发布",
-    unpubDesc: "该试稿还在编辑核验与双语打磨中，当前不会作为正式文章公开展示。",
-    samplePreviewCta: "审看「无需 Prompt」通用状态样张 →"
+    unpubTitle: "这篇还没发出来",
+    unpubDesc: "还在写和翻译，先不能看。",
+    samplePreviewCta: "看不用 Prompt 的样子 →"
   },
   en: {
-    viewAll: function(n){ return "View all candidate items (" + n + " in total)"; },
+    viewAll: function(n){ return "See all (" + n + " in total)"; },
     sourcePrefix: "Source: ",
-    fromFeed: "From the feed · ",
+    fromFeed: "From ",
     unknownSource: "Unknown source",
     srcManual: "Added manually",
-    btnDeep: "Turn into a long article", btnShare: "Make a summary", btnSkip: "Skip",
-    typeDeep: "Deep-dive long article", typeShare: "Summary",
-    badgeCand: "Candidate / Orderable", badgeUnverified: "Unverified", badgeManual: "External link",
+    btnDeep: "Write a deep read", btnShare: "Write a short summary", btnSkip: "Skip",
+    typeDeep: "Deep read", typeShare: "Short summary",
+    badgeCand: "You can order this", badgeUnverified: "Not checked yet", badgeManual: "Your link",
     errLink: "That link doesn’t look right: please paste a complete link starting with http:// or https://.",
     noneYet: "None yet",
     noOrders: "No orders yet. Place the first one and try it out.",
@@ -1058,38 +1092,38 @@ var STR = {
     codeWrong: "That invite code isn’t right — please enter it again, or click “Cancel order” to close this dialog.",
     submitFailStatus: function(s){ return "Submission failed (" + s + "). You can try again, or click “Cancel order” to close this dialog."; },
     submitFailNet: "Submission failed: a network problem. You can try again, or click “Cancel order” to close this dialog.",
-    orderOk: function(n){ return "Order placed, order number #" + n + ". The automatic pipeline is queued; “My orders” above will sync its status."; },
-    previewNoSubmit: "Preview mode does not submit real orders: input cleared and network write blocked.",
-    st_published: "Published", st_producing: "In production", st_accepted: "Picked up", st_waiting: "Awaiting pickup",
+    orderOk: function(n){ return "Order placed, order number #" + n + ". It is in line; progress will show under “My orders.”"; },
+    previewNoSubmit: "Preview does not place real orders. The box has been cleared.",
+    st_published: "Out now", st_producing: "Being written", st_accepted: "Picked up", st_waiting: "Waiting",
     sec1: "Key Takeaway", sec2: "How It Works", sec3: "When to Use It", sec4: "Try It Now",
-    tocTitle: "On This Page", statusTitle: "Content Status",
-    backTips: "← Back to AI Tips", backHome: "Back to Home", goArchive: "Browse Archive", goPool: "Submit a Lead",
+    tocTitle: "In this piece", statusTitle: "How this piece was made",
+    backTips: "← Back to AI Tips", backHome: "Back to Home", goArchive: "See everything from before", goPool: "Place an order",
     seeHow: "See How to Try It →", tryStep1: "Try Step 1 Now ↓", viewSteps: "View Steps ↓",
-    trialTag: "Trial draft · Unpublished", sampleTag: "Generic Sample · Placeholder",
-    origin_editorial_adapted: "Editorial adaptation", origin_adapted_method: "Adapted from method", origin_original: "Original Prompt", origin_placeholder: "Design placeholder",
-    verify_unverified: "Unverified", verify_editorial_tested: "Editor-tested", verify_original_demo: "Original demo", verify_placeholder: "Design placeholder",
-    mode_multi: "Multi-round Prompt", mode_single: "Copyable Prompt", mode_none: "No Prompt Needed",
+    trialTag: "Not out yet", sampleTag: "Just an example",
+    origin_editorial_adapted: "We rewrote it", origin_adapted_method: "Based on the original method", origin_original: "Words from the original", origin_placeholder: "Just an example",
+    verify_unverified: "We have not tried it", verify_editorial_tested: "We tried it", verify_original_demo: "Shown in the original", verify_placeholder: "Just an example",
+    mode_multi: "Send in rounds", mode_single: "Copy and use", mode_none: "No Prompt needed",
     roundOf: function(r, total){ return "Round " + r + " of " + total; },
     copyRound: function(r, total){ return total > 1 ? "Copy Round " + r : "Copy Prompt"; },
-    copied: "Copied", copyOkMsg: "Plain-text Prompt copied for this round. Replace the bracketed fields with your own details.",
+    copied: "Copied", copyOkMsg: "Copied. Replace the brackets with your own task.",
     copyFailBtn: "Try copying again", copyFailMsg: "Copy failed automatically. Please select and copy the text above manually.",
     varsLabel: "Replace:",
-    privacyNote: "Privacy reminder: never paste passwords, keys, verification codes, confidential data, or unauthorized files.",
+    privacyNote: "Do not paste passwords, codes, or anything other people should not see.",
     noPromptTitle: "No Prompt needed for this tip",
     noPromptDesc: "There is no copyable Prompt here — just follow the action steps above.",
     srcPrefix: "Source: ", srcLinkText: "Open source ↗",
-    srcSampleLine: "Generic layout sample: no real source, author, or link",
-    stOriginLbl: "Origin", stVerifyLbl: "Verification", stPubLbl: "Status",
-    pubStateTrial: "Trial · Unpublished", pubStateSample: "Generic Sample", pubStatePub: "Published",
-    emptyTitle: "Our first batch of AI Tips is in review",
-    emptyDesc: "Every tip goes through source checks, hands-on verification, and bilingual review before going live. Meanwhile, read the weekly deep dives above, browse the archive, or submit an AI lead at the Order Desk below.",
+    srcSampleLine: "Just an example, not a real article",
+    stOriginLbl: "Where the words came from", stVerifyLbl: "Did we try it?", stPubLbl: "Can you read it now?",
+    pubStateTrial: "Not out yet", pubStateSample: "Just an example", pubStatePub: "Out now",
+    emptyTitle: "The first AI tips are still being written",
+    emptyDesc: "We put them out after writing, trying them, and finishing both languages. Read a deep piece or place an order below.",
     loadTitle: "Loading AI Tips, just a moment…",
-    errTitle: "Could not load the AI Tips list",
-    errDesc: "The data file did not respond. Please try again in a moment.",
+    errTitle: "The tips did not load",
+    errDesc: "It may be the network. Try again.",
     retryBtn: "Try again",
-    unpubTitle: "This tip is not published yet",
-    unpubDesc: "This trial draft is still under editorial review and bilingual preparation, so it is not publicly displayed on the live site.",
-    samplePreviewCta: "Preview decoupled “No-Prompt” layout sample →"
+    unpubTitle: "This piece is not out yet",
+    unpubDesc: "It is still being written and translated.",
+    samplePreviewCta: "See the no-Prompt example →"
   }
 };
 function t(k){ return STR[LANG][k]; }
@@ -1136,7 +1170,7 @@ function copyPlainText(text){
   });
 }
 
-/* ② AI 技巧 Feed 与 #tipView 渲染 */
+/* ② AI 技巧 与 #tipView 渲染 */
 var tipsData = null;
 var tipsLoadState = "loading"; /* loading | ready | error */
 var tipsBody = document.getElementById("tipsBody");
@@ -1165,7 +1199,7 @@ window.addEventListener("popstate", function(){
   renderRoute();
 });
 
-document.querySelectorAll('a[href="#tips"], a[href="#pool"], a[href="#orderList"]').forEach(function(a){
+document.querySelectorAll('a[href="#tips"], a[href="#deep"], a[href="#pool"], a[href="#orderList"]').forEach(function(a){
   a.addEventListener("click", function(e){
     if (CURRENT_TIP_ID) {
       e.preventDefault();
@@ -1250,7 +1284,7 @@ function renderTipsFeed(){
   visible.forEach(function(item, idx){
     var card = el("article", "tip-card " + (idx % 2 === 0 ? "accent-coral" : "accent-teal"));
     var tags = el("div");
-    tags.appendChild(el("span", "tag sun", item.code || item.id.toUpperCase()));
+    tags.appendChild(el("span", "tag sun", LANG === "en" ? "AI tip" : "AI 技巧"));
     if (item.status === "trial") {
       tags.appendChild(el("span", "tag coral", t("trialTag")));
     }
@@ -1370,7 +1404,7 @@ function renderTipDetail(tipId){
   /* 详情首屏卡 */
   var hero = el("div", "tip-hero");
   var tags = el("div");
-  tags.appendChild(el("span", "tag sun", item.code || item.id.toUpperCase()));
+  tags.appendChild(el("span", "tag sun", LANG === "en" ? "AI tip" : "AI 技巧"));
   if (item.status === "trial") tags.appendChild(el("span", "tag coral", t("trialTag")));
   else if (isSample) tags.appendChild(el("span", "tag pink", t("sampleTag")));
   var vKey = "verify_" + ((item.source && item.source.verify_status) || "unverified");

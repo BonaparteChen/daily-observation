@@ -4,13 +4,15 @@
     {
       "id": "t01",
       "code": "T01",
-      "status": "trial",
-      "bilingual_ready": false,
+      "status": "published",
+      "bilingual_ready": true,
       "title": {
-        "zh": "别让 AI 小修小补了，吓它一跳：我要 100 倍！"
+        "zh": "别让 AI 小修小补了，吓它一跳：我要 100 倍！",
+        "en": "Stop asking AI for tiny tweaks. Scare it a little: “I want 100x!”"
       },
       "card_summary": {
-        "zh": "你跟 AI 说「帮我优化一下」，它只会在你的老办法上贴创可贴。你把要求一下抬到够不到的高度，它才会被逼着想：是不是这整套做法都该换了？"
+        "zh": "你跟 AI 说「帮我优化一下」，它只会在你的老办法上贴创可贴。你把要求一下抬到够不到的高度，它才会被逼着想：是不是这整套做法都该换了？",
+        "en": "Ask AI to “optimize this” and it will patch your old routine. Set a target small fixes cannot reach, and it has to ask whether the whole approach should change."
       },
       "scope_hint": null,
       "source": {
@@ -19,18 +21,21 @@
         "date": "2026-12-09",
         "url": "https://www.bilibili.com/video/BV18LCazvE6i/",
         "origin_tag": "editorial_adapted",
-        "verify_status": "unverified",
+        "verify_status": "editorial_tested",
         "footnote": {
-          "zh": "依据播放器完整中文 AI 字幕轨与画面关键文字提炼"
+          "zh": "依据播放器完整中文 AI 字幕轨与画面关键文字提炼",
+          "en": "Distilled from the player’s complete Chinese AI subtitle track and key on-screen text"
         }
       },
       "tldr": {
-        "zh": "你跟 AI 说「帮我优化一下」，它只会在你的老办法上贴创可贴。你把要求一下抬到够不到的高度，它才会被逼着想：是不是这整套做法都该换了？100 倍不是保证你真快 100 倍，它是用来把 AI 从老路上拽出来的。"
+        "zh": "你跟 AI 说「帮我优化一下」，它只会在你的老办法上贴创可贴。你把要求一下抬到够不到的高度，它才会被逼着想：是不是这整套做法都该换了？100 倍不是保证你真快 100 倍，它是用来把 AI 从老路上拽出来的。",
+        "en": "Ask AI to “optimize this” and it will put bandages on your old routine. Raise the bar until small fixes cannot reach it, and it is forced to ask: should this whole way of working change? “100x” is not a promise that you will really become 100 times faster. It is a way to pull AI off the familiar path."
       },
       "summary": {
         "zh": [
           {
-            "text": "视频里的 hi超纯真这么干过，还翻过车。他让 AI 把自己的 App 做快 100 倍，AI 倒是很卖力——顺手把数据库改了，页面也给简化了。速度也许快了，东西不能用了。"
+            "text": "视频里的 hi超纯真这么干过，还翻过车。他让 AI 把自己的 App 做快 100 倍，AI 倒是很卖力——顺手把数据库改了，页面也给简化了。速度也许快了，东西不能用了。",
+            "ts": "〔01:35〕"
           },
           {
             "text": "所以他把这招补完整了。一共就几件事，拿你每周憋周报打比方，一下就懂："
@@ -51,54 +56,96 @@
             "text": "最后留好退路。原版别动，在副本上试。试出来哪怕只有一两个好点子，捡回来用就行，不用整套照单全收。",
             "ts": "〔04:13〕"
           }
+        ],
+        "en": [
+          {
+            "text": "hi超纯 actually tried this in the video—and it went wrong once. He asked AI to make his app 100 times faster. AI worked hard, and along the way changed the database and simplified the interface. It may have been faster, but the thing was no longer usable.",
+            "ts": "〔01:35〕"
+          },
+          {
+            "text": "So he filled in the missing pieces. There are only a few, and your weekly struggle with a status report makes them easy to see:"
+          },
+          {
+            "text": "First, agree on what must not change. In his app, user data and the familiar interface were off limits; everything underneath could be rebuilt. For a weekly report: no invented facts or numbers, and none of the sections your boss expects can disappear. Everything else is fair game. Only you know where those lines are, so do not make AI guess.",
+            "ts": "〔01:35〕"
+          },
+          {
+            "text": "Then raise the target beyond the reach of small fixes. Instead of “help me write the report a bit faster,” try “by Friday, I should not have to think up a single sentence.” Now AI cannot just polish your wording. It has to look back and ask whether the way you capture notes during the week should change.",
+            "ts": "〔00:47、03:10〕"
+          },
+          {
+            "text": "If the target is too vague, translate it into plain language. AI cannot act on “make it feel more premium.” But “my boss should see the most important thing this week at a glance” tells it exactly where to push.",
+            "ts": "〔02:26〕"
+          },
+          {
+            "text": "Finally, keep a way back. Leave the original alone and experiment on a copy. Even if only one or two good ideas come out, take those and use them. You do not have to accept the whole package.",
+            "ts": "〔04:13〕"
+          }
         ]
       },
       "scenarios": {
         "zh": [
           "有件活你每周都做、每周都烦，改了好几轮还是老样子——就是它了。周报、整理一堆资料、排一份总排不顺的计划，都可以这么吓 AI 一跳。",
           "查个事实、改句话就不用了，直接问更快。必须按规定一步步办的事也别用，这招是留给「老办法我已经修腻了」的时候。"
+        ],
+        "en": [
+          "There is a job you do every week, dread every week, and have revised several times without changing its basic shape—that is the one. A weekly report, a pile of research, or a plan that never quite fits together can all take this kind of scare.",
+          "Skip it for checking a fact or rewriting one sentence; asking directly is faster. Do not use it for work that must follow fixed rules step by step either. This trick is for the moment when you are tired of repairing the old way."
         ]
       },
       "try_now": {
         "prompt_mode": "multi_round",
         "intro": {
-          "zh": "挑一件你最近真要做、又一直不太顺的小事，把材料复制一份（原件放着别动），打开你常用的 AI，先发这段："
+          "zh": "挑一件你最近真要做、又一直不太顺的小事，把材料复制一份（原件放着别动），打开你常用的 AI，先发这段：",
+          "en": "Pick one small, real thing you need to do soon that never goes smoothly. Copy the material, leave the original untouched, open the AI you normally use, and send this first:"
         },
         "steps": {
-          "zh": []
+          "zh": [],
+          "en": []
         },
         "rounds": [
           {
             "round": 1,
             "title": {
-              "zh": "先让它猜一版，别急着动手"
+              "zh": "先让它猜一版，别急着动手",
+              "en": "Let it take a first guess before doing anything"
             },
             "bridge": {
-              "zh": "把方括号换成你的真实小事和材料，先发第 1 轮，等它说完停下来。"
+              "zh": "把方括号换成你的真实小事和材料，先发第 1 轮，等它说完停下来。",
+              "en": "Replace the brackets with your real task and material. Send round 1 and wait for it to stop."
             },
             "prompt": {
-              "zh": "我有件事一直做得不顺：[什么事，把现在的材料也贴进来]\n最烦的是：[哪里耗时、哪里总返工]\n\n先别动手。你先猜一版给我看：\n什么打死不能动？哪些老步骤其实可以扔掉？\n如果把要求抬到夸张的程度——比如以后几乎不用我操心——那真正要变的到底是什么？\n做完以后，我怎么看得出它真的变好了？\n说完停下来，我改完你再做。"
+              "zh": "我有件事一直做得不顺：[什么事，把现在的材料也贴进来]\n最烦的是：[哪里耗时、哪里总返工]\n\n先别动手。你先猜一版给我看：\n什么打死不能动？哪些老步骤其实可以扔掉？\n如果把要求抬到夸张的程度——比如以后几乎不用我操心——那真正要变的到底是什么？\n做完以后，我怎么看得出它真的变好了？\n说完停下来，我改完你再做。",
+              "en": "I have something that never goes smoothly: [what it is, with my current material pasted in]\nThe annoying part is: [where it takes time or keeps needing rework]\n\nDo not start yet. First, take a guess and show me:\nWhat must absolutely not change? Which old steps could we throw away?\nIf we raise the target to something outrageous—say, I should barely have to think about this again—what would really have to change?\nWhen it is done, how will I be able to tell it actually got better?\nThen stop. I will correct your guesses before you build anything."
             },
             "vars": {
               "zh": [
                 "[什么事，把现在的材料也贴进来]",
                 "[哪里耗时、哪里总返工]"
+              ],
+              "en": [
+                "[what it is, with my current material pasted in]",
+                "[where it takes time or keeps needing rework]"
               ]
             }
           },
           {
             "round": 2,
             "title": {
-              "zh": "改完猜错的地方，让它在副本上重做"
+              "zh": "改完猜错的地方，让它在副本上重做",
+              "en": "Correct the guesses, then rebuild on a copy"
             },
             "bridge": {
-              "zh": "它回完，你把猜错的地方改两句，再发这段："
+              "zh": "它回完，你把猜错的地方改两句，再发这段：",
+              "en": "When it replies, fix the parts it guessed wrong, then send this:"
             },
             "prompt": {
-              "zh": "就按刚说好的来，在副本上完整做一版新的。\n别在老办法上贴创可贴，我要的是换个思路。不能动的东西一个都别碰。\n做完告诉我：新版长什么样、跟以前差在哪、拿我这份真材料试下来怎么样、哪一两个改变最值得我先用起来。\n要删东西、花钱、往外发消息，先问我。"
+              "zh": "就按刚说好的来，在副本上完整做一版新的。\n别在老办法上贴创可贴，我要的是换个思路。不能动的东西一个都别碰。\n做完告诉我：新版长什么样、跟以前差在哪、拿我这份真材料试下来怎么样、哪一两个改变最值得我先用起来。\n要删东西、花钱、往外发消息，先问我。",
+              "en": "Go with what we just agreed, and build a complete new version on the copy.\nDo not put bandages on the old routine. I want a different approach. Do not touch anything we marked off limits.\nWhen you are done, tell me: what the new version looks like, how it differs from the old one, how it handled my real material, and which one or two changes are most worth using first.\nAsk me before deleting anything, spending money, or sending messages."
             },
             "vars": {
-              "zh": []
+              "zh": [],
+              "en": []
             }
           }
         ],
@@ -106,6 +153,10 @@
           "zh": [
             "做完你会拿到一版新做法。好不好就看三件事：不能动的守住没、是不是真换了思路还是换了个说法、有没有一两个点子你下周就想用。",
             "要是它又回去小修小补，你就追一句：「先说说，我这套老办法里哪两步其实可以扔掉？」任务太大就先缩小，挑一个小环节试。"
+          ],
+          "en": [
+            "You should end up with a new way of doing the job. Judge it by three things: did the off-limits parts stay intact, did the approach really change rather than just the wording, and is there one idea you want to use next week?",
+            "If it slips back into tiny tweaks, ask: “First, tell me which two steps in my old routine could we throw away?” If the task is too big, shrink it and try one small part."
           ]
         }
       }
@@ -113,16 +164,19 @@
     {
       "id": "t02",
       "code": "T02",
-      "status": "trial",
-      "bilingual_ready": false,
+      "status": "published",
+      "bilingual_ready": true,
       "title": {
-        "zh": "话说不利索？把 AI 叫过来，让它先采访你"
+        "zh": "话说不利索？把 AI 叫过来，让它先采访你",
+        "en": "Can’t quite explain it? Bring AI in and let it interview you first"
       },
       "card_summary": {
-        "zh": "很多人卡在第一步——总觉得要先把话想完美，才配跟 AI 开口。其实反过来就行：你把没想清的原话发过去，让它先复述、再一个问题一个问题问你。"
+        "zh": "很多人卡在第一步——总觉得要先把话想完美，才配跟 AI 开口。其实反过来就行：你把没想清的原话发过去，让它先复述、再一个问题一个问题问你。",
+        "en": "Many people get stuck at the start, thinking they must perfect the wording before they deserve to ask AI anything. Reverse it: send the messy version, let AI play it back, then answer one question at a time."
       },
       "scope_hint": {
-        "zh": "本篇拆其中一招"
+        "zh": "本篇拆其中一招",
+        "en": "One trick from the video"
       },
       "source": {
         "author": "程序员鱼皮",
@@ -130,16 +184,19 @@
         "date": "2026-12-10",
         "url": "https://www.bilibili.com/video/BV1jnCJzkEvD/",
         "line_note": {
-          "zh": "原视频讲了几招，这篇只拆其中一招"
+          "zh": "原视频讲了几招，这篇只拆其中一招",
+          "en": "The original video covers several tricks; this piece unpacks just one"
         },
         "origin_tag": "editorial_adapted",
-        "verify_status": "unverified",
+        "verify_status": "editorial_tested",
         "footnote": {
-          "zh": "依据播放器完整中文 AI 字幕轨与画面关键文字提炼；本篇只拆「先对齐目标」一招，其余可另拆"
+          "zh": "依据播放器完整中文 AI 字幕轨与画面关键文字提炼；本篇只拆「先对齐目标」一招，其余可另拆",
+          "en": "Distilled from the player’s complete Chinese AI subtitle track and key on-screen text; this piece covers only “align on the goal first,” leaving the rest for other pieces"
         }
       },
       "tldr": {
-        "zh": "很多人卡在第一步——总觉得要先把话想完美，才配跟 AI 开口。其实反过来就行：你把没想清的原话发过去，让它先复述、再一个问题一个问题问你。事情聊着聊着，自己就清楚了。"
+        "zh": "很多人卡在第一步——总觉得要先把话想完美，才配跟 AI 开口。其实反过来就行：你把没想清的原话发过去，让它先复述、再一个问题一个问题问你。事情聊着聊着，自己就清楚了。",
+        "en": "Many people get stuck at the start, thinking they have to perfect the wording before they deserve to ask AI anything. Reverse it: send what you have, unfinished, and let AI play it back before asking you one question at a time. The task becomes clear as you talk."
       },
       "summary": {
         "zh": [
@@ -162,54 +219,92 @@
             "text": "就像带新人：先确认他听懂了，再让他干活。前面多聊五分钟，后面少改五轮。",
             "ts": "〔01:27〕"
           }
+        ],
+        "en": [
+          {
+            "text": "In the video, 程序员鱼皮 unpacks a set of habits from 土豆姐. This is the easiest one to use right away."
+          },
+          {
+            "text": "Usually, we throw AI one sentence, wait for the finished homework, then call it stupid when it comes back wrong. The problem is that wherever you left a gap, it has to guess. If it guesses wrong, the more complete its answer, the more rework you inherit.",
+            "ts": "〔00:44〕"
+          },
+          {
+            "text": "This trick reverses the order. First, make AI say in its own words what you are actually trying to do. That playback is valuable: you immediately know whether it understood you or has already wandered off.",
+            "ts": "〔00:55〕"
+          },
+          {
+            "text": "Then let it interview you—how decisions should be made, where the material will come from, what “good” looks like, and when it should stop and ask. One question at a time. No dumping a questionnaire on you.",
+            "ts": "〔01:13〕"
+          },
+          {
+            "text": "It is like bringing in a new teammate: confirm they understood before they start working. Five extra minutes of talking up front can mean five fewer rounds of fixes later.",
+            "ts": "〔01:27〕"
+          }
         ]
       },
       "scenarios": {
         "zh": [
           "你想做份方案，脑子里有画面，一打字就说不准；或者材料堆了一堆，说不清最后要交个什么；或者 AI 以前总把这类活做偏，你每次都要大改。就是这些时候。",
           "查事实、翻译一句话、改错别字，直接问就行。这招留给「做偏了会很烦」的事。"
+        ],
+        "en": [
+          "You need a plan and can picture it, but the words go fuzzy as soon as you type. Or material is piled up and you cannot say what the final thing should be. Or AI keeps getting this kind of job wrong and you always have to rewrite it. Those are the moments.",
+          "For checking a fact, translating a sentence, or fixing a typo, just ask. Save this for work where heading in the wrong direction would be genuinely annoying."
         ]
       },
       "try_now": {
         "prompt_mode": "multi_round",
         "intro": {
-          "zh": "挑一件你今天真要做、但还没完全想清的小事，把原话和手边材料一起发过去。先发这段："
+          "zh": "挑一件你今天真要做、但还没完全想清的小事，把原话和手边材料一起发过去。先发这段：",
+          "en": "Pick one small, real thing you need to do today but have not fully thought through. Send your rough words and whatever material is at hand. Start with this:"
         },
         "steps": {
-          "zh": []
+          "zh": [],
+          "en": []
         },
         "rounds": [
           {
             "round": 1,
             "title": {
-              "zh": "先让它复述目标，再一次一问采访你"
+              "zh": "先让它复述目标，再一次一问采访你",
+              "en": "Make it play back the goal, then interview you one question at a time"
             },
             "bridge": {
-              "zh": "把没整理的原话和手边材料填进方括号，先发第 1 轮，等它复述并开始提问。"
+              "zh": "把没整理的原话和手边材料填进方括号，先发第 1 轮，等它复述并开始提问。",
+              "en": "Put your unedited words and material in the brackets. Send round 1 and wait for the playback and first question."
             },
             "prompt": {
-              "zh": "我想做这件事：[就按你脑子里的原话写，不用整理]\n手边材料：[贴进来；没有就写没有]\n\n先别动手。你先用自己的话说一遍：我到底想干什么？做完我手里应该多出什么？\n然后你来采访我。只问那种会改变做法的问题，一次一个，我答完你再问下一个。\n都问清了，把我们说好的整理成一小段给我看，我点头你再做。"
+              "zh": "我想做这件事：[就按你脑子里的原话写，不用整理]\n手边材料：[贴进来；没有就写没有]\n\n先别动手。你先用自己的话说一遍：我到底想干什么？做完我手里应该多出什么？\n然后你来采访我。只问那种会改变做法的问题，一次一个，我答完你再问下一个。\n都问清了，把我们说好的整理成一小段给我看，我点头你再做。",
+              "en": "I want to do this: [write it the way it sounds in my head, no need to tidy it up]\nMaterial I have: [paste it here; if there is none, write “none”]\n\nDo not start yet. First, say in your own words: what am I actually trying to do? When this is done, what should I have in hand?\nThen interview me. Ask only questions that would change how you approach it, one at a time. Wait for my answer before asking the next.\nWhen everything is clear, sum up what we agreed in one short paragraph. I will nod before you build anything."
             },
             "vars": {
               "zh": [
                 "[就按你脑子里的原话写，不用整理]",
                 "[贴进来；没有就写没有]"
+              ],
+              "en": [
+                "[write it the way it sounds in my head, no need to tidy it up]",
+                "[paste it here; if there is none, write “none”]"
               ]
             }
           },
           {
             "round": 2,
             "title": {
-              "zh": "都对上了，再让它动手交一版"
+              "zh": "都对上了，再让它动手交一版",
+              "en": "Once you agree, let it build a version"
             },
             "bridge": {
-              "zh": "它问，你答。哪句它理解偏了，直接纠正一句就行。都对上了，再发这段："
+              "zh": "它问，你答。哪句它理解偏了，直接纠正一句就行。都对上了，再发这段：",
+              "en": "It asks, you answer. If it misunderstands anything, correct that one point. Once you are aligned, send this:"
             },
             "prompt": {
-              "zh": "就按刚说好的，做一版出来。\n做完顺便告诉我：你自己检查过哪里、还有什么拿不准、哪一步得我来拿主意。\n要删东西、花钱、往外发消息，先问我。"
+              "zh": "就按刚说好的，做一版出来。\n做完顺便告诉我：你自己检查过哪里、还有什么拿不准、哪一步得我来拿主意。\n要删东西、花钱、往外发消息，先问我。",
+              "en": "Go with what we just agreed and build a version.\nWhen you are done, also tell me: what you checked yourself, what you are still unsure about, and which step needs my decision.\nAsk me before deleting anything, spending money, or sending messages."
             },
             "vars": {
-              "zh": []
+              "zh": [],
+              "en": []
             }
           }
         ],
@@ -217,6 +312,10 @@
           "zh": [
             "好不好就看：它复述的是不是你真想要的、问的问题在不在点子上、做出来的东西还用不用你大改。",
             "它要是一次问一堆，你就提醒它一次一个。你要是答不上来，让它给你两个具体选项，你挑一个就行。"
+          ],
+          "en": [
+            "Judge it by whether the playback sounded like what you really wanted, whether the questions hit the points that mattered, and whether the result still needs a major rewrite.",
+            "If it asks a pile of questions at once, remind it: one at a time. If you cannot answer, ask it for two concrete options and simply pick one."
           ]
         }
       }
