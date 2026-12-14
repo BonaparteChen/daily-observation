@@ -2,15 +2,12 @@
 "use strict";
 var LANG = document.documentElement.getAttribute("data-lang") === "en" ? "en" : "zh";
 var params = new URLSearchParams(window.location.search);
-var IS_PREVIEW = params.get("preview") === "1";
-var PREVIEW_STATE = IS_PREVIEW ? (params.get("state") || "") : "";
 var CURRENT_TIP_ID = params.get("tip") || "";
 var ROOT = document.body.dataset.root || "./";
 var PAGE = document.body.dataset.page || "home";
 if (PAGE === "home" && CURRENT_TIP_ID) {
   var legacy = new URLSearchParams();
   legacy.set("tip", CURRENT_TIP_ID);
-  if (IS_PREVIEW) legacy.set("preview", "1");
   if (params.get("lang")) legacy.set("lang", params.get("lang"));
   window.location.replace(ROOT + "tips/?" + legacy.toString());
   return;
@@ -24,26 +21,6 @@ function dateLine(item){
   var tm=document.createElement("time"); tm.dateTime=item.published_at||"";
   tm.textContent=(LANG==="en"?"Published ":"发布于 ")+(item.published_at||"");
   p.appendChild(tm); return p;
-}
-
-/* 预览横幅显示与当前高亮 */
-var previewBar = document.getElementById("previewBar");
-function syncPreviewBar(){
-  if (!IS_PREVIEW || !previewBar) return;
-  previewBar.hidden = false;
-  var activePv = CURRENT_TIP_ID || PREVIEW_STATE || "home";
-  previewBar.querySelectorAll("[data-pv]").forEach(function(a){
-    a.setAttribute("aria-current", a.getAttribute("data-pv") === activePv ? "true" : "false");
-  });
-}
-if (IS_PREVIEW && previewBar) {
-  syncPreviewBar();
-  var bLink = document.getElementById("brandLink");
-  var nHome = document.getElementById("navHome");
-  var mHome = document.getElementById("mNavHome");
-  if (bLink) bLink.href = "?preview=1";
-  if (nHome) nHome.href = "?preview=1";
-  if (mHome) mHome.href = "?preview=1";
 }
 
 /* 移动端导航抽屉 */
@@ -70,18 +47,9 @@ if (menuBtn && drawer) {
   });
 }
 
-/* ① 头条跑马灯（2 张真实双语卡，7000ms，悬停/聚焦/减动效暂停） */
-var hlSection = document.getElementById("headline");
-var hlTrack = document.getElementById("hlTrack");
-var hlRegion = document.getElementById("hlRegion");
-var hlCounter = document.getElementById("hlCounter");
-var hlStatus = document.getElementById("hlStatus");
-var hlPause = document.getElementById("hlPause");
-var hlPrev = document.getElementById("hlPrev");
-var hlNext = document.getElementById("hlNext");
-var hlDotsWrap = document.getElementById("hlDots");
-var hlSlides = hlTrack ? Array.prototype.slice.call(hlTrack.querySelectorAll(".hl-slide")) : [];
-var hlDots = Array.prototype.slice.call(document.querySelectorAll(".hl-dot"));
+/* ① 首页长文 Banner：最新 3–5 条轮动（现有几条轮几条，最多 5 条），
+   7 秒自动换；悬停/聚焦先停，可以手动切、暂停；减少动态时不自动换。 */
+var hlEls = null;          /* {section,track,slides,dots,counter,status,pause,prev,next,dotsWrap} */
 var hlIndex = 0;
 var hlPaused = false;
 var hlHover = false;
@@ -89,79 +57,47 @@ var hlFocus = false;
 var hlTimer = null;
 var mqReduce = window.matchMedia ? window.matchMedia("(prefers-reduced-motion: reduce)") : { matches: false };
 function hlIsInteractionPaused(){ return hlHover || hlFocus; }
-
 function hlUpdateStatus(){
+  if (!hlEls) return;
   var isEn = LANG === "en";
-  if (hlSection) hlSection.setAttribute("aria-label", isEn ? "Weekly deep-read headlines" : "每周深度头条");
-  if (hlPrev) hlPrev.setAttribute("aria-label", isEn ? "Previous headline" : "上一条头条");
-  if (hlNext) hlNext.setAttribute("aria-label", isEn ? "Next headline" : "下一条头条");
-  if (hlDotsWrap) hlDotsWrap.setAttribute("aria-label", isEn ? "Choose headline slide" : "切换头条");
-  hlDots.forEach(function(d, i){
-    d.setAttribute("aria-label", isEn ? ("Headline " + (i + 1)) : ("第 " + (i + 1) + " 条头条"));
+  hlEls.section.setAttribute("aria-label", isEn ? "Latest long reads" : "最新长文");
+  if (hlEls.prev) hlEls.prev.setAttribute("aria-label", isEn ? "Previous long read" : "上一篇长文");
+  if (hlEls.next) hlEls.next.setAttribute("aria-label", isEn ? "Next long read" : "下一篇长文");
+  if (hlEls.dotsWrap) hlEls.dotsWrap.setAttribute("aria-label", isEn ? "Choose a long read" : "选一篇长文");
+  hlEls.dots.forEach(function(d, i){
+    d.setAttribute("aria-label", isEn ? ("Long read " + (i + 1)) : ("第 " + (i + 1) + " 篇长文"));
   });
-  if (!hlStatus || !hlPause) return;
-  if (mqReduce.matches) {
-    hlStatus.textContent = isEn ? "Reduced motion · Manual" : "减少动态 · 手动切换";
-  } else if (hlPaused) {
-    hlStatus.textContent = isEn ? "Paused · Manual" : "已暂停 · 手动切换";
-  } else if (hlIsInteractionPaused()) {
-    hlStatus.textContent = isEn ? "Paused on hover/focus" : "悬停/聚焦暂停中";
-  } else {
-    hlStatus.textContent = isEn ? "Auto · 7s" : "自动轮播 · 7 秒";
-  }
-  hlPause.setAttribute("aria-pressed", hlPaused ? "true" : "false");
-  var lz = hlPause.querySelector(".lz"), le = hlPause.querySelector(".le");
-  if (lz) lz.textContent = hlPaused ? "继续轮播" : "暂停轮播";
-  if (le) le.textContent = hlPaused ? "Resume" : "Pause";
+  if (!hlEls.status || !hlEls.pause) return;
+  if (mqReduce.matches) hlEls.status.textContent = isEn ? "Reduced motion · switch manually" : "减少动态 · 手动切换";
+  else if (hlPaused) hlEls.status.textContent = isEn ? "Paused · switch manually" : "已暂停 · 手动切换";
+  else if (hlIsInteractionPaused()) hlEls.status.textContent = isEn ? "Paused while you look" : "你看着的时候先停下";
+  else hlEls.status.textContent = isEn ? "Changes every 7 seconds" : "每 7 秒换一篇";
+  hlEls.pause.setAttribute("aria-pressed", hlPaused ? "true" : "false");
+  hlEls.pause.textContent = hlPaused ? (isEn ? "Resume" : "继续轮播") : (isEn ? "Pause" : "暂停轮播");
 }
 function hlGo(idx){
-  if (!hlSlides.length || !hlTrack) return;
-  hlIndex = (idx + hlSlides.length) % hlSlides.length;
-  hlTrack.style.transform = "translateX(-" + (hlIndex * 100) + "%)";
-  hlSlides.forEach(function(s, i){
-    var active = (i === hlIndex);
-    s.setAttribute("aria-hidden", active ? "false" : "true");
-    if ("inert" in s) s.inert = !active;
-    s.querySelectorAll("a[href], button, input, select, textarea").forEach(function(focusable){
-      if (active) focusable.removeAttribute("tabindex");
-      else focusable.setAttribute("tabindex", "-1");
+  if (!hlEls || !hlEls.slides.length) return;
+  hlIndex = ((idx % hlEls.slides.length) + hlEls.slides.length) % hlEls.slides.length;
+  hlEls.track.style.transform = "translateX(-" + (hlIndex * 100) + "%)";
+  hlEls.slides.forEach(function(sl, i){
+    var active = i === hlIndex;
+    sl.setAttribute("aria-hidden", active ? "false" : "true");
+    if ("inert" in sl) sl.inert = !active;
+    sl.querySelectorAll("a[href], button").forEach(function(f){
+      if (active) f.removeAttribute("tabindex"); else f.setAttribute("tabindex", "-1");
     });
   });
-  hlDots.forEach(function(d, i){ d.setAttribute("aria-current", i === hlIndex ? "true" : "false"); });
-  if (hlCounter) hlCounter.textContent = "0" + (hlIndex + 1) + " / 0" + hlSlides.length;
+  hlEls.dots.forEach(function(d, i){ d.setAttribute("aria-current", i === hlIndex ? "true" : "false"); });
+  if (hlEls.counter) hlEls.counter.textContent = (hlIndex + 1) + " / " + hlEls.slides.length;
 }
 function hlRestartTimer(){
   if (hlTimer) { clearInterval(hlTimer); hlTimer = null; }
-  if (!hlSlides.length || mqReduce.matches || hlPaused || hlIsInteractionPaused()) return;
+  if (!hlEls || hlEls.slides.length < 2 || mqReduce.matches || hlPaused || hlIsInteractionPaused()) return;
   hlTimer = setInterval(function(){ hlGo(hlIndex + 1); }, 7000);
-}
-if (hlPrev) hlPrev.addEventListener("click", function(){ hlGo(hlIndex - 1); hlRestartTimer(); });
-if (hlNext) hlNext.addEventListener("click", function(){ hlGo(hlIndex + 1); hlRestartTimer(); });
-hlDots.forEach(function(d){
-  d.addEventListener("click", function(){
-    hlGo(parseInt(d.getAttribute("data-go-slide"), 10) || 0);
-    hlRestartTimer();
-  });
-});
-if (hlPause) hlPause.addEventListener("click", function(){
-  hlPaused = !hlPaused;
-  hlUpdateStatus();
-  hlRestartTimer();
-});
-if (hlRegion) {
-  hlRegion.addEventListener("mouseenter", function(){ hlHover = true; hlUpdateStatus(); hlRestartTimer(); });
-  hlRegion.addEventListener("mouseleave", function(){ hlHover = false; hlUpdateStatus(); hlRestartTimer(); });
-  hlRegion.addEventListener("focusin", function(){ hlFocus = true; hlUpdateStatus(); hlRestartTimer(); });
-  hlRegion.addEventListener("focusout", function(e){
-    if (!hlRegion.contains(e.relatedTarget)) { hlFocus = false; hlUpdateStatus(); hlRestartTimer(); }
-  });
 }
 if (mqReduce && mqReduce.addEventListener) {
   mqReduce.addEventListener("change", function(){ hlUpdateStatus(); hlRestartTimer(); });
 }
-hlGo(0);
-hlUpdateStatus();
-hlRestartTimer();
 
 /* 双语文案表（点单契约 + AI 技巧详情） */
 var STR = {
@@ -183,17 +119,20 @@ var STR = {
     codeWrong: "邀请码不对，请重新填写；也可以点「放弃下单」关掉弹窗。",
     submitFailStatus: function(s){ return "提交失败（" + s + "），可以重试，或点「放弃下单」关掉弹窗。"; },
     submitFailNet: "提交失败：网络问题，可以重试，或点「放弃下单」关掉弹窗。",
-    orderOk: function(n){ return "已下单，订单号 #" + n + "。已经排上了，进度会显示在上面的「我点的单」里。"; },
-    previewNoSubmit: "预览里不会真的下单，输入框已经清空。",
-    st_published: "已经发出来", st_producing: "正在写", st_accepted: "已经接单", st_waiting: "等着接单",
+    orderOk: function(n){ return "已下单，订单号 #" + n + "。已经排上了，进度会显示在下面的「大家最近点的单」里。"; },
+    st_published: "已经发出来", st_reviewing: "写好了，在检查", st_producing: "正在写", st_accepted: "已经接单", st_waiting: "等着接单", st_closed: "这一单关了，没发出来",
+    orderDetails: "订单详情",
+    feedLoading: "正在把可以点的文章和视频搬过来，稍等一下…",
+    feedError: "这份名单没加载出来，可能是网络问题。你贴的链接不受影响。",
+    feedUpdated: function(when){ return "这份名单最后更新：" + when + "（北京时间）。"; },
+    feedInvalid: function(n){ return "有 " + n + " 条还没标好能不能点，先不放出来，后台会查。"; },
     /* 技巧四段严格定名 */
     sec1: "先说结论", sec2: "拆开看就这么点事", sec3: "适合什么情况", sec4: "现在就试",
     tocTitle: "这篇讲什么", statusTitle: "这篇怎么来的",
     backTips: "← 返回技巧", backHome: "返回首页", goArchive: "看全部长文", goPool: "去点单",
     seeHow: "看看怎么做 →", tryStep1: "现在就试第一步 ↓", viewSteps: "查看步骤 ↓",
-    trialTag: "还没发出来", sampleTag: "只是个样子",
-    origin_editorial_adapted: "我们改写过", origin_adapted_method: "按原方法整理", origin_original: "原文里的话", origin_placeholder: "只是个样子",
-    verify_unverified: "我们还没试过", verify_editorial_tested: "我们真试过", verify_original_demo: "原文里演示过", verify_placeholder: "只是个样子",
+    origin_editorial_adapted: "我们改写过", origin_adapted_method: "按原方法整理", origin_original: "原文里的话",
+    verify_unverified: "我们还没试过", verify_editorial_tested: "我们真试过", verify_original_demo: "原文里演示过",
     mode_multi: "分几轮发", mode_single: "复制就能用", mode_none: "不用 Prompt",
     roundOf: function(r, total){ return "第 " + r + " 轮 · 共 " + total + " 轮"; },
     copyRound: function(r, total){ return total > 1 ? "复制第 " + r + " 轮" : "复制 Prompt"; },
@@ -204,18 +143,16 @@ var STR = {
     noPromptTitle: "这招不用 Prompt",
     noPromptDesc: "没有要复制的话，照上面的步骤做一次就行。",
     srcPrefix: "来源：", srcLinkText: "查看原文 ↗",
-    srcSampleLine: "这只是个样子，没有真文章",
     stOriginLbl: "这些话从哪来", stVerifyLbl: "我们试过没有", stPubLbl: "现在能看吗",
-    pubStateTrial: "还没发出来", pubStateSample: "只是个样子", pubStatePub: "已经发出来",
+    pubStatePub: "已经发出来",
     emptyTitle: "第一批 AI 技巧还在写",
     emptyDesc: "写好、试过，中英文都齐了才会放出来。你可以先看长文，或者回首页点一单。",
     loadTitle: "正在把 AI 技巧搬过来，稍等一下…",
     errTitle: "技巧没加载出来",
     errDesc: "可能是网络问题，点下面再试一次。",
     retryBtn: "再试一次",
-    unpubTitle: "这篇还没发出来",
-    unpubDesc: "还在写和翻译，先不能看。",
-    samplePreviewCta: "看不用 Prompt 的样子 →"
+    unpubTitle: "这篇不在这里",
+    unpubDesc: "可能还没发出来，也可能是链接写错了。"
   },
   en: {
     viewAll: function(n){ return "See all (" + n + " in total)"; },
@@ -235,16 +172,19 @@ var STR = {
     codeWrong: "That invite code isn’t right — please enter it again, or click “Cancel order” to close this dialog.",
     submitFailStatus: function(s){ return "Submission failed (" + s + "). You can try again, or click “Cancel order” to close this dialog."; },
     submitFailNet: "Submission failed: a network problem. You can try again, or click “Cancel order” to close this dialog.",
-    orderOk: function(n){ return "Order placed, order number #" + n + ". It is in line; progress will show under “My orders.”"; },
-    previewNoSubmit: "Preview does not place real orders. The box has been cleared.",
-    st_published: "Out now", st_producing: "Being written", st_accepted: "Picked up", st_waiting: "Waiting",
+    orderOk: function(n){ return "Order placed, order number #" + n + ". It is in line; progress will show below under “Recent orders from everyone.”"; },
+    st_published: "Out now", st_reviewing: "Written, being checked", st_producing: "Being written", st_accepted: "Picked up", st_waiting: "Waiting", st_closed: "Closed, not published",
+    orderDetails: "Order details",
+    feedLoading: "Loading the articles and videos you can order…",
+    feedError: "This list did not load — probably the network. Links you paste still work.",
+    feedUpdated: function(when){ return "This list was last updated " + when + " (Beijing time)."; },
+    feedInvalid: function(n){ return n + (n === 1 ? " item is" : " items are") + " not marked yet, so we are holding " + (n === 1 ? "it" : "them") + " back while we check."; },
     sec1: "Key Takeaway", sec2: "How It Works", sec3: "When to Use It", sec4: "Try It Now",
     tocTitle: "In this piece", statusTitle: "How this piece was made",
     backTips: "← Back to tips", backHome: "Back to Home", goArchive: "See all long reads", goPool: "Place an order",
     seeHow: "See How to Try It →", tryStep1: "Try Step 1 Now ↓", viewSteps: "View Steps ↓",
-    trialTag: "Not out yet", sampleTag: "Just an example",
-    origin_editorial_adapted: "We rewrote it", origin_adapted_method: "Based on the original method", origin_original: "Words from the original", origin_placeholder: "Just an example",
-    verify_unverified: "We have not tried it", verify_editorial_tested: "We tried it", verify_original_demo: "Shown in the original", verify_placeholder: "Just an example",
+    origin_editorial_adapted: "We rewrote it", origin_adapted_method: "Based on the original method", origin_original: "Words from the original",
+    verify_unverified: "We have not tried it", verify_editorial_tested: "We tried it", verify_original_demo: "Shown in the original",
     mode_multi: "Send in rounds", mode_single: "Copy and use", mode_none: "No Prompt needed",
     roundOf: function(r, total){ return "Round " + r + " of " + total; },
     copyRound: function(r, total){ return total > 1 ? "Copy Round " + r : "Copy Prompt"; },
@@ -255,18 +195,16 @@ var STR = {
     noPromptTitle: "No Prompt needed for this tip",
     noPromptDesc: "There is no copyable Prompt here — just follow the action steps above.",
     srcPrefix: "Source: ", srcLinkText: "Open source ↗",
-    srcSampleLine: "Just an example, not a real article",
     stOriginLbl: "Where the words came from", stVerifyLbl: "Did we try it?", stPubLbl: "Can you read it now?",
-    pubStateTrial: "Not out yet", pubStateSample: "Just an example", pubStatePub: "Out now",
+    pubStatePub: "Out now",
     emptyTitle: "The first AI tips are still being written",
     emptyDesc: "We put them out after writing, trying them, and finishing both languages. Read a long piece or place an order on the home page.",
     loadTitle: "Loading AI Tips, just a moment…",
     errTitle: "The tips did not load",
     errDesc: "It may be the network. Try again.",
     retryBtn: "Try again",
-    unpubTitle: "This piece is not out yet",
-    unpubDesc: "It is still being written and translated.",
-    samplePreviewCta: "See the no-Prompt example →"
+    unpubTitle: "This piece is not here",
+    unpubDesc: "It may not be out yet, or the link may be wrong."
   }
 };
 function t(k){ return STR[LANG][k]; }
@@ -322,7 +260,6 @@ var tipView = document.getElementById("tipView");
 
 function buildUrl(tipId){
   var p = new URLSearchParams();
-  if (IS_PREVIEW) p.set("preview", "1");
   if (tipId) p.set("tip", tipId);
   var qs = p.toString();
   return ROOT + "tips/" + (qs ? ("?" + qs) : "");
@@ -387,7 +324,6 @@ function renderErrorState(container){
   var btn = el("button", "btn coral", t("retryBtn"));
   btn.type = "button";
   btn.addEventListener("click", function(){
-    PREVIEW_STATE = "";
     loadTips();
   });
   box.appendChild(btn);
@@ -396,19 +332,15 @@ function renderErrorState(container){
 
 function renderTipsFeed(){
   if (!tipsBody) return;
-  if (IS_PREVIEW && PREVIEW_STATE === "loading") { renderLoadingState(tipsBody); return; }
-  if (IS_PREVIEW && PREVIEW_STATE === "empty") { renderEmptyState(tipsBody); return; }
-  if (IS_PREVIEW && PREVIEW_STATE === "error") { renderErrorState(tipsBody); return; }
   if (tipsLoadState === "loading") { renderLoadingState(tipsBody); return; }
   if (tipsLoadState === "error" || !tipsData || !Array.isArray(tipsData.items)) { renderErrorState(tipsBody); return; }
 
+  /* 生产数据只放已发布（管线校验强制）；这里再挡一次，未发布的绝不显示 */
   var visible = tipsData.items.filter(function(it){
-    if (it.status === "published" && it.bilingual_ready === true) return true;
-    if (IS_PREVIEW && it.status === "trial") return true;
-    return false;
+    return it.status === "published" && it.bilingual_ready === true;
   });
   visible.sort(byNewest);
-  if (PAGE === "home") visible = visible.slice(0, 6);
+  if (PAGE === "home") visible = visible.slice(0, 20); /* 首页技巧 Feed 最多 20 条，最新在前 */
   if (!visible.length) { renderEmptyState(tipsBody); return; }
 
   var frag = document.createDocumentFragment();
@@ -417,9 +349,6 @@ function renderTipsFeed(){
     var card = el("article", "tip-card " + (idx % 2 === 0 ? "accent-coral" : "accent-teal"));
     var tags = el("div");
     tags.appendChild(el("span", "tag sun", LANG === "en" ? "AI tip" : "AI 技巧"));
-    if (item.status === "trial") {
-      tags.appendChild(el("span", "tag coral", t("trialTag")));
-    }
     var vKey = "verify_" + ((item.source && item.source.verify_status) || "unverified");
     tags.appendChild(el("span", "tag muted", t(vKey)));
     var pm = item.try_now && item.try_now.prompt_mode;
@@ -428,27 +357,19 @@ function renderTipsFeed(){
     card.appendChild(tags);
     if (item.published_at) card.appendChild(dateLine(item));
 
-    var zhFallback = (LANG === "en" && !item.bilingual_ready && item.status === "trial");
-    if (zhFallback) {
-      card.appendChild(el("div", "en-fallback-bar", "Trial draft in Chinese only — official English edition follows Chinese final review"));
-    }
-
-    var h3 = el("h3", "", pickText(item.title, zhFallback));
-    if (zhFallback) h3.setAttribute("lang", "zh-CN");
+    var h3 = el("h3", "", pickText(item.title));
     card.appendChild(h3);
 
-    if (item.scope_hint && pickText(item.scope_hint, zhFallback)) {
+    if (item.scope_hint && pickText(item.scope_hint)) {
       var sh = el("span", "scope-hint");
-      if (zhFallback) sh.setAttribute("lang", "zh-CN");
       var dot = el("span", "scope-dot");
       dot.setAttribute("aria-hidden", "true");
       sh.appendChild(dot);
-      sh.appendChild(document.createTextNode(pickText(item.scope_hint, zhFallback)));
+      sh.appendChild(document.createTextNode(pickText(item.scope_hint)));
       card.appendChild(sh);
     }
 
-    var sum = el("p", "tip-card-summary", pickText(item.card_summary, zhFallback));
-    if (zhFallback) sum.setAttribute("lang", "zh-CN");
+    var sum = el("p", "tip-card-summary", pickText(item.card_summary));
     card.appendChild(sum);
 
 
@@ -463,17 +384,6 @@ function renderTipsFeed(){
   });
   frag.appendChild(grid);
 
-  if (IS_PREVIEW) {
-    var pvNote = el("p", "pool-note");
-    var sampleLink = el("a", "", t("samplePreviewCta"));
-    sampleLink.href = buildUrl("sample-no-prompt");
-    sampleLink.addEventListener("click", function(e){
-      e.preventDefault();
-      navigateToTip("sample-no-prompt");
-    });
-    pvNote.appendChild(sampleLink);
-    frag.appendChild(pvNote);
-  }
   tipsBody.replaceChildren(frag);
 }
 
@@ -502,14 +412,8 @@ function renderTipDetail(tipId){
   for (var i = 0; i < tipsData.items.length; i++) {
     if (tipsData.items[i].id === tipId) { item = tipsData.items[i]; break; }
   }
-  var allowed = item && (
-    (item.status === "published" && item.bilingual_ready === true) ||
-    (IS_PREVIEW && (item.status === "trial" || item.status === "sample"))
-  );
+  var allowed = item && item.status === "published" && item.bilingual_ready === true;
   if (!allowed) { renderUnpublishedGate(); return; }
-
-  var zhFallback = (LANG === "en" && !item.bilingual_ready && item.status === "trial");
-  var isSample = item.status === "sample";
   var pm = (item.try_now && item.try_now.prompt_mode) || "none";
   var frag = document.createDocumentFragment();
 
@@ -524,30 +428,21 @@ function renderTipDetail(tipId){
   var hero = el("div", "tip-hero");
   var tags = el("div");
   tags.appendChild(el("span", "tag sun", LANG === "en" ? "AI tip" : "AI 技巧"));
-  if (item.status === "trial") tags.appendChild(el("span", "tag coral", t("trialTag")));
-  else if (isSample) tags.appendChild(el("span", "tag pink", t("sampleTag")));
   var vKey = "verify_" + ((item.source && item.source.verify_status) || "unverified");
   tags.appendChild(el("span", "tag muted", t(vKey)));
   var mKey = pm === "none" ? "mode_none" : (pm === "multi_round" ? "mode_multi" : "mode_single");
   tags.appendChild(el("span", "tag sky", t(mKey)));
   hero.appendChild(tags);
 
-  if (zhFallback) {
-    hero.appendChild(el("div", "en-fallback-bar", "Trial draft in Chinese only — official English edition follows Chinese final review"));
-  }
 
-  var h1 = el("h1", "", pickText(item.title, zhFallback));
-  if (zhFallback) h1.setAttribute("lang", "zh-CN");
+  var h1 = el("h1", "", pickText(item.title));
   hero.appendChild(h1);
   if (item.published_at) hero.appendChild(dateLine(item));
-  document.title = pickText(item.title, zhFallback) + (LANG === "en" ? " | Daily Observation" : "｜每日观察");
+  document.title = pickText(item.title) + (LANG === "en" ? " | Daily Observation" : "｜每日观察");
 
   /* 标题下单行来源元信息（不设第 5 大章节） */
   var srcLine = el("p", "tip-source-line");
-  if (isSample || !item.source || !item.source.author) {
-    srcLine.textContent = t("srcSampleLine");
-  } else {
-    if (zhFallback) srcLine.setAttribute("lang", "zh-CN");
+  if (item.source && item.source.author) {
     var srcText = t("srcPrefix") + item.source.author + "《" + item.source.original_title + "》" +
       (item.source.date ? " · " + item.source.date : "");
     srcLine.appendChild(document.createTextNode(srcText));
@@ -560,19 +455,18 @@ function renderTipDetail(tipId){
       sa.rel = "noopener";
       srcLine.appendChild(sa);
     }
-    if (item.source.line_note && pickText(item.source.line_note, zhFallback)) {
-      srcLine.appendChild(document.createTextNode("（" + pickText(item.source.line_note, zhFallback) + "）"));
+    if (item.source.line_note && pickText(item.source.line_note)) {
+      srcLine.appendChild(document.createTextNode("（" + pickText(item.source.line_note) + "）"));
     }
   }
   hero.appendChild(srcLine);
 
-  if (item.scope_hint && pickText(item.scope_hint, zhFallback)) {
+  if (item.scope_hint && pickText(item.scope_hint)) {
     var sh = el("span", "scope-hint");
-    if (zhFallback) sh.setAttribute("lang", "zh-CN");
     var dot = el("span", "scope-dot");
     dot.setAttribute("aria-hidden", "true");
     sh.appendChild(dot);
-    sh.appendChild(document.createTextNode(pickText(item.scope_hint, zhFallback)));
+    sh.appendChild(document.createTextNode(pickText(item.scope_hint)));
     hero.appendChild(sh);
   }
 
@@ -594,8 +488,7 @@ function renderTipDetail(tipId){
   h2_1.appendChild(document.createTextNode(t("sec1")));
   h2_1.appendChild(el("span", "tldr-badge", "TL;DR"));
   s1.appendChild(h2_1);
-  var p1 = el("p", "", pickText(item.tldr, zhFallback));
-  if (zhFallback) p1.setAttribute("lang", "zh-CN");
+  var p1 = el("p", "", pickText(item.tldr));
   s1.appendChild(p1);
   mainCol.appendChild(s1);
 
@@ -603,10 +496,9 @@ function renderTipDetail(tipId){
   var s2 = el("section", "tip-sec");
   s2.id = "tip-sec-2";
   s2.appendChild(el("h2", "", t("sec2")));
-  var sumList = (LANG === "en" && !zhFallback && item.summary && item.summary.en) ? item.summary.en : ((item.summary && item.summary.zh) || []);
+  var sumList = (LANG === "en" && item.summary && item.summary.en) ? item.summary.en : ((item.summary && item.summary.zh) || []);
   sumList.forEach(function(row){
     var p = el("p");
-    if (zhFallback) p.setAttribute("lang", "zh-CN");
     p.appendChild(document.createTextNode(row.text || ""));
     if (row.ts) p.appendChild(el("small", "ts", row.ts));
     s2.appendChild(p);
@@ -617,10 +509,9 @@ function renderTipDetail(tipId){
   var s3 = el("section", "tip-sec");
   s3.id = "tip-sec-3";
   s3.appendChild(el("h2", "", t("sec3")));
-  var scList = (LANG === "en" && !zhFallback && item.scenarios && item.scenarios.en) ? item.scenarios.en : ((item.scenarios && item.scenarios.zh) || []);
+  var scList = (LANG === "en" && item.scenarios && item.scenarios.en) ? item.scenarios.en : ((item.scenarios && item.scenarios.zh) || []);
   scList.forEach(function(line){
     var p = el("p", "", line);
-    if (zhFallback) p.setAttribute("lang", "zh-CN");
     s3.appendChild(p);
   });
   mainCol.appendChild(s3);
@@ -630,16 +521,14 @@ function renderTipDetail(tipId){
   s4.id = "tip-sec-4";
   s4.appendChild(el("h2", "", t("sec4")));
   if (item.try_now && item.try_now.intro) {
-    var introP = el("p", "", pickText(item.try_now.intro, zhFallback));
-    if (zhFallback) introP.setAttribute("lang", "zh-CN");
+    var introP = el("p", "", pickText(item.try_now.intro));
     s4.appendChild(introP);
   }
-  var stepList = (LANG === "en" && !zhFallback && item.try_now && item.try_now.steps && item.try_now.steps.en)
+  var stepList = (LANG === "en" && item.try_now && item.try_now.steps && item.try_now.steps.en)
     ? item.try_now.steps.en
     : ((item.try_now && item.try_now.steps && item.try_now.steps.zh) || []);
   if (stepList.length) {
     var ol = el("ol", "tip-steps");
-    if (zhFallback) ol.setAttribute("lang", "zh-CN");
     stepList.forEach(function(st){ ol.appendChild(el("li", "", st)); });
     s4.appendChild(ol);
   }
@@ -650,7 +539,6 @@ function renderTipDetail(tipId){
     var npIcon = el("div", "state-icon", "∅");
     npIcon.setAttribute("aria-hidden", "true");
     npBox.appendChild(npIcon);
-    npBox.appendChild(el("span", "tag pink", t("origin_placeholder")));
     npBox.appendChild(el("h3", "", t("noPromptTitle")));
     npBox.appendChild(el("p", "", t("noPromptDesc")));
     s4.appendChild(npBox);
@@ -660,29 +548,25 @@ function renderTipDetail(tipId){
       var box = el("div", "prompt-round");
       var head = el("div", "round-head");
       head.appendChild(el("span", "round-badge", t("roundOf")(rd.round, rounds.length)));
-      var rt = el("h3", "round-title", pickText(rd.title, zhFallback));
-      if (zhFallback) rt.setAttribute("lang", "zh-CN");
+      var rt = el("h3", "round-title", pickText(rd.title));
       head.appendChild(rt);
       box.appendChild(head);
 
-      if (rd.bridge && pickText(rd.bridge, zhFallback)) {
-        var bp = el("p", "round-bridge", pickText(rd.bridge, zhFallback));
-        if (zhFallback) bp.setAttribute("lang", "zh-CN");
+      if (rd.bridge && pickText(rd.bridge)) {
+        var bp = el("p", "round-bridge", pickText(rd.bridge));
         box.appendChild(bp);
       }
 
-      var purePrompt = pickText(rd.prompt, zhFallback);
+      var purePrompt = pickText(rd.prompt);
       var pre = el("pre", "prompt-pre", purePrompt);
-      if (zhFallback) pre.setAttribute("lang", "zh-CN");
       box.appendChild(pre);
 
-      var vars = (LANG === "en" && !zhFallback && rd.vars && rd.vars.en) ? rd.vars.en : ((rd.vars && rd.vars.zh) || []);
+      var vars = (LANG === "en" && rd.vars && rd.vars.en) ? rd.vars.en : ((rd.vars && rd.vars.zh) || []);
       if (vars.length) {
         var vr = el("div", "round-vars");
         vr.appendChild(el("span", "", t("varsLabel")));
         vars.forEach(function(v){
           var chip = el("span", "var-chip", v);
-          if (zhFallback) chip.setAttribute("lang", "zh-CN");
           vr.appendChild(chip);
         });
         box.appendChild(vr);
@@ -718,12 +602,11 @@ function renderTipDetail(tipId){
     s4.appendChild(el("p", "privacy-box", t("privacyNote")));
   }
 
-  var outroList = (LANG === "en" && !zhFallback && item.try_now && item.try_now.outro && item.try_now.outro.en)
+  var outroList = (LANG === "en" && item.try_now && item.try_now.outro && item.try_now.outro.en)
     ? item.try_now.outro.en
     : ((item.try_now && item.try_now.outro && item.try_now.outro.zh) || []);
   outroList.forEach(function(line){
     var p = el("p", "", line);
-    if (zhFallback) p.setAttribute("lang", "zh-CN");
     s4.appendChild(p);
   });
 
@@ -731,11 +614,10 @@ function renderTipDetail(tipId){
   var foot = el("div", "tip-source-foot");
   var oKey = "origin_" + ((item.source && item.source.origin_tag) || "editorial_adapted");
   foot.appendChild(document.createTextNode(t(oKey) + " · " + t(vKey)));
-  var fnText = item.source && item.source.footnote ? pickText(item.source.footnote, zhFallback) : "";
+  var fnText = item.source && item.source.footnote ? pickText(item.source.footnote) : "";
   if (fnText) {
     foot.appendChild(document.createTextNode(" · "));
     var fnSpan = el("span", "", fnText);
-    if (zhFallback) fnSpan.setAttribute("lang", "zh-CN");
     foot.appendChild(fnSpan);
   }
   s4.appendChild(foot);
@@ -796,7 +678,7 @@ function renderTipDetail(tipId){
   [
     [t("stOriginLbl"), t(oKey)],
     [t("stVerifyLbl"), t(vKey)],
-    [t("stPubLbl"), isSample ? t("pubStateSample") : (item.status === "published" ? t("pubStatePub") : t("pubStateTrial"))]
+    [t("stPubLbl"), t("pubStatePub")]
   ].forEach(function(pair){
     var row = el("div");
     row.appendChild(el("dt", "", pair[0]));
@@ -813,7 +695,6 @@ function renderTipDetail(tipId){
 }
 
 function renderRoute(){
-  syncPreviewBar();
   if (PAGE === "tips" && CURRENT_TIP_ID) {
     homeView.hidden = true;
     tipView.hidden = false;
@@ -844,14 +725,80 @@ function loadTips(){
 if (tipsBody || tipView) loadTips();
 
 
-/* 长文：首页最新 3 篇 / 长文页全部，同一数据源 */
+/* 长文：首页 Banner 轮动最新 3–5 条 / 长文页全部倒序，同一数据源 */
 var longData=null, longState="loading";
+function buildLongBanner(items){
+  var isEn = LANG === "en";
+  var shell = el("div", "headline-shell"); shell.id = "headline";
+  shell.setAttribute("role", "region"); shell.setAttribute("aria-roledescription", "carousel");
+  var top = el("div", "hl-topbar");
+  top.appendChild(el("span", "hl-kicker", isEn ? "Latest long reads" : "最新长文"));
+  var meta = el("div", "hl-meta-right");
+  var counter = el("span", "hl-counter"); counter.id = "hlCounter";
+  meta.appendChild(counter); top.appendChild(meta); shell.appendChild(top);
+  var viewport = el("div", "hl-viewport"); viewport.id = "hlRegion";
+  var track = el("div", "hl-track"); track.id = "hlTrack";
+  var slides = items.map(function(item, i){
+    var sl = el("article", "hl-slide");
+    sl.setAttribute("role", "group");
+    sl.setAttribute("aria-roledescription", "slide");
+    sl.setAttribute("aria-label", (i + 1) + " / " + items.length);
+    var body = el("div");
+    var tags = el("div"); tags.appendChild(el("span", "tag coral", isEn ? "Long read" : "长文")); body.appendChild(tags);
+    body.appendChild(dateLine(item));
+    body.appendChild(el("h2", "hl-title", pickText(item.title)));
+    body.appendChild(el("p", "hl-lede", pickText(item.summary)));
+    var a = el("a", "btn primary", isEn ? "Read the article →" : "读全文 →");
+    a.href = ROOT + item.url; body.appendChild(a);
+    sl.appendChild(body); track.appendChild(sl); return sl;
+  });
+  viewport.appendChild(track); shell.appendChild(viewport);
+  hlEls = { section: shell, track: track, slides: slides, dots: [], counter: counter };
+  if (items.length > 1) {
+    var controls = el("div", "hl-controls");
+    var group = el("div", "hl-ctrl-group");
+    var prev = el("button", "hl-btn", "←"); prev.type = "button"; prev.id = "hlPrev";
+    var next = el("button", "hl-btn", "→"); next.type = "button"; next.id = "hlNext";
+    var pause = el("button", "hl-btn"); pause.type = "button"; pause.id = "hlPause";
+    var dotsWrap = el("div", "hl-dots"); dotsWrap.id = "hlDots";
+    hlEls.dots = items.map(function(_, i){
+      var d = el("button", "hl-dot"); d.type = "button";
+      d.addEventListener("click", function(){ hlGo(i); hlRestartTimer(); });
+      dotsWrap.appendChild(d); return d;
+    });
+    prev.addEventListener("click", function(){ hlGo(hlIndex - 1); hlRestartTimer(); });
+    next.addEventListener("click", function(){ hlGo(hlIndex + 1); hlRestartTimer(); });
+    pause.addEventListener("click", function(){ hlPaused = !hlPaused; hlUpdateStatus(); hlRestartTimer(); });
+    group.appendChild(prev); group.appendChild(next); group.appendChild(pause); group.appendChild(dotsWrap);
+    var status = el("span", "hl-status"); status.id = "hlStatus";
+    status.setAttribute("role", "status"); status.setAttribute("aria-live", "polite");
+    controls.appendChild(group); controls.appendChild(status); shell.appendChild(controls);
+    hlEls.prev = prev; hlEls.next = next; hlEls.pause = pause; hlEls.dotsWrap = dotsWrap; hlEls.status = status;
+    shell.addEventListener("mouseenter", function(){ hlHover = true; hlUpdateStatus(); hlRestartTimer(); });
+    shell.addEventListener("mouseleave", function(){ hlHover = false; hlUpdateStatus(); hlRestartTimer(); });
+    shell.addEventListener("focusin", function(){ hlFocus = true; hlUpdateStatus(); hlRestartTimer(); });
+    shell.addEventListener("focusout", function(e){
+      if (!shell.contains(e.relatedTarget)) { hlFocus = false; hlUpdateStatus(); hlRestartTimer(); }
+    });
+  }
+  return shell;
+}
 function renderLong(){
   var box=document.getElementById("longBody"); if(!box) return;
+  if (hlTimer) { clearInterval(hlTimer); hlTimer = null; }
   if(longState==="loading"){ box.replaceChildren(el("p","pool-note",LANG==="en"?"Loading long reads…":"正在把长文搬过来…")); return; }
   if(longState==="error"||!longData){ var b=el("div","state-card"); b.appendChild(el("h3","",LANG==="en"?"The long reads did not load":"长文没加载出来")); var r=el("button","btn coral",t("retryBtn")); r.type="button"; r.addEventListener("click",loadLong); b.appendChild(r); box.replaceChildren(b); return; }
   var items=longData.items.slice().sort(byNewest);
-  if(PAGE==="home") items=items.slice(0,3);
+  if (PAGE === "home") {
+    /* Banner 只轮最新几条：多于 5 取 5，少于 3 就显示现有的；下方不再重复长文列表 */
+    var bannerItems = items.slice(0, 5);
+    if (!bannerItems.length) { hlEls = null; box.replaceChildren(el("p","pool-note",LANG==="en"?"No long reads yet.":"还没有长文。")); return; }
+    hlIndex = Math.min(hlIndex, bannerItems.length - 1);
+    box.replaceChildren(buildLongBanner(bannerItems));
+    hlGo(hlIndex); hlUpdateStatus(); hlRestartTimer();
+    return;
+  }
+  hlEls = null;
   var grid=el("div","tips-grid");
   items.forEach(function(item,idx){
     var card=el("article","tip-card "+(idx%2?"accent-teal":"accent-coral"));
@@ -873,37 +820,25 @@ function loadLong(){
 }
 loadLong();
 
-/* ③ 点单台（复用现站契约 + 可逆 CANDIDATE_FILTER + 修复 orderList 状态 + 预览禁写） */
-var CANDIDATE_FILTER = {
-  "https://post.smzdm.com/p/a4q697nl/": "show",
-  "https://sspai.com/post/119438": "show",
-  "https://sspai.com/post/119035": "hold",
-  "https://post.smzdm.com/p/ak8oe3qk/": "exclude",
-  "https://sspai.com/post/119848": "exclude",
-  "https://sspai.com/post/119651": "exclude",
-  "https://www.bilibili.com/video/BV1KEymzrE8u": "exclude",
-  "https://sspai.com/post/119686": "exclude"
-};
+/* ③ 点单台（状态写在 feed.json 里，页面不猜） */
+/* 每条候选的状态由生产端写进 feed.json 的 candidate_status，只认这三个值：
+   show＝放出来可以点；hold＝先压着；exclude＝不进点单台。
+   缺了或写了别的值＝invalid：不显示、不装作压着，页面明说有几条没标好，
+   管线校验（daily-observation-orders/validate_site_data.py）会在提交前直接拦下报警。 */
+var CANDIDATE_STATUSES = ["show", "hold", "exclude"];
 var SRC_MANUAL = "手动添加";
 var manualFeedItems = typeof WeakSet === "function" ? new WeakSet() : null;
 function isManualFeedItem(item){
   return !!(item && manualFeedItems && manualFeedItems.has(item));
 }
-function normalizeCandidateUrl(u){
-  var raw = String(u || "").trim();
-  if (CANDIDATE_FILTER[raw]) return raw;
-  var noSlash = raw.replace(/\/+$/, "");
-  if (CANDIDATE_FILTER[noSlash]) return noSlash;
-  if (CANDIDATE_FILTER[noSlash + "/"]) return noSlash + "/";
-  return raw;
-}
 function candidateStatus(item){
-  if (!item) return "hold";
+  if (!item) return "invalid";
   if (isManualFeedItem(item)) return "show";
-  if (item.candidate_status) return item.candidate_status;
-  var key = normalizeCandidateUrl(item.url);
-  return Object.prototype.hasOwnProperty.call(CANDIDATE_FILTER, key) ? CANDIDATE_FILTER[key] : "hold";
+  return CANDIDATE_STATUSES.indexOf(item.candidate_status) >= 0 ? item.candidate_status : "invalid";
 }
+var feedLoadState = "loading"; /* loading | ready | error */
+var feedUpdatedAt = "";
+var feedInvalidCount = 0;
 
 var form = document.getElementById("addForm");
 var urlInput = document.getElementById("srcUrl");
@@ -960,13 +895,49 @@ function addDone(kind, title, url){
   doneItems[kind].push({ title: title, url: url });
   renderDone();
 }
+function formatFeedUpdated(iso){
+  var d = new Date(iso);
+  if (isNaN(d.getTime())) return "";
+  try {
+    return new Intl.DateTimeFormat(LANG === "en" ? "en-CA" : "zh-CN", {
+      timeZone: "Asia/Shanghai", year: "numeric", month: "2-digit", day: "2-digit",
+      hour: "2-digit", minute: "2-digit", hour12: false
+    }).format(d);
+  } catch (ex) { return String(iso).slice(0, 16).replace("T", " "); }
+}
+function renderFeedState(){
+  var box = document.getElementById("feedState");
+  if (!box) return;
+  box.replaceChildren();
+  if (feedLoadState === "loading") {
+    box.appendChild(el("p", "pool-note", t("feedLoading")));
+  } else if (feedLoadState === "error") {
+    var card = el("div", "state-card feed-state-card");
+    card.appendChild(el("p", "", t("feedError")));
+    var btn = el("button", "btn coral", t("retryBtn"));
+    btn.type = "button";
+    btn.id = "feedRetry";
+    btn.addEventListener("click", loadFeed);
+    card.appendChild(btn);
+    box.appendChild(card);
+  } else {
+    var when = formatFeedUpdated(feedUpdatedAt);
+    if (when) box.appendChild(el("p", "pool-note", t("feedUpdated")(when)));
+    if (feedInvalidCount > 0) box.appendChild(el("p", "pool-note feed-invalid", t("feedInvalid")(feedInvalidCount)));
+  }
+}
 function renderFeeds(){
   if (!form) return;
+  renderFeedState();
   var latest = feedItems.filter(function(it){ return candidateStatus(it) === "show"; }).slice(0, 20);
   feed.replaceChildren.apply(feed, latest.slice(0, 10).map(makeFeedItem));
   feedAll.replaceChildren.apply(feedAll, latest.map(makeFeedItem));
-  feedEmpty.hidden = document.getElementById("feedAllEmpty").hidden = latest.length > 0;
-  document.getElementById("feedLimit").hidden = feedItems.length <= latest.length;
+  /* 真空才说空：加载中/失败时由上面的状态区说话，不冒充没内容 */
+  var reallyEmpty = feedLoadState === "ready" && latest.length === 0;
+  feedEmpty.hidden = !reallyEmpty;
+  document.getElementById("feedAllEmpty").hidden = !reallyEmpty;
+  document.getElementById("feedLimit").hidden = feedItems.filter(function(it){ return candidateStatus(it) === "show"; }).length <= latest.length;
+  feedMore.hidden = feedLoadState !== "ready" && latest.length === 0;
   feedMore.textContent = t("viewAll")(latest.length);
 }
 function removeFeedItem(item){
@@ -1059,16 +1030,32 @@ function makeFeedItem(item){
   return li;
 }
 
-if (form) fetch(ROOT + "feed.json", { cache: "no-store" })
-  .then(function(r){ return r.ok ? r.json() : null; })
-  .then(function(data){
-    if (!data || !Array.isArray(data.items)) return;
-    data.items.forEach(function(item){
-      if (item && item.title && item.url && candidateStatus(item) === "show") feedItems.push(item);
+function loadFeed(){
+  if (!form) return;
+  feedLoadState = "loading";
+  renderFeeds();
+  fetch(ROOT + "feed.json", { cache: "no-store" })
+    .then(function(r){ if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
+    .then(function(data){
+      if (!data || !Array.isArray(data.items)) throw new Error("Invalid feed schema");
+      feedUpdatedAt = data.updated_at || "";
+      feedInvalidCount = 0;
+      /* 重试成功时换掉旧的服务端条目，自己贴的链接留着 */
+      feedItems = feedItems.filter(isManualFeedItem);
+      data.items.forEach(function(item){
+        if (!item || !item.title || !item.url) { feedInvalidCount++; return; }
+        if (candidateStatus(item) === "invalid") { feedInvalidCount++; return; }
+        feedItems.push(item);
+      });
+      feedLoadState = "ready";
+      renderFeeds();
+    })
+    .catch(function(){
+      feedLoadState = "error";
+      renderFeeds();
     });
-    renderFeeds();
-  })
-  .catch(function(){ /* 动态清单读不到时，保持手动模式 */ });
+}
+loadFeed();
 
 if (form) form.addEventListener("submit", function(e){
   e.preventDefault();
@@ -1143,12 +1130,6 @@ codeOk.addEventListener("click", function(){
   if (!pendingOrder) return;
   var code = codeInput.value.trim();
   if (!code) { codeFail(t("codeEmpty")); return; }
-  /* 预览模式硬拦截：绝不向 RELAY_URL 发真实写入 */
-  if (IS_PREVIEW) {
-    closeCodeDialog();
-    orderMsg(t("previewNoSubmit"), false);
-    return;
-  }
   codeErr.style.display = "none";
   codeOk.disabled = true;
   codeOk.textContent = t("submitting");
@@ -1185,12 +1166,54 @@ codeOk.addEventListener("click", function(){
 
 }
 
+/* 状态只认标签（标签是累积的，取最靠后的一步）：
+   已发布 > 待审 > 生产中 > 已接单 > 无标签＝等着接单。
+   单子关了但没「已发布」标签，绝不算发出来了，明说关了没发。 */
 function orderStatusKey(issue){
-  var names = Array.isArray(issue.labels) ? issue.labels.map(function(l){ return l.name; }) : [];
-  if (issue.state === "closed" || names.indexOf("已发布") >= 0) return "st_published";
+  var names = Array.isArray(issue.labels) ? issue.labels.map(function(l){ return l && l.name; }) : [];
+  if (names.indexOf("已发布") >= 0) return "st_published";
+  if (issue.state === "closed") return "st_closed";
+  if (names.indexOf("待审") >= 0) return "st_reviewing";
   if (names.indexOf("生产中") >= 0) return "st_producing";
   if (names.indexOf("已接单") >= 0) return "st_accepted";
   return "st_waiting";
+}
+/* 已发布的文章链接只认订单评论里明确写出的本站具体网址：
+   优先「文章链接：<网址>」那一行（管线关单口径），其次评论里的
+   posts/<号>/、tips/?tip=、archive/<号>/ 这类具体文章网址（旧单就是这么写的）。
+   首页、#share 这种不指到具体文章的不算；没有明确链接就不冒充，标题只链订单本身。
+   点单正文是提交者写的，不从正文取文章链接。 */
+function siteArticlePath(raw, marked){
+  var u;
+  try { u = new URL(raw); } catch (ex) { return null; }
+  var path = u.pathname;
+  if (u.hostname === "bonapartechen.github.io") {
+    if (path.indexOf("/daily-observation/") !== 0) return null;
+    path = path.slice("/daily-observation".length);
+  } else if (u.hostname !== "qdaily.gunson.win") {
+    return null;
+  }
+  var rel = path.replace(/^\/+/, "");
+  var specific = /^posts\/[^/]+\/?$/.test(rel) || /^archive\/[^/]+\/?$/.test(rel) ||
+    (/^tips\/?$/.test(rel) && !!u.searchParams.get("tip"));
+  if (!specific && !(marked && rel && rel !== "")) return null;
+  return ROOT + rel + u.search;
+}
+function articleLinkFromComments(comments){
+  var bodies = (Array.isArray(comments) ? comments : []).map(function(c){ return String((c && c.body) || ""); });
+  var i, m;
+  for (i = bodies.length - 1; i >= 0; i--) {
+    m = bodies[i].match(/(?:文章链接|Article(?: link)?)\s*[:：]\s*(https?:\/\/[^\s<>"'）)】\]]+)/);
+    if (m) { var marked = siteArticlePath(m[1].replace(/[。，、；]+$/, ""), true); if (marked) return marked; }
+  }
+  for (i = bodies.length - 1; i >= 0; i--) {
+    var urls = bodies[i].match(/https?:\/\/[^\s<>"'）)】\]]+/g) || [];
+    for (var j = 0; j < urls.length; j++) {
+      var found = siteArticlePath(urls[j].replace(/[。，、；]+$/, ""), false);
+      if (found) return found;
+    }
+  }
+  return null;
 }
 function loadOrders(){
   var list = document.getElementById("orderList");
@@ -1206,18 +1229,40 @@ function loadOrders(){
       }
       items.forEach(function(issue){
         var li = el("li");
-        var stLabel = t(orderStatusKey(issue));
-        var chip = el("span", "order-chip", LANG === "en" ? ("[" + stLabel + "]") : ("【" + stLabel + "】"));
+        var key = orderStatusKey(issue);
+        li.setAttribute("data-order-status", key);
+        var stLabel = t(key);
+        li.appendChild(el("span", "order-chip", LANG === "en" ? ("[" + stLabel + "]") : ("【" + stLabel + "】")));
         var safeIssueUrl = safeHttpUrl(issue && issue.html_url);
-        li.appendChild(chip);
+        var titleNode;
         if (safeIssueUrl) {
-          var a = el("a", "", issue.title);
-          a.href = safeIssueUrl; a.target = "_blank"; a.rel = "noopener";
-          li.appendChild(a);
+          titleNode = el("a", "order-title", issue.title);
+          titleNode.href = safeIssueUrl; titleNode.target = "_blank"; titleNode.rel = "noopener";
         } else {
-          li.appendChild(el("span", "", (issue && issue.title) || ""));
+          titleNode = el("span", "order-title", (issue && issue.title) || "");
         }
+        li.appendChild(titleNode);
         list.appendChild(li);
+        if (key !== "st_published") return;
+        var commentsUrl = (typeof issue.comments_url === "string" && issue.comments_url.indexOf("https://api.github.com/") === 0)
+          ? issue.comments_url
+          : "https://api.github.com/repos/BonaparteChen/daily-observation/issues/" + issue.number + "/comments";
+        fetch(commentsUrl)
+          .then(function(r){ return r.ok ? r.json() : null; })
+          .then(function(comments){
+            var article = articleLinkFromComments(comments);
+            if (!article || !li.isConnected) return;
+            /* 有明确文章链接：标题直接去文章，订单本身退成小链接 */
+            var a = el("a", "order-title order-article", issue.title);
+            a.href = article;
+            li.replaceChild(a, titleNode);
+            if (safeIssueUrl) {
+              var d = el("a", "order-detail-link", t("orderDetails"));
+              d.href = safeIssueUrl; d.target = "_blank"; d.rel = "noopener";
+              li.appendChild(d);
+            }
+          })
+          .catch(function(){ /* 评论读不到就保持链订单，不猜文章网址 */ });
       });
     })
     .catch(function(){

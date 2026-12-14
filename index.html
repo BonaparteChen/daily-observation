@@ -31,11 +31,10 @@
 <p class="le">Find AI tips you can try right away, long reads that explain the whole story, and a desk where you can send us a good video or article.</p>
 <div class="acts"><a class="btn coral" href="tips/"><span class="lz">先学一招</span><span class="le">Learn one trick</span></a><a class="btn" href="long/"><span class="lz">读长文</span><span class="le">Read a long piece</span></a><a class="btn" href="#pool"><span class="lz">发一条链接</span><span class="le">Send a link</span></a></div></section>
 <div class="zig sun"></div>
+<section id="long"><div id="longBody" aria-live="off"></div><p class="section-more"><a class="pill" href="long/"><span class="lz">看全部长文 →</span><span class="le">See all long reads →</span></a></p></section>
+<div class="zig"></div>
 <section id="tips"><div class="sec-head"><div><span class="tag teal lz">技巧</span><span class="tag teal le">Tips</span><h2 class="lz">最新技巧</h2><h2 class="le">Latest tips</h2><p class="sec-note lz">一篇只讲一招：先说有什么用，再讲怎么做，最后给你能直接复制的话。</p><p class="sec-note le">One trick at a time: why it helps, how it works, and words you can copy.</p></div></div>
 <div id="tipsBody" aria-live="polite"></div><p class="section-more"><a class="pill" href="tips/"><span class="lz">看全部技巧 →</span><span class="le">See all tips →</span></a></p></section>
-<div class="zig"></div>
-<section id="long"><div class="sec-head"><div><span class="tag coral lz">长文</span><span class="tag coral le">Long reads</span><h2 class="lz">最新长文</h2><h2 class="le">Latest long reads</h2><p class="sec-note lz">想把一件事看明白，就慢慢读这些。</p><p class="sec-note le">When you want to understand something properly, start here.</p></div></div>
-<div id="longBody" aria-live="polite"></div><p class="section-more"><a class="pill" href="long/"><span class="lz">看全部长文 →</span><span class="le">See all long reads →</span></a></p></section>
 <div class="zig"></div>
     <!-- ③ 点单台（硬分隔 + 保留全部现站 DOM ID 与后端契约） -->
     <section id="pool">
@@ -47,8 +46,20 @@
       <span class="tag sun le">Order Desk</span>
       <h2 class="lz">想让我们写什么？</h2>
       <h2 class="le">What should we write?</h2>
-      <p class="sec-note lz">从下面挑一条，或者贴一个你看到的链接。选好想读长文还是简短摘要，填邀请码就能下单。</p>
-      <p class="sec-note le">Pick something below or paste a link you found. Choose a long read or a short summary, add your invite code, and place the order.</p>
+      <p class="sec-note lz">从下面挑一条，或者贴一个你看到的链接。选好想读长文还是简短摘要，填邀请码就能下单。先说清几件事，免得下完单才发现：</p>
+      <p class="sec-note le">Pick something below or paste a link you found. Choose a long read or a short summary, add your invite code, and place the order. A few things first, so there are no surprises:</p>
+      <ul class="desk-rules lz">
+        <li><strong>这里是邀请制的。</strong>下单要填邀请码，邀请码是单独发给受邀朋友的，这个页面上没法自己领。没有邀请码就先下不了单，但技巧和长文照常随便看。</li>
+        <li><strong>你点的标题和链接会公开。</strong>订单谁都看得到，下面「大家最近点的单」里就有，所以别贴不能给别人看的链接。</li>
+        <li><strong>做好了就发在这个站上。</strong>进度在下面「大家最近点的单」里看；发出来之后，点那一单的标题就能直接读文章。</li>
+        <li><strong>要等多久，我们不先保证。</strong>看材料好不好找、前面排了多少单。我们不报一个做不到的天数，状态变了下面就会变。</li>
+      </ul>
+      <ul class="desk-rules le">
+        <li><strong>This desk is invite-only.</strong> Ordering takes an invite code, and codes are sent to invited friends directly — you cannot pick one up on this page. Without a code you cannot order yet, but every tip and long read is free to read.</li>
+        <li><strong>The title and link you order become public.</strong> Anyone can see the orders, including in “Recent orders from everyone” below, so do not paste links other people should not see.</li>
+        <li><strong>Finished pieces are published on this site.</strong> Follow progress in “Recent orders from everyone” below; once a piece is out, its order title takes you straight to the article.</li>
+        <li><strong>We do not promise a number of days.</strong> It depends on the material and the queue. Rather than quote a date we might miss, we keep the status below up to date.</li>
+      </ul>
 
       <div class="card">
         <form class="add" id="addForm" novalidate>
@@ -59,12 +70,13 @@
         <p class="err" id="formErr" role="alert"></p>
         <p class="pool-note" id="orderMsg" role="status" aria-live="polite" style="display:none"></p>
 
-        <h3 style="margin:18px 0 8px"><span class="lz">我点的单</span><span class="le">My orders</span></h3>
-        <ul class="feed" id="orderList"><li class="none"><span class="lz">正在看订单到哪一步了…</span><span class="le">Checking your orders…</span></li></ul>
-        <p class="pool-note lz">顺序很简单：等着接单 → 已经接单 → 正在写 → 已经发出来。点标题能看详情。</p>
-        <p class="pool-note le">Waiting → picked up → being written → out now. Click a title for details.</p>
+        <h3 style="margin:18px 0 8px"><span class="lz">大家最近点的单</span><span class="le">Recent orders from everyone</span></h3>
+        <ul class="feed" id="orderList"><li class="none"><span class="lz">正在看订单到哪一步了…</span><span class="le">Checking the orders…</span></li></ul>
+        <p class="pool-note lz">这里是所有人最近点的单，不是只有你的。顺序很简单：等着接单 → 已经接单 → 正在写 → 已经发出来。发出来的点标题直接读文章；还没发出来的，点标题看订单本身。</p>
+        <p class="pool-note le">These are everyone’s recent orders, not just yours. Waiting → picked up → being written → out now. Once a piece is out, its title opens the article; until then, the title opens the order itself.</p>
 
         <h3 style="margin:22px 0 6px"><span class="lz">可以点的文章和视频</span><span class="le">Articles and videos you can order</span></h3>
+        <div id="feedState" aria-live="polite"></div>
         <ul class="feed" id="feedList"></ul>
         <div class="feed-empty" id="feedEmpty" hidden><span class="lz">这里现在是空的。贴一个链接进来，就能点它。</span><span class="le">Nothing here yet. Paste a link above to add one.</span></div>
         <button type="button" class="pill feed-more" id="feedMore" data-dialog="feedDialog" aria-haspopup="dialog"><span class="lz">看全部（共 0 条）</span><span class="le">See all (0)</span></button>

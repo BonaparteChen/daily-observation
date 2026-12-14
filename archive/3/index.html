@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Ccircle cx=%2732%27 cy=%2732%27 r=%2726%27 fill=%27%23ffc531%27 stroke=%27%231d1a16%27 stroke-width=%275%27/%3E%3Ccircle cx=%2732%27 cy=%2732%27 r=%278%27 fill=%27%23ff5a4e%27 stroke=%27%231d1a16%27 stroke-width=%274%27/%3E%3C/svg%3E">
+<title>一条「普通人学 AI」的路径：方法三步，卡点却在梯子和账单上｜每日观察</title>
+<meta name="description" content="每日观察改版前的摘要，原样保留。">
+<link rel="stylesheet" href="../../assets/fonts/fonts.css">
+<style>
+  :root{
+    --coral:#ff5a4e; --teal:#0e9594; --sun:#ffc531; --pink:#ff8fb2; --sky:#57b8ff;
+    --bg:#fff6e9; --surface:#fffdf7; --ink:#1d1a16; --muted:#6f675c;
+    --border:#1d1a16; --dot:rgba(29,26,22,.10);
+    --shadow:6px 6px 0 rgba(29,26,22,.9);
+    --shadow-sm:3px 3px 0 rgba(29,26,22,.85);
+    --on-color:#1d1a16;
+    --fd-zh:"Chill Round Gothic","Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;
+    --fd-en:"Fredoka","Nunito",system-ui,sans-serif;
+    --fb-zh:"Noto Serif SC","Songti SC","SimSun",serif;
+    --fb-en:"Newsreader",Georgia,serif;
+    --fu-zh:"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;
+    --fu-en:"Inter",system-ui,sans-serif;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#171512; --surface:#221f1b; --ink:#f5ecdd; --muted:#b8ab98;
+      --border:#f5ecdd; --dot:rgba(245,236,221,.10);
+      --shadow:6px 6px 0 rgba(0,0,0,.85);
+      --shadow-sm:3px 3px 0 rgba(0,0,0,.85);
+    }
+  }
+  *,*::before,*::after{box-sizing:border-box}
+  html{scroll-behavior:smooth; background:var(--bg)}
+  body{
+    margin:0; min-width:320px; color:var(--ink);
+    font-family:var(--fu-zh);
+    background-color:var(--bg);
+    background-image:radial-gradient(var(--dot) 1.5px, transparent 1.6px);
+    background-size:22px 22px;
+    line-height:1.65;
+  }
+  html[data-lang="en"] body{font-family:var(--fu-en)}
+  html[data-lang="zh"] .le{display:none!important}
+  html[data-lang="en"] .lz{display:none!important}
+  [hidden]{display:none!important}
+  :focus-visible{outline:3px solid var(--teal); outline-offset:3px; box-shadow:0 0 0 6px var(--surface)}
+  a{color:var(--teal); font-weight:700}
+  @media (prefers-color-scheme: dark){ a{color:#63d2d1} }
+  .skip-link{
+    position:fixed; left:14px; top:10px; z-index:400;
+    transform:translateY(-180%); background:var(--sun); color:var(--on-color);
+    border:3px solid var(--on-color); border-radius:999px; padding:10px 16px;
+    font-weight:800; text-decoration:none;
+  }
+  .skip-link:focus{transform:translateY(0)}
+
+  /* 顶部导航栏 */
+  .site-header{
+    position:sticky; top:0; z-index:90; background:var(--bg);
+    border-bottom:3px solid var(--border);
+  }
+  .header-inner{
+    max-width:1120px; margin:0 auto; padding:10px 18px; min-height:68px;
+    display:flex; align-items:center; gap:14px; flex-wrap:nowrap;
+  }
+  .brand{
+    display:inline-flex; align-items:center; gap:10px; text-decoration:none;
+    color:var(--ink); flex:0 0 auto; min-height:44px;
+  }
+  .brand-mark{
+    width:42px; height:42px; flex:0 0 42px; border-radius:50%;
+    border:3px solid var(--on-color); background:var(--sun);
+    box-shadow:var(--shadow-sm); display:grid; place-items:center;
+  }
+  .brand-name{font-family:var(--fd-zh); font-size:23px; line-height:1.1; white-space:nowrap}
+  html[data-lang="en"] .brand-name{font-family:var(--fd-en); font-size:20px}
+  .desktop-nav{display:flex; align-items:center; gap:4px; margin-left:8px}
+  .nav-link{
+    display:inline-flex; align-items:center; min-height:44px; padding:8px 13px;
+    border:2.5px solid transparent; border-radius:999px; text-decoration:none;
+    color:var(--ink); font-weight:800; font-size:15px; white-space:nowrap;
+  }
+  .nav-link:hover{background:var(--surface); border-color:var(--border)}
+  .nav-link[aria-current="page"]{
+    background:var(--coral); color:var(--on-color); border-color:var(--on-color);
+    box-shadow:2px 2px 0 rgba(29,26,22,.8);
+  }
+  .header-tools{margin-left:auto; display:flex; align-items:center; gap:8px; flex:0 0 auto}
+  .lang-toggle{
+    display:inline-flex; padding:2px; border:2.5px solid var(--border);
+    border-radius:999px; background:var(--surface);
+  }
+  .lang-toggle button{
+    font:inherit; font-weight:800; font-size:13px; cursor:pointer;
+    min-height:44px; min-width:44px; padding:6px 12px; border:0;
+    border-radius:999px; background:transparent; color:var(--ink);
+  }
+  .lang-toggle button[aria-pressed="true"]{
+    background:var(--sun); color:var(--on-color);
+  }
+  .menu-toggle{
+    display:none; align-items:center; justify-content:center;
+    min-width:44px; min-height:44px; padding:0 10px;
+    border:2.5px solid var(--border); border-radius:999px;
+    background:var(--surface); color:var(--ink); font-weight:800; cursor:pointer;
+  }
+  .mobile-drawer{
+    border-top:2.5px solid var(--border); background:var(--surface);
+    padding:12px 18px 16px; display:grid; gap:8px;
+  }
+  .mobile-drawer a{
+    display:flex; align-items:center; min-height:44px; padding:8px 14px;
+    border:2.5px solid var(--border); border-radius:12px; text-decoration:none;
+    color:var(--ink); font-weight:800; background:var(--bg);
+  }
+  .mobile-drawer a[aria-current="page"]{background:var(--coral); color:var(--on-color); border-color:var(--on-color)}
+
+  .wrap{max-width:1040px; margin:0 auto; padding:28px 18px 64px}
+  .hero-box{
+    background:var(--surface); border:3px solid var(--border); border-radius:20px;
+    box-shadow:var(--shadow); padding:24px 24px 22px;
+  }
+  .kicker{
+    display:inline-block; background:var(--sun); color:var(--on-color);
+    font-weight:800; font-size:12.5px; padding:2px 12px;
+    border:2.5px solid var(--on-color); border-radius:999px;
+    font-family:var(--fd-zh);
+  }
+  html[data-lang="en"] .kicker{font-family:var(--fd-en)}
+  h1{margin:12px 0 8px; font-size:clamp(28px,5vw,42px); line-height:1.2; font-family:var(--fd-zh)}
+  html[data-lang="en"] h1{font-family:var(--fd-en)}
+  .lede{margin:0; color:var(--muted); max-width:740px; font-size:16px}
+
+  .zig{
+    height:16px; margin:34px 0 18px;
+    background:
+      linear-gradient(135deg,var(--zig,#ff5a4e) 25%,transparent 25%) -8px 0/16px 16px,
+      linear-gradient(225deg,var(--zig,#ff5a4e) 25%,transparent 25%) -8px 0/16px 16px;
+  }
+  .zig.teal{--zig:#0e9594} .zig.sun{--zig:#ffc531}
+
+  section{margin-top:20px; scroll-margin-top:84px}
+  h2{
+    font-size:clamp(22px,4vw,30px); margin:6px 0 6px; display:inline-block;
+    font-family:var(--fd-zh);
+    text-decoration:underline wavy var(--sun) 4px; text-underline-offset:7px;
+  }
+  html[data-lang="en"] h2{font-family:var(--fd-en)}
+  .sec-note{color:var(--muted); margin:4px 0 16px; max-width:760px; font-family:var(--fb-zh); font-size:16.5px}
+  html[data-lang="en"] .sec-note{font-family:var(--fb-en)}
+
+  .tag{
+    display:inline-block; font-size:12px; font-weight:800; padding:2px 10px;
+    border:2px solid var(--on-color); border-radius:999px;
+    background:var(--teal); color:#fff; margin-right:6px; margin-bottom:8px;
+    font-family:var(--fd-zh);
+  }
+  html[data-lang="en"] .tag{font-family:var(--fd-en)}
+  .tag.coral{background:var(--coral); color:var(--on-color)}
+  .tag.sun{background:var(--sun); color:var(--on-color)}
+  .tag.pink{background:var(--pink); color:var(--on-color)}
+  .tag.muted{background:var(--bg); color:var(--ink); border-color:var(--border)}
+
+  .card{
+    background:var(--surface); border:3px solid var(--border); border-radius:18px;
+    box-shadow:var(--shadow); padding:20px 20px 18px;
+  }
+  .pub-grid{display:grid; gap:16px}
+  .pub h3{margin:0 0 8px; font-size:20px; line-height:1.35; font-family:var(--fd-zh)}
+  html[data-lang="en"] .pub h3{font-family:var(--fd-en)}
+  .pub .summary{margin:0; color:var(--muted); font-family:var(--fb-zh); font-size:16px; line-height:1.8}
+  html[data-lang="en"] .pub .summary{font-family:var(--fb-en)}
+  .meta-line{font-size:13px; color:var(--muted); margin:6px 0 10px}
+  .notice-box{
+    border:2.5px dashed var(--border); border-radius:14px; padding:12px 14px;
+    background:var(--bg); color:var(--ink); font-size:14px; margin:0 0 16px;
+  }
+
+  .acts{display:flex; flex-wrap:wrap; gap:10px; margin-top:14px}
+  .acts button,.pill{
+    display:inline-flex; align-items:center; justify-content:center;
+    min-height:44px; font:inherit; font-size:14px; font-weight:800;
+    padding:7px 16px; border-radius:999px; text-decoration:none;
+    border:2.5px solid var(--border); cursor:pointer;
+    background:var(--surface); color:var(--ink);
+  }
+  .acts .b-detail,.pill.primary{
+    background:var(--sun); color:var(--on-color); border-color:var(--on-color);
+    box-shadow:var(--shadow-sm);
+  }
+  .pill.coral{
+    background:var(--coral); color:var(--on-color); border-color:var(--on-color);
+    box-shadow:var(--shadow-sm);
+  }
+
+  /* 弹窗（迁移自原站） */
+  .modal{
+    background:var(--surface); color:var(--ink); border:3px solid var(--border);
+    border-radius:18px; box-shadow:8px 8px 0 var(--border);
+    width:min(760px, calc(100% - 28px)); max-height:calc(100% - 32px); padding:22px;
+    overflow-wrap:anywhere; overscroll-behavior:contain;
+  }
+  .modal::backdrop{background:rgba(20,16,8,.58)}
+  .detail-head{display:flex; align-items:start; justify-content:space-between; gap:12px; margin-bottom:8px}
+  .detail-head h3{margin:0; font-size:21px; line-height:1.35}
+  .detail-head button{flex-shrink:0}
+  .summary-article .lz{font-family:var(--fb-zh)}
+  .summary-article .le{font-family:var(--fb-en)}
+  .summary-article .lz p,.summary-article .lz li,.summary-article .le p,.summary-article .le li{font-size:17.5px; line-height:1.85}
+  .summary-article h4{margin:16px 0 6px; font-size:16.5px; font-family:var(--fd-zh)}
+  .summary-article .le h4{font-family:var(--fd-en)}
+  .summary-article ul{margin:6px 0; padding-left:20px}
+  .summary-article li{margin:5px 0}
+  .summary-article .src{margin-top:16px; font-size:14.5px; font-family:var(--fu-zh)}
+  .summary-article .le .src{font-family:var(--fu-en)}
+
+  footer{
+    margin-top:48px; border-top:3px solid var(--border); padding-top:18px;
+    color:var(--muted); font-size:14px; display:flex; flex-wrap:wrap;
+    justify-content:space-between; gap:12px;
+  }
+  .foot-links{display:flex; flex-wrap:wrap; gap:14px}
+
+  @media (max-width:820px){
+    .desktop-nav{display:none}
+    .menu-toggle{display:inline-flex}
+  }
+  @media (max-width:520px){
+    .header-inner{padding:8px 10px; gap:6px}
+    .brand{gap:6px; min-width:0; flex:1 1 auto}
+    .brand-mark{width:34px; height:34px; flex-basis:34px}
+    .brand-name{font-size:18px}
+    html[data-lang="en"] .brand-name{font-size:15px; white-space:normal; line-height:1.1}
+    .header-tools{gap:6px}
+    .lang-toggle button{min-width:44px; min-height:44px; padding:6px 8px}
+    .menu-toggle{padding:0 9px}
+    .wrap{padding:18px 12px 48px}
+    .card,.hero-box{padding:16px 14px}
+  }
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto}
+    *,*::before,*::after{animation:none!important; transition:none!important}
+  }
+
+  .summary-article .detail-head h1{margin:0; font-size:clamp(23px,3.6vw,32px); line-height:1.35; font-family:var(--fd-zh)}
+  html[data-lang="en"] .summary-article .detail-head h1{font-family:var(--fd-en)}
+  .summary-article{overflow-wrap:anywhere}
+  .back-row{margin:0 0 16px}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main"><span class="lz">跳到正文</span><span class="le">Skip to content</span></a>
+
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="../../"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 64 64" width="28" height="28"><circle cx="32" cy="32" r="20" fill="#fffdf7" stroke="#1d1a16" stroke-width="5"/><circle cx="32" cy="32" r="8" fill="#ff5a4e" stroke="#1d1a16" stroke-width="4"/></svg></span><span class="brand-name"><span class="lz">每日观察</span><span class="le">Daily Observation</span></span></a>
+    <nav class="desktop-nav" aria-label="主导航">
+      <a class="nav-link" href="../../"><span class="lz">首页</span><span class="le">Home</span></a>
+      <a class="nav-link" href="../../tips/"><span class="lz">技巧</span><span class="le">Tips</span></a>
+      <a class="nav-link" href="../../long/" aria-current="page"><span class="lz">长文</span><span class="le">Long reads</span></a>
+    </nav>
+    <div class="header-tools"><div class="lang-toggle" role="group" aria-label="Language / 语言"><button type="button" id="btn-zh" aria-pressed="true">中文</button><button type="button" id="btn-en" aria-pressed="false">EN</button></div>
+    <button type="button" class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="mobileDrawer"><span class="lz">菜单</span><span class="le">Menu</span></button></div>
+  </div>
+  <nav class="mobile-drawer" id="mobileDrawer" hidden aria-label="移动端导航">
+      <a href="../../"><span class="lz">首页</span><span class="le">Home</span></a>
+      <a href="../../tips/"><span class="lz">技巧</span><span class="le">Tips</span></a>
+      <a href="../../long/" aria-current="page"><span class="lz">长文</span><span class="le">Long reads</span></a>
+  </nav>
+</header>
+
+<main id="main" class="wrap">
+  <p class="back-row"><a class="pill" href="../"><span class="lz">← 回以前写的摘要</span><span class="le">← Back to the older summaries</span></a></p>
+  <article class="card pub summary-article">
+<div class="lz"><div class="detail-head">
+        <h1>一条「普通人学 AI」的路径：方法三步，卡点却在梯子和账单上</h1>
+      </div>
+      <span class="tag">以前的摘要</span>
+      <p><strong>一句话摘要：</strong>17 分钟里他主要不是演示功能，而是给一套三段式口径——方向自己定、状态让 AI 问出来、资料交给工具去搜，收工前把产物存进本地笔记；门槛被他放在安装与网络环境上（自称「80% 卡在网络环境」），评论区则改写得具体：卡在梯子、境外支付和 token 账单。</p>
+      <h4>大纲要点</h4>
+      <ul>
+        <li><strong>开场先处理「我不配学」</strong>：起心动念是「AI 就是给普通人用的」；门槛只有三档——会打字、会装软件、能说清想要什么。</li>
+        <li><strong>工具链</strong>：国产桌面端（WorkBuddy、豆包桌面、GLM 等）当入口，Hermes 当壳，国外模型推荐 Grok Bot（口播转写拼法不一，实际产品名未核实）；装 Hermes 要连 GitHub，「80% 的地方卡在网络环境」。</li>
+        <li><strong>可照抄的提示词与日程</strong>：以「转新媒体运营岗」为例，让 AI 扒 100 家岗位要求、以简历和作品集为交付；摸底固定「五轮、每轮四问」，每段讲完出 20–30 分钟小测；第 10 天问「离岗位还有多远」，再做音频模拟面试。</li>
+        <li><strong>「测状态」最不能省</strong>：定方向是「不定方向就没有判断指标」；测状态靠 AI 提问出题、一题一问。片中「笨蛋教程」「下等人」等用词已在评论区引发争议（有评论明确接受「笨蛋」、反对「下等人」），本稿不当结论。</li>
+        <li><strong>找资料要落进本地笔记</strong>：资料交给后台工具搜；他「最建议、没有之一」的是 Obsidian，看重本地存储与可接 MCP；每天关机前让 AI 把所学、错题、明日计划写进笔记，换模型也能接着教。</li>
+        <li><strong>自驱力「邪招」</strong>：押金、公开承诺、删文件，乃至拿私人照片和账号抵押、让另一个 AI 改密码——视频未谈风险。编辑注：不建议照做。</li>
+        <li><strong>大冰的例子</strong>：据 UP 主转述（他自己也说「不知道是不是真的」），一位朋友从 2011 年的旧苹果笔记本起步，两个晚上后能用多智能体分工、用 Suno 做歌；但 UP 主随即限定这位朋友「并不是普通人」——编辑观察：全片没有失败样本，这个张力片中没再展开。</li>
+      </ul>
+      <h4>给读者的想法与建议</h4>
+      <ul>
+        <li><strong>先写清要交的东西，再打开工具。</strong>全片演示都从可验收的产出出发——简历、作品集、「离岗位还有多远」；目标落成交付物，指标才存在。</li>
+        <li><strong>「测状态」做成硬流程，但别信自评。</strong>五轮提问、每轮四问、逐题出题；AISA 近 3,400 人实操测评平均仅 46/100，75% 的人高估自己。</li>
+        <li><strong>先算「入场费」，再选路线。</strong>评论区的高赞共识是门槛在稳定网络环境；观众所称的 Grok Bot（名称未核实）30 美元/月且需境外支付，有人卡在密钥与境外支付，也有人不充钱、充 10 元就跑通了学习计划——先试跑再付费。</li>
+        <li><strong>「下等人」「笨蛋」是修辞，不是判定。</strong>高赞长评以一位没见过笔记本的送货小哥为例：不是笨，是环境没给过机会。编辑判断：这是激将话术，不解释学习能力。</li>
+        <li><strong>积累放在能带走的地方。</strong>每天关机前把所学、错题、明日计划写进本地笔记；工具会换，笔记不会。</li>
+        <li><strong>预算按订阅制算。</strong>有观众两天用掉 40% 额度；片中的「抵押照片和账号」式自律手段风险远大于收益，不要照做。</li>
+        <li><strong>把「学不会」拆成「没环境」和「没方法」。</strong>普华永道调研显示，中国内地员工中传统型员工占比仍在四成以上，且面临技能与认知双重落差；韩国经济人协会对 200 家营收千强企业的调查中，68% 认为新人只需基础实务级，而 55% 求职者认为须达高阶——企业要的没那么高，先补环境与方法。</li>
+      </ul>
+      <p class="src">原文：B 站视频《普通人学会AI的完整路径：定方向、测状态、找资料》（UP 主「像素范」，2026-10-23）<br><a href="https://www.bilibili.com/video/BV1SxnW6NEgp/" target="_blank" rel="noopener">https://www.bilibili.com/video/BV1SxnW6NEgp/</a></p>
+    </div><div class="le"><div class="detail-head">
+<h1>A Path for “Ordinary People Learning AI”: Three Method Steps — but the Sticking Points Are the Ladder and the Bill</h1>
+</div>
+<span class="tag">Summary · Order #3</span>
+<p><strong>One-line summary:</strong> In 17 minutes he is not mainly demonstrating features; he offers a three-part formula — set the direction yourself, let the AI draw out your current state by questioning, and hand the material-hunting to tools, saving the output into local notes before wrapping up. He puts the threshold at installation and the network environment (claiming “80% get stuck on the network environment”), while the comments section rewrites that more concretely: people get stuck on the ladder (梯子 — a tool for getting over the firewall), on overseas payment, and on token bills.</p>
+<h4>Key points</h4>
+<ul>
+<li><strong>The opening deals with “I don’t deserve to learn”</strong>: the starting impulse is “AI is made for ordinary people to use”; the threshold has only three rungs — being able to type, being able to install software, and being able to say clearly what you want.</li>
+<li><strong>The tool chain</strong>: domestic desktop apps (WorkBuddy, Doubao Desktop, GLM and the like) as the entry point, Hermes as the shell, and Grok Bot recommended among foreign models (the name is spelled inconsistently in the spoken transcript, and the actual product name has not been verified); installing Hermes requires connecting to GitHub, and “80% of places get stuck on the network environment.”</li>
+<li><strong>Prompts and a schedule you can copy</strong>: taking “switching to a new-media operations job” as the example — have the AI scrape the requirements of 100 job postings, with a résumé and portfolio as the deliverables; the level-check is fixed at “five rounds, four questions per round,” with a 20–30 minute quiz after each segment; on day 10, ask “how far am I from the job,” then do an audio mock interview.</li>
+<li><strong>“Testing your state” is the step that can’t be skipped</strong>: setting a direction is “without a direction there are no criteria for judgement”; testing your state relies on the AI asking questions and setting problems, one question at a time. Wording in the video such as “笨蛋教程” (“tutorial for idiots”) and “下等人” (“lower-class people”) has already sparked controversy in the comments (some commenters explicitly accept “idiot” but object to “lower-class people”); this summary draws no conclusion from them.</li>
+<li><strong>Materials must land in local notes</strong>: hand the searching to background tools; what he “most recommends, without rival” is Obsidian, valued for local storage and the ability to connect over MCP (Model Context Protocol — a standard way for AI tools to plug into other software); every day before shutting down, have the AI write what you learned, your mistakes and tomorrow’s plan into the notes, so that even if you change models it can keep teaching from where you left off.</li>
+<li><strong>“Dirty tricks” for self-drive</strong>: deposits, public pledges, deleting files, even putting private photos and accounts up as collateral and letting another AI change the password — the video does not discuss the risks. Editor’s note: not recommended.</li>
+<li><strong>The example of Da Bing</strong>: as retold by the creator (who himself says “I don’t know if it’s true”), a friend started from a 2011-era old Apple laptop and, after two evenings, could use multi-agent division of labour and make songs with Suno; but the creator immediately qualifies that this friend “is not an ordinary person” — editor’s observation: the whole video has no failure sample, and this tension is not developed further in it.</li>
+</ul>
+<h4>Ideas and suggestions for readers</h4>
+<ul>
+<li><strong>Write down clearly what you have to deliver before opening any tool.</strong> Every demonstration in the video starts from a checkable output — a résumé, a portfolio, “how far am I from the job”; once the goal becomes a deliverable, criteria exist.</li>
+<li><strong>Make “testing your state” a hard step in the process, but don’t trust self-assessment.</strong> Five rounds of questions, four per round, problems set one by one; in AISA’s hands-on assessment of nearly 3,400 people, the average score was only 46/100, and 75% of people overrated themselves.</li>
+<li><strong>Work out the “entry fee” before choosing a route.</strong> The highly-liked consensus in the comments is that the threshold is a stable network environment; the Grok Bot viewers mention (name unverified) costs US$30/month and needs overseas payment; some people get stuck on API keys and overseas payment, while others got a study plan running without paying anything, or on ¥10 — test-run first, pay later.</li>
+<li><strong>“Lower-class people” and “idiot” are rhetoric, not verdicts.</strong> A highly-liked long comment gives the example of a delivery rider who had never seen a laptop: not stupid — his environment never gave him the chance. Editorial judgement: this is goading rhetoric; it explains nothing about learning ability.</li>
+<li><strong>Keep your accumulation somewhere you can take with you.</strong> Every day before shutting down, write what you learned, your mistakes and tomorrow’s plan into local notes; tools change, notes don’t.</li>
+<li><strong>Budget on a subscription basis.</strong> One viewer used up 40% of a quota in two days; self-discipline devices of the “photos and accounts as collateral” kind carry risks far outweighing the benefits — don’t copy them.</li>
+<li><strong>Split “I can’t learn it” into “no environment” and “no method.”</strong> PwC research shows that traditional employees still make up over 40% of mainland China’s workforce and face a double gap in skills and awareness; in a survey by the Korea Economic Association of 200 companies among the top thousand by revenue, 68% thought new hires only needed basic, practical-level skills, while 55% of jobseekers thought they needed to reach an advanced level — employers ask for less than people think; fix the environment and the method first.</li>
+</ul>
+<p class="src">Original: Bilibili video 《普通人学会AI的完整路径：定方向、测状态、找资料》 (“The complete path for ordinary people to learn AI: set a direction, test your state, find materials”) (creator “像素范”, 2026-10-23)<br><a href="https://www.bilibili.com/video/BV1SxnW6NEgp/" target="_blank" rel="noopener">https://www.bilibili.com/video/BV1SxnW6NEgp/</a></p>
+</div>
+  </article>
+  <p class="back-row" style="margin-top:16px"><a class="pill" href="../"><span class="lz">← 回以前写的摘要</span><span class="le">← Back to the older summaries</span></a></p>
+
+  <footer><div><span class="lz"><strong>每日观察 · Daily Observation</strong> — 马上能试的 AI 技巧，和慢慢看的长文</span><span class="le"><strong>Daily Observation · 每日观察</strong> — AI tips you can try, and long reads for later</span></div>
+<div class="foot-links"><a href="../../"><span class="lz">首页</span><span class="le">Home</span></a><a href="../../tips/"><span class="lz">技巧</span><span class="le">Tips</span></a><a href="../../long/"><span class="lz">长文</span><span class="le">Long reads</span></a><a href="../../#pool"><span class="lz">点单台</span><span class="le">Order desk</span></a></div></footer>
+</main>
+
+<script>(function(){
+  "use strict";
+  var KEY = "qdaily-lang";
+  var TITLES = {"zh": "一条「普通人学 AI」的路径：方法三步，卡点却在梯子和账单上｜每日观察", "en": "A Path for “Ordinary People Learning AI”: Three Method Steps — but the Sticking Points Are the Ladder and the Bill | Daily Observation"};
+  function setLang(l, persist){
+    document.documentElement.setAttribute("data-lang", l);
+    document.documentElement.setAttribute("lang", l === "en" ? "en" : "zh-CN");
+    if (persist !== false) {
+      try { localStorage.setItem(KEY, l); } catch (e) {}
+    }
+    var bz = document.getElementById("btn-zh"), be = document.getElementById("btn-en");
+    if (bz) bz.setAttribute("aria-pressed", l === "zh" ? "true" : "false");
+    if (be) be.setAttribute("aria-pressed", l === "en" ? "true" : "false");
+    document.title = TITLES[l];
+    document.dispatchEvent(new CustomEvent("qdaily-lang", { detail: l }));
+  }
+  var params = new URLSearchParams(window.location.search);
+  var qLang = params.get("lang");
+  var saved = "zh";
+  if (qLang === "zh" || qLang === "en") {
+    saved = qLang;
+  } else {
+    try { saved = localStorage.getItem(KEY) || "zh"; } catch (e) {}
+  }
+  if (saved !== "en") saved = "zh";
+  var bz = document.getElementById("btn-zh"), be = document.getElementById("btn-en");
+  if (bz) bz.addEventListener("click", function(){ setLang("zh", true); });
+  if (be) be.addEventListener("click", function(){ setLang("en", true); });
+  setLang(saved, false);
+
+  /* Mobile menu drawer */
+  var menuBtn = document.getElementById("menuToggle");
+  var drawer = document.getElementById("mobileDrawer");
+  if (menuBtn && drawer) {
+    menuBtn.addEventListener("click", function(){
+      var open = menuBtn.getAttribute("aria-expanded") === "true";
+      menuBtn.setAttribute("aria-expanded", open ? "false" : "true");
+      drawer.hidden = open;
+    });
+    document.addEventListener("keydown", function(e){
+      if (e.key === "Escape" && !drawer.hidden) {
+        drawer.hidden = true;
+        menuBtn.setAttribute("aria-expanded", "false");
+        menuBtn.focus();
+      }
+    });
+  }
+
+})();</script>
+</body>
+</html>

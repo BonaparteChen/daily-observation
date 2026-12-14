@@ -39,9 +39,6 @@ text-underline-offset:6px}
 p{margin:10px 0}
 ul{margin:8px 0; padding-left:22px}
 li{margin:6px 0; overflow-wrap:anywhere; word-break:break-word}
-figure.plan{background:var(--surface); border:3px solid var(--border); border-radius:18px;
-box-shadow:var(--shadow); padding:20px 22px; margin:24px 0}
-figure.plan figcaption{color:var(--muted); font-size:14px; margin-top:8px}
 .src-list{font-size:14.5px}
 .src-list li{margin:8px 0; overflow-wrap:anywhere}
 .note{color:var(--muted); font-size:14px}
@@ -118,20 +115,8 @@ html[data-lang="en"] .lang-toggle button{font-family:var(--fd-en)}
 
 <p class="lede">Lean 与 Mathlib 社区认证了黎曼猜想的形式化陈述和证明，但公开材料还没有显示有人读懂了完整论证，克雷数学研究所也仍把这个问题列为未解决。[S4][S10][S15]</p>
 
-<figure class="plan">
-<strong>主图方案</strong>：一张横版三栏图，三栏分别写「机器复核」「人类解读」「奖项审议」；各栏列出可核查的状态，不用进度条或箭头暗示必然走向。
-<figcaption><strong>图注</strong>：多套机器检验已经通过，完整论证仍待解读，千禧年奖另有审议门槛。示意图，非现场、非实拍。<br>
-<strong>Alt</strong>：三栏分别标注机器复核已有通过记录、人类尚无完整解读、克雷仍列未解决。<br>
-<strong>权利与来源</strong>：《每日观察》编辑部拟原创绘制，信息依据 [S4][S5][S10][S15]；不使用第三方图片、网页截图或机构标识。</figcaption>
-</figure>
-
 </div><div class="le"><a class="back" href="../../long/">← Back to long reads</a><br><span class="tag">Deep Thinking · Order #8</span><h1>A Lean Proof of the Riemann Hypothesis Has Passed Multiple Machine Checks; Mathematicians Are Still Taking It Apart</h1><p class="meta">Original source: Scientific American / Clara Moskowitz, first version 2026-11-20, updated 2026-11-21 16:45 UTC [S1]<br><a href="https://www.scientificamerican.com/article/the-ai-riemann-hypothesis-proof-is-almost-certainly-true-independent-mathematicians-attest/" target="_blank" rel="noopener">https://www.scientificamerican.com/article/the-ai-riemann-hypothesis-proof-is-almost-certainly-true-independent-mathematicians-attest/</a> · Article completed 2026-11-22</p><p>The Lean and Mathlib communities have certified the formal statement and proof of the Riemann hypothesis, but the public record does not yet show that anyone has understood the complete argument, and the Clay Mathematics Institute still lists the problem as unsolved. [S4][S10][S15]</p>
-<figure class="plan">
-<strong>Main image plan</strong>: one wide, three-column diagram, the columns headed “machine checking,” “human interpretation” and “prize adjudication”; each column lists checkable statuses, with no progress bars or arrows implying an inevitable direction.
-<figcaption><strong>Caption</strong>: Multiple machine checks have passed; the complete argument still awaits interpretation, and the Millennium Prize has its own adjudication threshold. Diagram; not on-site, not a photograph.<br>
-<strong>Alt</strong>: The three columns record, respectively, that machine checking already has passing records, that there is as yet no complete human interpretation, and that Clay still lists the problem as unsolved.<br>
-<strong>Rights and sources</strong>: To be drawn in-house by the Daily Observation editorial team; information based on [S4][S5][S10][S15]; no third-party images, website screenshots or institutional logos are used.</figcaption>
-</figure></div><div class="lz"><h2>四页说明之外，公开的是一套代码</h2>
+</div><div class="lz"><h2>四页说明之外，公开的是一套代码</h2>
 <p>11 月 20 日，数论研究者、Anthropic 员工 Levent Alpöge 在个人网站放出四页说明和十四个分卷的 Lean 源码。他说自己与 Claude 合作，找到了黎曼猜想的一条证明路线；四页里写了方向、分工和一份研发时间线，却没有把推导写成论文。本轮材料未见该证明的 arXiv 预印本或期刊论文，也没有传统同行评审完成的记录。任何人可以下载的是形式化代码，不是供数学家从头读到尾的手稿。[S3][S5][S8]</p>
 <p>经典的黎曼猜想说，黎曼 ζ 函数的非平凡零点都落在复平面上实部为二分之一的直线上。它之所以与素数有关，是因为这些零点关系到实际的素数个数会偏离平均分布所给估计多少。提交受检的五个主定理中，前两个是经典猜想及其等价表述，另三个针对狄利克雷 L 函数：覆盖所有模和所有狄利克雷特征，但不包括 Dedekind ζ 函数、Hecke L 函数和一般自守 L 函数。少了这句限定，「广义」很容易被误读成适用于所有 L 函数。[S5][S14]</p>
 <p>代码规模有两种数法。社区对归档里全部 <code>.lean</code> 文件的统计是 17,374,215 行，共 175,187 个文件；James Shore 沿五个主定理的证明依赖往回查，数到 10,737,728 行位于实际引用的声明内。前者是收到的源码体量，后者是受检结论用到的声明所在的源码行数；后者也不等于有这么多行原创数学，更不是人类读懂证明所需的最短篇幅。[S14]</p>

@@ -48,25 +48,6 @@
   }
   .skip-link:focus{transform:translateY(0)}
 
-  /* 预览横幅（仅 ?preview=1 显示） */
-  .preview-bar{
-    background:var(--ink); color:var(--bg); border-bottom:3px solid var(--coral);
-    padding:8px 16px; font-size:13px;
-  }
-  .preview-inner{
-    max-width:1160px; margin:0 auto; display:flex; flex-wrap:wrap;
-    align-items:center; justify-content:space-between; gap:8px 14px;
-  }
-  .preview-label{font-weight:800; display:inline-flex; align-items:center; gap:8px}
-  .preview-dot{width:10px; height:10px; border-radius:50%; background:var(--coral); display:inline-block; flex:0 0 auto}
-  .preview-links{display:flex; flex-wrap:wrap; gap:6px}
-  .preview-links a{
-    display:inline-flex; align-items:center; min-height:34px; padding:4px 10px;
-    border:1.5px solid currentColor; border-radius:999px; text-decoration:none;
-    color:inherit; font-size:12px; font-weight:700;
-  }
-  .preview-links a[aria-current="true"]{background:var(--sun); color:var(--on-color); border-color:var(--sun)}
-
   /* 页眉与导航 */
   .site-header{
     position:sticky; top:0; z-index:90; background:var(--bg);
@@ -187,7 +168,7 @@
     box-shadow:var(--shadow-sm);
   }
 
-  /* ① 每周深度头条跑马灯 */
+  /* ① 首页长文 Banner（最新 3–5 条轮动） */
   .headline-shell{
     background:var(--sun); color:var(--on-color);
     border:3px solid var(--on-color); border-radius:24px;
@@ -211,7 +192,7 @@
   .hl-track{display:flex; transition:transform .5s cubic-bezier(.22,.8,.22,1)}
   .hl-slide{
     flex:0 0 100%; width:100%; padding:26px 24px 24px;
-    display:grid; grid-template-columns:1.45fr .75fr; gap:24px; align-items:center;
+    display:grid; grid-template-columns:minmax(0,1fr); gap:24px; align-items:center;
   }
   .hl-slide h1,.hl-slide .hl-title{
     margin:8px 0 12px; font-size:clamp(24px,4vw,38px); line-height:1.25;
@@ -384,6 +365,9 @@
     background:var(--sun); color:var(--on-color); margin-right:6px;
   }
   .pool-note{color:var(--muted); font-size:14px; margin:12px 0 0}
+  .order-detail-link{margin-left:8px; font-size:13px; white-space:nowrap}
+  .feed-state-card{margin-top:12px; text-align:left}
+  .desk-rules{margin:14px 0 4px; padding-left:20px; display:grid; gap:6px; font-size:15px; max-width:760px}
 
   /* 弹窗（#feedDialog / #codeModal） */
   .modal{
