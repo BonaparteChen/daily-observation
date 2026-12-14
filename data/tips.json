@@ -1,0 +1,318 @@
+{
+  "schema_version": "1.0",
+  "items": [
+    {
+      "id": "t01",
+      "code": "T01",
+      "status": "trial",
+      "bilingual_ready": false,
+      "title": {
+        "zh": "别让 AI 小修小补了，吓它一跳：我要 100 倍！"
+      },
+      "card_summary": {
+        "zh": "你跟 AI 说「帮我优化一下」，它只会在你的老办法上贴创可贴。你把要求一下抬到够不到的高度，它才会被逼着想：是不是这整套做法都该换了？"
+      },
+      "scope_hint": null,
+      "source": {
+        "author": "hi超纯",
+        "original_title": "如何让AI帮你实现100倍的野心？100x-ambition 设计思路",
+        "date": "2026-12-09",
+        "url": "https://www.bilibili.com/video/BV18LCazvE6i/",
+        "origin_tag": "editorial_adapted",
+        "verify_status": "unverified",
+        "footnote": {
+          "zh": "依据播放器完整中文 AI 字幕轨与画面关键文字提炼"
+        }
+      },
+      "tldr": {
+        "zh": "你跟 AI 说「帮我优化一下」，它只会在你的老办法上贴创可贴。你把要求一下抬到够不到的高度，它才会被逼着想：是不是这整套做法都该换了？100 倍不是保证你真快 100 倍，它是用来把 AI 从老路上拽出来的。"
+      },
+      "summary": {
+        "zh": [
+          {
+            "text": "视频里的 hi超纯真这么干过，还翻过车。他让 AI 把自己的 App 做快 100 倍，AI 倒是很卖力——顺手把数据库改了，页面也给简化了。速度也许快了，东西不能用了。"
+          },
+          {
+            "text": "所以他把这招补完整了。一共就几件事，拿你每周憋周报打比方，一下就懂："
+          },
+          {
+            "text": "先说好什么打死不能动。他的 App 里，用户的数据和熟悉的界面不能碰，里面的做法随便重来。换到周报上，就是：事实和数字不能编，老板要看的那几栏不能少，剩下的你爱怎么折腾怎么折腾。这事只有你自己清楚，别让 AI 猜。",
+            "ts": "〔01:35〕"
+          },
+          {
+            "text": "然后把要求抬高，抬到小修小补够不到。比如别说「周报写快一点」，说「以后周五我一句话都不用想」。这时候 AI 就不能只帮你润色了，它得回头想：是不是平时随手记的方式就该换？",
+            "ts": "〔00:47、03:10〕"
+          },
+          {
+            "text": "要求要是太虚，就先翻译成人话。「写得高级一点」AI 没法干；「老板扫一眼就知道这周最重要的一件事」，它就知道往哪使劲了。",
+            "ts": "〔02:26〕"
+          },
+          {
+            "text": "最后留好退路。原版别动，在副本上试。试出来哪怕只有一两个好点子，捡回来用就行，不用整套照单全收。",
+            "ts": "〔04:13〕"
+          }
+        ]
+      },
+      "scenarios": {
+        "zh": [
+          "有件活你每周都做、每周都烦，改了好几轮还是老样子——就是它了。周报、整理一堆资料、排一份总排不顺的计划，都可以这么吓 AI 一跳。",
+          "查个事实、改句话就不用了，直接问更快。必须按规定一步步办的事也别用，这招是留给「老办法我已经修腻了」的时候。"
+        ]
+      },
+      "try_now": {
+        "prompt_mode": "multi_round",
+        "intro": {
+          "zh": "挑一件你最近真要做、又一直不太顺的小事，把材料复制一份（原件放着别动），打开你常用的 AI，先发这段："
+        },
+        "steps": {
+          "zh": []
+        },
+        "rounds": [
+          {
+            "round": 1,
+            "title": {
+              "zh": "先让它猜一版，别急着动手"
+            },
+            "bridge": {
+              "zh": "把方括号换成你的真实小事和材料，先发第 1 轮，等它说完停下来。"
+            },
+            "prompt": {
+              "zh": "我有件事一直做得不顺：[什么事，把现在的材料也贴进来]\n最烦的是：[哪里耗时、哪里总返工]\n\n先别动手。你先猜一版给我看：\n什么打死不能动？哪些老步骤其实可以扔掉？\n如果把要求抬到夸张的程度——比如以后几乎不用我操心——那真正要变的到底是什么？\n做完以后，我怎么看得出它真的变好了？\n说完停下来，我改完你再做。"
+            },
+            "vars": {
+              "zh": [
+                "[什么事，把现在的材料也贴进来]",
+                "[哪里耗时、哪里总返工]"
+              ]
+            }
+          },
+          {
+            "round": 2,
+            "title": {
+              "zh": "改完猜错的地方，让它在副本上重做"
+            },
+            "bridge": {
+              "zh": "它回完，你把猜错的地方改两句，再发这段："
+            },
+            "prompt": {
+              "zh": "就按刚说好的来，在副本上完整做一版新的。\n别在老办法上贴创可贴，我要的是换个思路。不能动的东西一个都别碰。\n做完告诉我：新版长什么样、跟以前差在哪、拿我这份真材料试下来怎么样、哪一两个改变最值得我先用起来。\n要删东西、花钱、往外发消息，先问我。"
+            },
+            "vars": {
+              "zh": []
+            }
+          }
+        ],
+        "outro": {
+          "zh": [
+            "做完你会拿到一版新做法。好不好就看三件事：不能动的守住没、是不是真换了思路还是换了个说法、有没有一两个点子你下周就想用。",
+            "要是它又回去小修小补，你就追一句：「先说说，我这套老办法里哪两步其实可以扔掉？」任务太大就先缩小，挑一个小环节试。"
+          ]
+        }
+      }
+    },
+    {
+      "id": "t02",
+      "code": "T02",
+      "status": "trial",
+      "bilingual_ready": false,
+      "title": {
+        "zh": "话说不利索？把 AI 叫过来，让它先采访你"
+      },
+      "card_summary": {
+        "zh": "很多人卡在第一步——总觉得要先把话想完美，才配跟 AI 开口。其实反过来就行：你把没想清的原话发过去，让它先复述、再一个问题一个问题问你。"
+      },
+      "scope_hint": {
+        "zh": "本篇拆其中一招"
+      },
+      "source": {
+        "author": "程序员鱼皮",
+        "original_title": "全网疯传！土豆姐的 7 条顶级 AI 提示词，就这？",
+        "date": "2026-12-10",
+        "url": "https://www.bilibili.com/video/BV1jnCJzkEvD/",
+        "line_note": {
+          "zh": "原视频讲了几招，这篇只拆其中一招"
+        },
+        "origin_tag": "editorial_adapted",
+        "verify_status": "unverified",
+        "footnote": {
+          "zh": "依据播放器完整中文 AI 字幕轨与画面关键文字提炼；本篇只拆「先对齐目标」一招，其余可另拆"
+        }
+      },
+      "tldr": {
+        "zh": "很多人卡在第一步——总觉得要先把话想完美，才配跟 AI 开口。其实反过来就行：你把没想清的原话发过去，让它先复述、再一个问题一个问题问你。事情聊着聊着，自己就清楚了。"
+      },
+      "summary": {
+        "zh": [
+          {
+            "text": "鱼皮在视频里拆了土豆姐的一组习惯，这招最容易马上用。"
+          },
+          {
+            "text": "平常我们是这么用 AI 的：丢一句话，等它交作业，交得不对再骂它笨。问题是，你没说清的地方，它只能自己猜。猜偏了，它做得越完整，你返工越多。",
+            "ts": "〔00:44〕"
+          },
+          {
+            "text": "这招把顺序倒过来。先让 AI 用它自己的话说一遍：你到底想干什么？这一步特别值——它一复述，你马上就知道它听懂了，还是已经想岔了。",
+            "ts": "〔00:55〕"
+          },
+          {
+            "text": "然后让它采访你。怎么拿主意、材料从哪来、做完怎么算好、什么时候该停下来问你——一次只问一个，不许甩一张问卷过来。",
+            "ts": "〔01:13〕"
+          },
+          {
+            "text": "就像带新人：先确认他听懂了，再让他干活。前面多聊五分钟，后面少改五轮。",
+            "ts": "〔01:27〕"
+          }
+        ]
+      },
+      "scenarios": {
+        "zh": [
+          "你想做份方案，脑子里有画面，一打字就说不准；或者材料堆了一堆，说不清最后要交个什么；或者 AI 以前总把这类活做偏，你每次都要大改。就是这些时候。",
+          "查事实、翻译一句话、改错别字，直接问就行。这招留给「做偏了会很烦」的事。"
+        ]
+      },
+      "try_now": {
+        "prompt_mode": "multi_round",
+        "intro": {
+          "zh": "挑一件你今天真要做、但还没完全想清的小事，把原话和手边材料一起发过去。先发这段："
+        },
+        "steps": {
+          "zh": []
+        },
+        "rounds": [
+          {
+            "round": 1,
+            "title": {
+              "zh": "先让它复述目标，再一次一问采访你"
+            },
+            "bridge": {
+              "zh": "把没整理的原话和手边材料填进方括号，先发第 1 轮，等它复述并开始提问。"
+            },
+            "prompt": {
+              "zh": "我想做这件事：[就按你脑子里的原话写，不用整理]\n手边材料：[贴进来；没有就写没有]\n\n先别动手。你先用自己的话说一遍：我到底想干什么？做完我手里应该多出什么？\n然后你来采访我。只问那种会改变做法的问题，一次一个，我答完你再问下一个。\n都问清了，把我们说好的整理成一小段给我看，我点头你再做。"
+            },
+            "vars": {
+              "zh": [
+                "[就按你脑子里的原话写，不用整理]",
+                "[贴进来；没有就写没有]"
+              ]
+            }
+          },
+          {
+            "round": 2,
+            "title": {
+              "zh": "都对上了，再让它动手交一版"
+            },
+            "bridge": {
+              "zh": "它问，你答。哪句它理解偏了，直接纠正一句就行。都对上了，再发这段："
+            },
+            "prompt": {
+              "zh": "就按刚说好的，做一版出来。\n做完顺便告诉我：你自己检查过哪里、还有什么拿不准、哪一步得我来拿主意。\n要删东西、花钱、往外发消息，先问我。"
+            },
+            "vars": {
+              "zh": []
+            }
+          }
+        ],
+        "outro": {
+          "zh": [
+            "好不好就看：它复述的是不是你真想要的、问的问题在不在点子上、做出来的东西还用不用你大改。",
+            "它要是一次问一堆，你就提醒它一次一个。你要是答不上来，让它给你两个具体选项，你挑一个就行。"
+          ]
+        }
+      }
+    },
+    {
+      "id": "sample-no-prompt",
+      "code": "SAMPLE",
+      "status": "sample",
+      "bilingual_ready": false,
+      "title": {
+        "zh": "设计占位：一条无需 Prompt 的技巧样张",
+        "en": "Design placeholder: a no-Prompt tip layout sample"
+      },
+      "card_summary": {
+        "zh": "通用状态样张，仅用于预览「无需 Prompt / 纯步骤」版式，与 T01/T02 完全解耦。",
+        "en": "Generic state sample for previewing the no-Prompt layout; fully decoupled from T01 and T02."
+      },
+      "scope_hint": null,
+      "source": {
+        "author": "",
+        "original_title": "",
+        "date": "",
+        "url": "",
+        "origin_tag": "placeholder",
+        "verify_status": "placeholder",
+        "footnote": {
+          "zh": "通用状态样张，无真实来源、作者或外链；仅用于演示没有可直接复制 Prompt 时的四段布局。",
+          "en": "Generic layout sample with no real source, author, or link; used only to preview the four-section layout when no Prompt applies."
+        }
+      },
+      "tldr": {
+        "zh": "设计占位：有些技巧靠界面操作或本地步骤就能完成，不需要硬凑一段 Prompt——把第一步、步骤和检查点写清楚就够了。",
+        "en": "Design placeholder: some practical tips rely purely on interface actions or local steps with no copyable Prompt needed."
+      },
+      "summary": {
+        "zh": [
+          {
+            "text": "设计占位：本样张与 T01、T02 完全解耦，不挂真实作者或原题，仅用于展示无需 Prompt 的页面状态。"
+          },
+          {
+            "text": "设计占位：正文仍严格保持四段顺序——先说结论、拆开看就这么点事、适合什么情况、现在就试。"
+          },
+          {
+            "text": "设计占位：第 4 段渲染虚线「无需 Prompt」空状态，隐藏复制按钮、变量表与隐私提醒。"
+          }
+        ],
+        "en": [
+          {
+            "text": "Design placeholder: fully decoupled from T01 and T02, with no real author or original title."
+          },
+          {
+            "text": "Design placeholder: keeps the exact four-section structure intact."
+          },
+          {
+            "text": "Design placeholder: section 4 renders the dashed no-Prompt state and hides copy buttons, variable lists, and prompt privacy notice."
+          }
+        ]
+      },
+      "scenarios": {
+        "zh": [
+          "设计占位：适合纯界面设置、本地文件整理或其他不需要向模型发送提示词的操作类技巧。",
+          "设计占位：若任务需要结构化指令或多轮对话，则采用单轮或多轮 Prompt 版式。"
+        ],
+        "en": [
+          "Design placeholder: fits pure interface settings, local file workflows, or steps that require no prompt.",
+          "Design placeholder: tasks needing structured prompts use single- or multi-round Prompt layouts instead."
+        ]
+      },
+      "try_now": {
+        "prompt_mode": "none",
+        "intro": {
+          "zh": "设计占位：挑一件今天就能做完的小事，照下面步骤操作一次，无需复制 Prompt。",
+          "en": "Design placeholder: pick a small task and follow the steps below — no Prompt needed."
+        },
+        "steps": {
+          "zh": [
+            "步骤 1（设计占位）：在测试副本上打开对应设置或目录，不直接改动原件。",
+            "步骤 2（设计占位）：用一份现成的小材料照步骤跑一遍，确认每步可见反馈。",
+            "步骤 3（设计占位）：确认符合预期后再保留，否则直接恢复默认。"
+          ],
+          "en": [
+            "Step 1 (placeholder): open the setting or folder on a test copy first, keeping the original untouched.",
+            "Step 2 (placeholder): run through once with a small real sample and check visible feedback.",
+            "Step 3 (placeholder): keep the change if helpful, or revert to defaults."
+          ]
+        },
+        "rounds": [],
+        "outro": {
+          "zh": [
+            "设计占位：做完对照预期检查点核对一次；如遇卡点，先确认步骤顺序与测试副本路径。"
+          ],
+          "en": [
+            "Design placeholder: verify the outcome against your checkpoints; if stuck, re-check the step order and test copy."
+          ]
+        }
+      }
+    }
+  ]
+}

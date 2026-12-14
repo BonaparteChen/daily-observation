@@ -31,14 +31,14 @@ box-shadow:3px 3px 0 rgba(29,26,22,.8)}
 border:2.5px solid var(--border); border-radius:999px; background:var(--coral);
 color:#fff; transform:rotate(-1.5deg); margin-bottom:12px}
 h1{font-size:clamp(25px,4.6vw,36px); line-height:1.35; margin:0 0 14px}
-.meta{color:var(--muted); font-size:14px; margin:0 0 20px}
+.meta{color:var(--muted); font-size:14px; margin:0 0 20px; overflow-wrap:anywhere; word-break:break-word}
 .lede{font-size:18px; font-weight:600; border-left:6px solid var(--sun);
 padding:4px 0 4px 16px; margin:0 0 26px}
 h2{font-size:21px; margin:34px 0 10px; text-decoration:underline wavy var(--sun) 3px;
 text-underline-offset:6px}
 p{margin:10px 0}
 ul{margin:8px 0; padding-left:22px}
-li{margin:6px 0}
+li{margin:6px 0; overflow-wrap:anywhere; word-break:break-word}
 figure.plan{background:var(--surface); border:3px solid var(--border); border-radius:18px;
 box-shadow:var(--shadow); padding:20px 22px; margin:24px 0}
 figure.plan figcaption{color:var(--muted); font-size:14px; margin-top:8px}
@@ -57,7 +57,7 @@ footer{margin-top:44px; color:var(--muted); font-size:13.5px}
 html[data-lang="zh"] .le{display:none!important}
 html[data-lang="en"] .lz{display:none!important}
 .lang-toggle{display:flex; justify-content:flex-end; gap:0; margin:0 0 14px}
-.lang-toggle button{font:inherit; font-weight:800; cursor:pointer; padding:4px 18px;
+.lang-toggle button{font:inherit; font-weight:800; cursor:pointer; min-height:44px; min-width:44px; padding:4px 18px;
 border:2.5px solid var(--border); background:var(--surface); color:var(--ink)}
 .lang-toggle button:first-child{border-radius:999px 0 0 999px}
 .lang-toggle button:last-child{border-radius:0 999px 999px 0; border-left:none}
@@ -212,10 +212,12 @@ Direct access to Science.org is blocked; S9 was checked only against the page fr
     codeInput: { zh: ["邀请码", "邀请码"],
                  en: ["Invite code", "Invite code"] }
   };
-  function setLang(l){
+  function setLang(l, persist){
     document.documentElement.setAttribute("data-lang", l);
     document.documentElement.setAttribute("lang", l === "en" ? "en" : "zh-CN");
-    try { localStorage.setItem(KEY, l); } catch (e) {}
+    if (persist !== false) {
+      try { localStorage.setItem(KEY, l); } catch (e) {}
+    }
     var bz = document.getElementById("btn-zh"), be = document.getElementById("btn-en");
     if (bz) bz.setAttribute("aria-pressed", l === "zh" ? "true" : "false");
     if (be) be.setAttribute("aria-pressed", l === "en" ? "true" : "false");
@@ -226,17 +228,23 @@ Direct access to Science.org is blocked; S9 was checked only against the page fr
     if (window.__QD_TITLES) document.title = window.__QD_TITLES[l];
     document.dispatchEvent(new CustomEvent("qdaily-lang", { detail: l }));
   }
+  var qLang = null;
+  try { qLang = new URLSearchParams(window.location.search).get("lang"); } catch (e) {}
   var saved = "zh";
-  try { saved = localStorage.getItem(KEY) || "zh"; } catch (e) {}
+  if (qLang === "zh" || qLang === "en") {
+    saved = qLang;
+  } else {
+    try { saved = localStorage.getItem(KEY) || "zh"; } catch (e) {}
+  }
   if (saved !== "en") saved = "zh";
   var bz = document.getElementById("btn-zh"), be = document.getElementById("btn-en");
-  if (bz) bz.addEventListener("click", function(){ setLang("zh"); });
-  if (be) be.addEventListener("click", function(){ setLang("en"); });
+  if (bz) bz.addEventListener("click", function(){ setLang("zh", true); });
+  if (be) be.addEventListener("click", function(){ setLang("en", true); });
   /* every close button inside a dialog (both languages) closes its dialog */
   document.querySelectorAll("dialog [data-close]").forEach(function(b){
     b.addEventListener("click", function(){ var d = b.closest("dialog"); if (d) d.close(); });
   });
-  setLang(saved);
+  setLang(saved, false);
 })();
 </script></body>
 </html>

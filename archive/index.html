@@ -1,0 +1,749 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Ccircle cx=%2732%27 cy=%2732%27 r=%2726%27 fill=%27%23ffc531%27 stroke=%27%231d1a16%27 stroke-width=%275%27/%3E%3Ccircle cx=%2732%27 cy=%2732%27 r=%278%27 fill=%27%23ff5a4e%27 stroke=%27%231d1a16%27 stroke-width=%274%27/%3E%3C/svg%3E">
+<title>深度与旧文归档｜每日观察</title>
+<meta name="description" content="每日观察归档页：AI 深度长文、旧版摘要归档与非 AI 主线历史文章。">
+<link rel="stylesheet" href="../assets/fonts/fonts.css">
+<style>
+  :root{
+    --coral:#ff5a4e; --teal:#0e9594; --sun:#ffc531; --pink:#ff8fb2; --sky:#57b8ff;
+    --bg:#fff6e9; --surface:#fffdf7; --ink:#1d1a16; --muted:#6f675c;
+    --border:#1d1a16; --dot:rgba(29,26,22,.10);
+    --shadow:6px 6px 0 rgba(29,26,22,.9);
+    --shadow-sm:3px 3px 0 rgba(29,26,22,.85);
+    --on-color:#1d1a16;
+    --fd-zh:"ZCOOL KuaiLe","PingFang SC","Microsoft YaHei",sans-serif;
+    --fd-en:"Fredoka","Nunito",system-ui,sans-serif;
+    --fb-zh:"Noto Serif SC","Songti SC","SimSun",serif;
+    --fb-en:"Newsreader",Georgia,serif;
+    --fu-zh:"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;
+    --fu-en:"Inter",system-ui,sans-serif;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#171512; --surface:#221f1b; --ink:#f5ecdd; --muted:#b8ab98;
+      --border:#f5ecdd; --dot:rgba(245,236,221,.10);
+      --shadow:6px 6px 0 rgba(0,0,0,.85);
+      --shadow-sm:3px 3px 0 rgba(0,0,0,.85);
+    }
+  }
+  *,*::before,*::after{box-sizing:border-box}
+  html{scroll-behavior:smooth; background:var(--bg)}
+  body{
+    margin:0; min-width:320px; color:var(--ink);
+    font-family:var(--fu-zh);
+    background-color:var(--bg);
+    background-image:radial-gradient(var(--dot) 1.5px, transparent 1.6px);
+    background-size:22px 22px;
+    line-height:1.65;
+  }
+  html[data-lang="en"] body{font-family:var(--fu-en)}
+  html[data-lang="zh"] .le{display:none!important}
+  html[data-lang="en"] .lz{display:none!important}
+  [hidden]{display:none!important}
+  :focus-visible{outline:3px solid var(--teal); outline-offset:3px; box-shadow:0 0 0 6px var(--surface)}
+  a{color:var(--teal); font-weight:700}
+  @media (prefers-color-scheme: dark){ a{color:#63d2d1} }
+  .skip-link{
+    position:fixed; left:14px; top:10px; z-index:400;
+    transform:translateY(-180%); background:var(--sun); color:var(--on-color);
+    border:3px solid var(--on-color); border-radius:999px; padding:10px 16px;
+    font-weight:800; text-decoration:none;
+  }
+  .skip-link:focus{transform:translateY(0)}
+
+  /* 顶部导航栏 */
+  .site-header{
+    position:sticky; top:0; z-index:90; background:var(--bg);
+    border-bottom:3px solid var(--border);
+  }
+  .header-inner{
+    max-width:1120px; margin:0 auto; padding:10px 18px; min-height:68px;
+    display:flex; align-items:center; gap:14px; flex-wrap:nowrap;
+  }
+  .brand{
+    display:inline-flex; align-items:center; gap:10px; text-decoration:none;
+    color:var(--ink); flex:0 0 auto; min-height:44px;
+  }
+  .brand-mark{
+    width:42px; height:42px; flex:0 0 42px; border-radius:50%;
+    border:3px solid var(--on-color); background:var(--sun);
+    box-shadow:var(--shadow-sm); display:grid; place-items:center;
+  }
+  .brand-name{font-family:var(--fd-zh); font-size:23px; line-height:1.1; white-space:nowrap}
+  html[data-lang="en"] .brand-name{font-family:var(--fd-en); font-size:20px}
+  .desktop-nav{display:flex; align-items:center; gap:4px; margin-left:8px}
+  .nav-link{
+    display:inline-flex; align-items:center; min-height:44px; padding:8px 13px;
+    border:2.5px solid transparent; border-radius:999px; text-decoration:none;
+    color:var(--ink); font-weight:800; font-size:15px; white-space:nowrap;
+  }
+  .nav-link:hover{background:var(--surface); border-color:var(--border)}
+  .nav-link[aria-current="page"]{
+    background:var(--coral); color:var(--on-color); border-color:var(--on-color);
+    box-shadow:2px 2px 0 rgba(29,26,22,.8);
+  }
+  .header-tools{margin-left:auto; display:flex; align-items:center; gap:8px; flex:0 0 auto}
+  .lang-toggle{
+    display:inline-flex; padding:2px; border:2.5px solid var(--border);
+    border-radius:999px; background:var(--surface);
+  }
+  .lang-toggle button{
+    font:inherit; font-weight:800; font-size:13px; cursor:pointer;
+    min-height:44px; min-width:44px; padding:6px 12px; border:0;
+    border-radius:999px; background:transparent; color:var(--ink);
+  }
+  .lang-toggle button[aria-pressed="true"]{
+    background:var(--sun); color:var(--on-color);
+  }
+  .menu-toggle{
+    display:none; align-items:center; justify-content:center;
+    min-width:44px; min-height:44px; padding:0 10px;
+    border:2.5px solid var(--border); border-radius:999px;
+    background:var(--surface); color:var(--ink); font-weight:800; cursor:pointer;
+  }
+  .mobile-drawer{
+    border-top:2.5px solid var(--border); background:var(--surface);
+    padding:12px 18px 16px; display:grid; gap:8px;
+  }
+  .mobile-drawer a{
+    display:flex; align-items:center; min-height:44px; padding:8px 14px;
+    border:2.5px solid var(--border); border-radius:12px; text-decoration:none;
+    color:var(--ink); font-weight:800; background:var(--bg);
+  }
+  .mobile-drawer a[aria-current="page"]{background:var(--coral); color:var(--on-color); border-color:var(--on-color)}
+
+  .wrap{max-width:1040px; margin:0 auto; padding:28px 18px 64px}
+  .hero-box{
+    background:var(--surface); border:3px solid var(--border); border-radius:20px;
+    box-shadow:var(--shadow); padding:24px 24px 22px;
+  }
+  .kicker{
+    display:inline-block; background:var(--sun); color:var(--on-color);
+    font-weight:800; font-size:12.5px; padding:2px 12px;
+    border:2.5px solid var(--on-color); border-radius:999px;
+    font-family:var(--fd-zh);
+  }
+  html[data-lang="en"] .kicker{font-family:var(--fd-en)}
+  h1{margin:12px 0 8px; font-size:clamp(28px,5vw,42px); line-height:1.2; font-family:var(--fd-zh)}
+  html[data-lang="en"] h1{font-family:var(--fd-en)}
+  .lede{margin:0; color:var(--muted); max-width:740px; font-size:16px}
+
+  .zig{
+    height:16px; margin:34px 0 18px;
+    background:
+      linear-gradient(135deg,var(--zig,#ff5a4e) 25%,transparent 25%) -8px 0/16px 16px,
+      linear-gradient(225deg,var(--zig,#ff5a4e) 25%,transparent 25%) -8px 0/16px 16px;
+  }
+  .zig.teal{--zig:#0e9594} .zig.sun{--zig:#ffc531}
+
+  section{margin-top:20px; scroll-margin-top:84px}
+  h2{
+    font-size:clamp(22px,4vw,30px); margin:6px 0 6px; display:inline-block;
+    font-family:var(--fd-zh);
+    text-decoration:underline wavy var(--sun) 4px; text-underline-offset:7px;
+  }
+  html[data-lang="en"] h2{font-family:var(--fd-en)}
+  .sec-note{color:var(--muted); margin:4px 0 16px; max-width:760px; font-family:var(--fb-zh); font-size:16.5px}
+  html[data-lang="en"] .sec-note{font-family:var(--fb-en)}
+
+  .tag{
+    display:inline-block; font-size:12px; font-weight:800; padding:2px 10px;
+    border:2px solid var(--on-color); border-radius:999px;
+    background:var(--teal); color:#fff; margin-right:6px; margin-bottom:8px;
+    font-family:var(--fd-zh);
+  }
+  html[data-lang="en"] .tag{font-family:var(--fd-en)}
+  .tag.coral{background:var(--coral); color:var(--on-color)}
+  .tag.sun{background:var(--sun); color:var(--on-color)}
+  .tag.pink{background:var(--pink); color:var(--on-color)}
+  .tag.muted{background:var(--bg); color:var(--ink); border-color:var(--border)}
+
+  .card{
+    background:var(--surface); border:3px solid var(--border); border-radius:18px;
+    box-shadow:var(--shadow); padding:20px 20px 18px;
+  }
+  .pub-grid{display:grid; gap:16px}
+  .pub h3{margin:0 0 8px; font-size:20px; line-height:1.35; font-family:var(--fd-zh)}
+  html[data-lang="en"] .pub h3{font-family:var(--fd-en)}
+  .pub .summary{margin:0; color:var(--muted); font-family:var(--fb-zh); font-size:16px; line-height:1.8}
+  html[data-lang="en"] .pub .summary{font-family:var(--fb-en)}
+  .meta-line{font-size:13px; color:var(--muted); margin:6px 0 10px}
+  .notice-box{
+    border:2.5px dashed var(--border); border-radius:14px; padding:12px 14px;
+    background:var(--bg); color:var(--ink); font-size:14px; margin:0 0 16px;
+  }
+
+  .acts{display:flex; flex-wrap:wrap; gap:10px; margin-top:14px}
+  .acts button,.pill{
+    display:inline-flex; align-items:center; justify-content:center;
+    min-height:44px; font:inherit; font-size:14px; font-weight:800;
+    padding:7px 16px; border-radius:999px; text-decoration:none;
+    border:2.5px solid var(--border); cursor:pointer;
+    background:var(--surface); color:var(--ink);
+  }
+  .acts .b-detail,.pill.primary{
+    background:var(--sun); color:var(--on-color); border-color:var(--on-color);
+    box-shadow:var(--shadow-sm);
+  }
+  .pill.coral{
+    background:var(--coral); color:var(--on-color); border-color:var(--on-color);
+    box-shadow:var(--shadow-sm);
+  }
+
+  /* 弹窗（迁移自原站） */
+  .modal{
+    background:var(--surface); color:var(--ink); border:3px solid var(--border);
+    border-radius:18px; box-shadow:8px 8px 0 var(--border);
+    width:min(760px, calc(100% - 28px)); max-height:calc(100% - 32px); padding:22px;
+    overflow-wrap:anywhere; overscroll-behavior:contain;
+  }
+  .modal::backdrop{background:rgba(20,16,8,.58)}
+  .detail-head{display:flex; align-items:start; justify-content:space-between; gap:12px; margin-bottom:8px}
+  .detail-head h3{margin:0; font-size:21px; line-height:1.35}
+  .detail-head button{flex-shrink:0}
+  dialog.pub .lz{font-family:var(--fb-zh)}
+  dialog.pub .le{font-family:var(--fb-en)}
+  dialog.pub .lz p,dialog.pub .lz li,dialog.pub .le p,dialog.pub .le li{font-size:17.5px; line-height:1.85}
+  dialog.pub h4{margin:16px 0 6px; font-size:16.5px; font-family:var(--fd-zh)}
+  dialog.pub .le h4{font-family:var(--fd-en)}
+  dialog.pub ul{margin:6px 0; padding-left:20px}
+  dialog.pub li{margin:5px 0}
+  dialog.pub .src{margin-top:16px; font-size:14.5px; font-family:var(--fu-zh)}
+  dialog.pub .le .src{font-family:var(--fu-en)}
+
+  footer{
+    margin-top:48px; border-top:3px solid var(--border); padding-top:18px;
+    color:var(--muted); font-size:14px; display:flex; flex-wrap:wrap;
+    justify-content:space-between; gap:12px;
+  }
+  .foot-links{display:flex; flex-wrap:wrap; gap:14px}
+
+  @media (max-width:820px){
+    .desktop-nav{display:none}
+    .menu-toggle{display:inline-flex}
+  }
+  @media (max-width:520px){
+    .header-inner{padding:8px 10px; gap:6px}
+    .brand{gap:6px; min-width:0; flex:1 1 auto}
+    .brand-mark{width:34px; height:34px; flex-basis:34px}
+    .brand-name{font-size:18px}
+    html[data-lang="en"] .brand-name{font-size:15px; white-space:normal; line-height:1.1}
+    .header-tools{gap:6px}
+    .lang-toggle button{min-width:44px; min-height:44px; padding:6px 8px}
+    .menu-toggle{padding:0 9px}
+    .wrap{padding:18px 12px 48px}
+    .card,.hero-box{padding:16px 14px}
+  }
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto}
+    *,*::before,*::after{animation:none!important; transition:none!important}
+  }
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main"><span class="lz">跳到正文</span><span class="le">Skip to content</span></a>
+
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="../">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 64 64" width="28" height="28"><circle cx="32" cy="32" r="20" fill="#fffdf7" stroke="#1d1a16" stroke-width="5"/><circle cx="32" cy="32" r="8" fill="#ff5a4e" stroke="#1d1a16" stroke-width="4"/></svg>
+      </span>
+      <span class="brand-name"><span class="lz">每日观察</span><span class="le">Daily Observation</span></span>
+    </a>
+    <nav class="desktop-nav" aria-label="主导航">
+      <a class="nav-link" href="../"><span class="lz">首页</span><span class="le">Home</span></a>
+      <a class="nav-link" href="../#tips"><span class="lz">技巧</span><span class="le">Tips</span></a>
+      <a class="nav-link" href="./" aria-current="page"><span class="lz">深度归档</span><span class="le">Archive</span></a>
+      <a class="nav-link" href="../#pool"><span class="lz">点单</span><span class="le">Order Desk</span></a>
+    </nav>
+    <div class="header-tools">
+      <div class="lang-toggle" role="group" aria-label="Language / 语言">
+        <button type="button" id="btn-zh" aria-pressed="true">中文</button>
+        <button type="button" id="btn-en" aria-pressed="false">EN</button>
+      </div>
+      <button type="button" class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="mobileDrawer">
+        <span class="lz">菜单</span><span class="le">Menu</span>
+      </button>
+    </div>
+  </div>
+  <nav class="mobile-drawer" id="mobileDrawer" hidden aria-label="移动端导航">
+    <a href="../"><span class="lz">首页</span><span class="le">Home</span></a>
+    <a href="../#tips"><span class="lz">技巧</span><span class="le">Tips</span></a>
+    <a href="./" aria-current="page"><span class="lz">深度归档</span><span class="le">Archive</span></a>
+    <a href="../#pool"><span class="lz">点单</span><span class="le">Order Desk</span></a>
+    <a href="../#orderList"><span class="lz">我的订单·状态</span><span class="le">My Orders · Status</span></a>
+  </nav>
+</header>
+
+<main id="main" class="wrap">
+  <div class="hero-box">
+    <span class="kicker"><span class="lz">深度与旧文归档</span><span class="le">Deep Reads &amp; Legacy Archive</span></span>
+    <h1><span class="lz">全部深度长文与旧版摘要</span><span class="le">All Deep Reads &amp; Legacy Summaries</span></h1>
+    <p class="lede lz">这里集中保留已发布的 AI 深度长文、旧版结构摘要与非 AI 主线历史文章——不删旧文，同时把新版 AI 技巧 Feed 与旧结构明确分开。</p>
+    <p class="lede le">This archive keeps all published AI deep reads, legacy summary cards, and off-track historical articles reachable without deleting past work or mixing legacy formats into the new AI Tips feed.</p>
+  </div>
+
+  <div class="zig"></div>
+
+  <!-- 一、AI 深度归档 -->
+  <section id="deep-archive">
+    <span class="tag coral lz">AI 深度</span>
+    <span class="tag coral le">AI Deep Reads</span>
+    <h2 class="lz">AI 深度长文</h2>
+    <h2 class="le">AI Deep-Dive Long Reads</h2>
+    <p class="sec-note lz">现有 3 篇 AI 主题深度长文。其中订单 #6、#7 当前作为首页每周深度头条；订单 #8 成稿于 2026-11-22，复核状态待更新，更新前留在归档。</p>
+    <p class="sec-note le">Three existing AI-focused deep reads. Orders #6 and #7 are featured in the homepage weekly headline carousel; Order #8 (completed 2026-11-22) stays in the archive until its verification status is updated.</p>
+    <div class="pub-grid">
+      <article class="card pub">
+        <div>
+          <span class="tag coral lz">首页头条 · 订单 #6</span>
+          <span class="tag coral le">Homepage Headline · Order #6</span>
+          <span class="tag muted lz">中英双语</span>
+          <span class="tag muted le">Bilingual</span>
+        </div>
+        <h3 class="lz">「敢学」被说成拉开差距的品质：一条 21 分钟的视频，和它没能证明的那一步</h3>
+        <h3 class="le">“Daring to Learn” Is Called the Quality That Opens the Gap: A 21-Minute Video, and the One Step It Couldn’t Prove</h3>
+        <p class="meta-line"><span class="lz">成稿 2026-11-22 · 原始信源：B 站像素范</span><span class="le">Completed 2026-11-22 · Source: Bilibili creator 像素范</span></p>
+        <p class="summary lz">一个近 50 岁的电脑小白，通宵学 AI，把账号冲到被风控锁定，还继续充钱买流量——这个故事被用来论证「敢学」比天赋更能拉开差距。把这句话放进现有证据里，它只能当入场券，当不了解释项。</p>
+        <p class="summary le">A computer novice of nearly 50 stayed up all night learning AI, pushed his token plan to the top until his account was locked by risk controls, and still kept paying for more traffic — this story is used to argue that “daring to learn” opens a bigger gap than talent. Put that claim against the existing evidence, and it can serve as a ticket in, but not as an explanation.</p>
+        <div class="acts">
+          <a class="pill primary" href="../posts/6/"><span class="lz">阅读双语全文</span><span class="le">Read full bilingual article</span></a>
+          <a class="pill" href="https://www.bilibili.com/video/BV1WnxA62EbW/" target="_blank" rel="noopener"><span class="lz">原始信源</span><span class="le">Original source</span></a>
+        </div>
+      </article>
+
+      <article class="card pub">
+        <div>
+          <span class="tag coral lz">首页头条 · 订单 #7</span>
+          <span class="tag coral le">Homepage Headline · Order #7</span>
+          <span class="tag muted lz">中英双语</span>
+          <span class="tag muted le">Bilingual</span>
+        </div>
+        <h3 class="lz">美国部分入门岗位在收缩，学位仍是招聘信号</h3>
+        <h3 class="le">Some US Entry-Level Jobs Are Shrinking, While a Degree Remains a Hiring Signal</h3>
+        <p class="meta-line"><span class="lz">成稿 2026-11-22 · 数据口径以美国/英国研究为主</span><span class="le">Completed 2026-11-22 · Hard data primarily US/UK</span></p>
+        <p class="summary lz">美国部分职业的年轻人就业落后于低 AI 暴露职业的同龄人，但不少受访招聘决策者仍偏好有学位的候选人；对大学和求职者来说，更具体的问题是新人还有多少机会练手，又能拿什么证明自己会做事。</p>
+        <p class="summary le">Young workers in some US occupations are falling behind their peers in low-AI-exposure occupations, yet many surveyed hiring decision-makers still prefer candidates with degrees; for universities and jobseekers, the more concrete questions are how many chances newcomers still get to practise, and what they can offer as proof that they can do the work.</p>
+        <div class="acts">
+          <a class="pill primary" href="../posts/7/"><span class="lz">阅读双语全文</span><span class="le">Read full bilingual article</span></a>
+          <a class="pill" href="https://www.bilibili.com/video/BV1zCs56iEgM/" target="_blank" rel="noopener"><span class="lz">原始信源</span><span class="le">Original source</span></a>
+        </div>
+      </article>
+
+      <article class="card pub">
+        <div>
+          <span class="tag sun lz">状态待更新 · 订单 #8</span>
+          <span class="tag sun le">Status update pending · Order #8</span>
+          <span class="tag muted lz">中英双语</span>
+          <span class="tag muted le">Bilingual</span>
+        </div>
+        <h3 class="lz">黎曼猜想的 Lean 证明通过多重机器复核，数学家还在拆解它</h3>
+        <h3 class="le">A Lean Proof of the Riemann Hypothesis Has Passed Multiple Machine Checks; Mathematicians Are Still Taking It Apart</h3>
+        <p class="meta-line"><span class="lz">成稿截至 2026-11-22 · MIT 单线程复核与后续进展待核实更新，暂不上首页头条</span><span class="le">As of 2026-11-22 · Pending status update on MIT replays and later developments before headline rotation</span></p>
+        <p class="summary lz">Lean 与 Mathlib 社区认证了黎曼猜想的形式化陈述和证明，但公开材料还没有显示有人读懂了完整论证，克雷数学研究所也仍把这个问题列为未解决。</p>
+        <p class="summary le">The Lean and Mathlib communities have certified the formal statement and proof of the Riemann hypothesis, but the public record does not yet show that anyone has understood the complete argument, and the Clay Mathematics Institute still lists the problem as unsolved.</p>
+        <div class="acts">
+          <a class="pill primary" href="../posts/8/"><span class="lz">阅读双语全文</span><span class="le">Read full bilingual article</span></a>
+          <a class="pill" href="https://www.scientificamerican.com/article/the-ai-riemann-hypothesis-proof-is-almost-certainly-true-independent-mathematicians-attest/" target="_blank" rel="noopener"><span class="lz">原始信源</span><span class="le">Original source</span></a>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <div class="zig sun"></div>
+
+  <!-- 二、旧版摘要归档（4 篇） -->
+  <section id="legacy-summaries">
+    <span class="tag sun lz">旧版摘要归档</span>
+    <span class="tag sun le">Legacy Summaries</span>
+    <h2 class="lz">旧版「值得分享」摘要（4 篇）</h2>
+    <h2 class="le">Legacy “Worth Sharing” Summaries (4 items)</h2>
+    <div class="notice-box">
+      <span class="lz"><strong>归档说明：</strong>以下 4 篇为旧版摘要结构（含「给读者的想法与建议」，未按现行 09 v4.2 四段技巧结构重做与实测），原样保留供查阅；按 v4.2 重做并通过终审前不直接进入首页 AI 技巧 Feed。</span>
+      <span class="le"><strong>Archive note:</strong> These 4 pieces use the legacy summary format (including “Ideas and suggestions for readers”) and have not been reworked to the v4.2 four-section AI Tip standard; they remain readable here and do not enter the homepage AI Tips feed until reworked and reviewed.</span>
+    </div>
+    <div id="shareCards" class="pub-grid">
+      <article class="card pub pub-compact">
+        <h3 class="lz">敢学、愿意学、会学：一条让 AI 陪你把学习走完的演示流程</h3>
+        <h3 class="le">Dare to Learn, Be Willing to Learn, Know How to Learn: A Demo Workflow for Letting AI Walk the Whole Learning Journey With You</h3>
+        <p class="summary lz"><strong>一句话摘要：</strong>这条 4 分 53 秒的视频重点不在发布新功能，而在演示一条可复用的做法：方向自己定，需求让 AI 反问清楚，再用豆包工作生成一个能摸底、排路径、出题、盯进度的学习网页，最后把整条流程固化成可反复调用的 skill。</p>
+        <p class="summary le"><strong>One-line summary:</strong> This 4-minute-53-second video is not really about launching a new feature; it demonstrates a reusable method — you set the direction yourself, let the AI ask questions back until the need is clear, then use Doubao Work to generate a study page that can assess your level, lay out a path, set exercises and track your progress — and finally freeze the whole workflow into a skill you can call on again and again.</p>
+        <div class="acts">
+          <button type="button" class="b-detail" data-dialog="shareDetail2" aria-haspopup="dialog"><span class="lz">看详情</span><span class="le">View details</span></button>
+          <a class="pill" href="https://www.bilibili.com/video/BV1AFyYztEQA/" target="_blank" rel="noopener"><span class="lz">原文</span><span class="le">Original</span></a>
+        </div>
+      </article>
+      <article class="card pub pub-compact">
+        <h3 class="lz">一条「普通人学 AI」的路径：方法三步，卡点却在梯子和账单上</h3>
+        <h3 class="le">A Path for “Ordinary People Learning AI”: Three Method Steps — but the Sticking Points Are the Ladder and the Bill</h3>
+        <p class="summary lz"><strong>一句话摘要：</strong>17 分钟里他主要不是演示功能，而是给一套三段式口径——方向自己定、状态让 AI 问出来、资料交给工具去搜，收工前把产物存进本地笔记；门槛被他放在安装与网络环境上（自称「80% 卡在网络环境」），评论区则改写得具体：卡在梯子、境外支付和 token 账单。</p>
+        <p class="summary le"><strong>One-line summary:</strong> In 17 minutes he is not mainly demonstrating features; he offers a three-part formula — set the direction yourself, let the AI draw out your current state by questioning, and hand the material-hunting to tools, saving the output into local notes before wrapping up. He puts the threshold at installation and the network environment (claiming “80% get stuck on the network environment”), while the comments section rewrites that more concretely: people get stuck on the ladder (梯子 — a tool for getting over the firewall), on overseas payment, and on token bills.</p>
+        <div class="acts">
+          <button type="button" class="b-detail" data-dialog="shareDetail3" aria-haspopup="dialog"><span class="lz">看详情</span><span class="le">View details</span></button>
+          <a class="pill" href="https://www.bilibili.com/video/BV1SxnW6NEgp/" target="_blank" rel="noopener"><span class="lz">原文</span><span class="le">Original</span></a>
+        </div>
+      </article>
+      <article class="card pub pub-compact">
+        <h3 class="lz">55 分钟把 AI 黑话拆回原样：这套 13 期入门课，真正教的是判断而不是工具</h3>
+        <h3 class="le">55 Minutes That Take AI Jargon Apart and Put It Back Plainly: What This 13-Episode Beginner Course Really Teaches Is Judgement, Not Tools</h3>
+        <p class="summary lz"><strong>一句话摘要：</strong>B 站 UP 主卡普迪姆把第一季 13 期拼成 55 分钟总集篇，从提示词讲到 Agent 成本，核心是分清「程序」与「模型」两种工具、再把 AI 当能力放大器——学 AI 的落点不是追新名词，而是保持好奇、自己拍板。</p>
+        <p class="summary le"><strong>One-line summary:</strong> Bilibili creator 卡普迪姆 (Capudim) stitches the 13 episodes of Season 1 into a 55-minute compilation, running from prompts to the cost of Agents; the core is telling two kinds of tools apart — “programs” and “models” — and then treating AI as an amplifier of ability: the point of learning AI is not chasing new buzzwords, but staying curious and making the final call yourself.</p>
+        <div class="acts">
+          <button type="button" class="b-detail" data-dialog="shareDetail5" aria-haspopup="dialog"><span class="lz">看详情</span><span class="le">View details</span></button>
+          <a class="pill" href="https://www.bilibili.com/video/BV1VZWc6dECG/" target="_blank" rel="noopener"><span class="lz">原文</span><span class="le">Original</span></a>
+        </div>
+      </article>
+      <article class="card pub pub-compact">
+        <h3 class="lz">换 AI 不丢上下文：3 类本地记忆文档怎么搭</h3>
+        <h3 class="le">Switch AIs Without Losing Context: How to Build 3 Kinds of Local Memory Documents</h3>
+        <p class="summary lz"><strong>一句话摘要：</strong>如果你正用 Claude、Codex、Gemini 或 WorkBuddy，又怕换工具后要重新交代自己是谁、任务做到哪，这支视频讲的是把背景、进度和文件夹规则写成 3 类本地纯文本，让不同 AI 开工前先读同一套材料；不过标题和口播称“6 个 AI 工具”，实际只点名 4 个。</p>
+        <p class="summary le"><strong>One-line summary:</strong> If you use Claude, Codex, Gemini or WorkBuddy and dread having to re-explain who you are and where a task stands every time you switch tools, this video is about writing your background, your progress and your folder rules into 3 kinds of local plain-text documents, so that different AIs read the same set of materials before they start work; note, though, that the title and narration claim “6 AI tools” while only 4 are actually named.</p>
+        <div class="acts">
+          <button type="button" class="b-detail" data-dialog="shareDetail11" aria-haspopup="dialog"><span class="lz">看详情</span><span class="le">View details</span></button>
+          <a class="pill" href="https://www.bilibili.com/video/BV1TTyrzdEcF/" target="_blank" rel="noopener"><span class="lz">原文</span><span class="le">Original</span></a>
+        </div>
+      </article>
+    </div>
+    <dialog class="modal detail pub" id="shareDetail2" aria-labelledby="shareDetailTitle2">
+      <div class="lz"><div class="detail-head">
+        <h3 id="shareDetailTitle2">敢学、愿意学、会学：一条让 AI 陪你把学习走完的演示流程</h3>
+        <button type="button" class="pill" data-close autofocus>关闭</button>
+      </div>
+      <span class="tag">摘要 · 订单 #2</span>
+      <p><strong>一句话摘要：</strong>这条 4 分 53 秒的视频重点不在发布新功能，而在演示一条可复用的做法：方向自己定，需求让 AI 反问清楚，再用豆包工作生成一个能摸底、排路径、出题、盯进度的学习网页，最后把整条流程固化成可反复调用的 skill。</p>
+      <h4>大纲要点</h4>
+      <ul>
+        <li><strong>开场</strong>：卡住人的往往不是「学什么」，而是「学到什么程度」；UP 主用豆包做了一个学习网页来拆解「该怎么用 AI」。</li>
+        <li><strong>成品形态</strong>：摸底—路线—练习—反馈闭环；路线图用颜色标状态（绿=已学会、灰=未碰、黄=正在学），点节点重讲、出题、自动更新进度。</li>
+        <li><strong>做法</strong>：先让豆包代写提示词（把需求说清，再让它「依据这个需求给我一个提示词」），加上「应用生成 / 可视化」类预设 skill 生成网页。</li>
+        <li><strong>方法论</strong>：AI 是执行者，不是定方向的人——不要说「帮我做一个辅助学习的综合网站」；需求模糊时让 AI 反问三四个问题，再让它检索实现路径。豆包可切换多家第三方大模型。</li>
+        <li><strong>第二个作品</strong>：从「学知识」到「对着岗位学」——岗位链路可视化（任务链、工作内容、产出、所需能力），能力点回流到学习网页，最后把整条流程固化成 skill 复用。</li>
+        <li><strong>双端接续</strong>：手机与电脑同账号，电脑上跑到一半的任务可在手机看进度、补指令，电脑继续执行。</li>
+      </ul>
+      <h4>给读者的想法与建议</h4>
+      <ul>
+        <li><strong>先定方向，再让 AI 动手。</strong>把「做什么、做到什么程度」留在自己手里，AI 负责拆解和执行。</li>
+        <li><strong>需求模糊时，让 AI 反问你。</strong>先让它问三四个问题把目标问清，比硬憋提示词更实用。</li>
+        <li><strong>把重复流程固化成 skill。</strong>同一类任务第二次做时，不必再从零描述一遍需求。</li>
+        <li><strong>演示不等于亲测，成品要自己校对。</strong>评论区有用户反馈生成的网页会出现标题与正文对不上的情况；把它当「快速搭出初版」的工具。</li>
+        <li><strong>用之前先确认边界。</strong>豆包工作独立客户端目前仅支持桌面端，另有豆包客户端内与飞书内入口（飞书需 V7.75 及以上）；团队订阅官方标价 ¥166/席/月（年付合计 ¥1,988/席/年），含 2,000 点/席/月，可加购 AI 用量套餐。</li>
+        <li><strong>对「商单」质疑保持清醒。</strong>UP 主为机构认证账号，评论区有多条留言质疑本片是商单，截至采集未见 UP 主回应，此事未证实；把视频当流程参考即可，别当独立评测。</li>
+      </ul>
+      <p class="src">原文：B 站视频《敢学愿意学会学，我用豆包工作练了一遍》（UP 主「像素范」，2026-11-21）<br><a href="https://www.bilibili.com/video/BV1AFyYztEQA/" target="_blank" rel="noopener">https://www.bilibili.com/video/BV1AFyYztEQA/</a></p>
+    </div><div class="le"><div class="detail-head">
+<h3>Dare to Learn, Be Willing to Learn, Know How to Learn: A Demo Workflow for Letting AI Walk the Whole Learning Journey With You</h3>
+<button type="button" class="pill" data-close>Close</button>
+</div>
+<span class="tag">Summary · Order #2</span>
+<p><strong>One-line summary:</strong> This 4-minute-53-second video is not really about launching a new feature; it demonstrates a reusable method — you set the direction yourself, let the AI ask questions back until the need is clear, then use Doubao Work to generate a study page that can assess your level, lay out a path, set exercises and track your progress — and finally freeze the whole workflow into a skill you can call on again and again.</p>
+<h4>Key points</h4>
+<ul>
+<li><strong>Opening</strong>: What gets people stuck is usually not “what to learn” but “to what level”; the creator uses Doubao to build a study page that takes apart “how AI should be used.”</li>
+<li><strong>Form of the result</strong>: an assess–route–practise–feedback loop; the roadmap marks status in colour (green = learned, grey = untouched, yellow = in progress), and clicking a node re-teaches the point, sets questions and updates progress automatically.</li>
+<li><strong>Method</strong>: first let Doubao draft the prompt for you (state the need clearly, then have it “give me a prompt based on this need”), and add preset skills such as “app generation / visualisation” to generate the page.</li>
+<li><strong>Methodology</strong>: the AI is the executor, not the direction-setter — don’t say “make me a comprehensive website to assist learning”; when the need is vague, let the AI ask three or four questions back, then let it research the implementation path. Doubao can switch among several third-party large models.</li>
+<li><strong>The second work</strong>: from “learning knowledge” to “learning towards a job” — a visualisation of the job chain (task chain, job content, outputs, skills needed), with skill points flowing back into the study page, and finally the whole workflow frozen into a skill for reuse.</li>
+<li><strong>Continuity across devices</strong>: phone and computer on the same account; a task half-finished on the computer can be checked on the phone and given extra instructions while the computer keeps executing.</li>
+</ul>
+<h4>Ideas and suggestions for readers</h4>
+<ul>
+<li><strong>Set the direction first, then let the AI start.</strong> Keep “what to do, and to what level” in your own hands; the AI handles the breakdown and the execution.</li>
+<li><strong>When the need is vague, let the AI ask you questions.</strong> Having it ask three or four questions to pin down the goal is more practical than squeezing out a prompt by force.</li>
+<li><strong>Freeze repeated workflows into a skill.</strong> The second time you do the same kind of task, you don’t have to describe the need from zero all over again.</li>
+<li><strong>A demo is not a hands-on test; check the finished product yourself.</strong> Commenters have reported generated pages where the title and the body text don’t match; treat it as a tool for “quickly producing a first draft.”</li>
+<li><strong>Confirm the boundaries before using it.</strong> Doubao Work’s standalone client currently supports desktop only, with additional entry points inside the Doubao client and inside Feishu (Feishu requires V7.75 or above); the team subscription is officially priced at ¥166/seat/month (¥1,988/seat/year in total on annual billing), including 2,000 points/seat/month, and AI usage packages can be bought on top.</li>
+<li><strong>Stay clear-headed about “sponsored content” suspicions.</strong> The creator is an institution-verified account; several comments in the comments section question whether the video is a 商单 (a paid placement); as of collection, the creator had not responded, and the matter is unverified. Treat the video as a workflow reference, not as an independent review.</li>
+</ul>
+<p class="src">Original: Bilibili video 《敢学愿意学会学，我用豆包工作练了一遍》 (“Dare to learn, be willing to learn, know how to learn — I ran through it once with Doubao Work”) (creator “像素范”, 2026-11-21)<br><a href="https://www.bilibili.com/video/BV1AFyYztEQA/" target="_blank" rel="noopener">https://www.bilibili.com/video/BV1AFyYztEQA/</a></p>
+</div></dialog>
+    <dialog class="modal detail pub" id="shareDetail3" aria-labelledby="shareDetailTitle3">
+      <div class="lz"><div class="detail-head">
+        <h3 id="shareDetailTitle3">一条「普通人学 AI」的路径：方法三步，卡点却在梯子和账单上</h3>
+        <button type="button" class="pill" data-close autofocus>关闭</button>
+      </div>
+      <span class="tag">摘要 · 订单 #3</span>
+      <p><strong>一句话摘要：</strong>17 分钟里他主要不是演示功能，而是给一套三段式口径——方向自己定、状态让 AI 问出来、资料交给工具去搜，收工前把产物存进本地笔记；门槛被他放在安装与网络环境上（自称「80% 卡在网络环境」），评论区则改写得具体：卡在梯子、境外支付和 token 账单。</p>
+      <h4>大纲要点</h4>
+      <ul>
+        <li><strong>开场先处理「我不配学」</strong>：起心动念是「AI 就是给普通人用的」；门槛只有三档——会打字、会装软件、能说清想要什么。</li>
+        <li><strong>工具链</strong>：国产桌面端（WorkBuddy、豆包桌面、GLM 等）当入口，Hermes 当壳，国外模型推荐 Grok Bot（口播转写拼法不一，实际产品名未核实）；装 Hermes 要连 GitHub，「80% 的地方卡在网络环境」。</li>
+        <li><strong>可照抄的提示词与日程</strong>：以「转新媒体运营岗」为例，让 AI 扒 100 家岗位要求、以简历和作品集为交付；摸底固定「五轮、每轮四问」，每段讲完出 20–30 分钟小测；第 10 天问「离岗位还有多远」，再做音频模拟面试。</li>
+        <li><strong>「测状态」最不能省</strong>：定方向是「不定方向就没有判断指标」；测状态靠 AI 提问出题、一题一问。片中「笨蛋教程」「下等人」等用词已在评论区引发争议（有评论明确接受「笨蛋」、反对「下等人」），本稿不当结论。</li>
+        <li><strong>找资料要落进本地笔记</strong>：资料交给后台工具搜；他「最建议、没有之一」的是 Obsidian，看重本地存储与可接 MCP；每天关机前让 AI 把所学、错题、明日计划写进笔记，换模型也能接着教。</li>
+        <li><strong>自驱力「邪招」</strong>：押金、公开承诺、删文件，乃至拿私人照片和账号抵押、让另一个 AI 改密码——视频未谈风险。编辑注：不建议照做。</li>
+        <li><strong>大冰的例子</strong>：据 UP 主转述（他自己也说「不知道是不是真的」），一位朋友从 2011 年的旧苹果笔记本起步，两个晚上后能用多智能体分工、用 Suno 做歌；但 UP 主随即限定这位朋友「并不是普通人」——编辑观察：全片没有失败样本，这个张力片中没再展开。</li>
+      </ul>
+      <h4>给读者的想法与建议</h4>
+      <ul>
+        <li><strong>先写清要交的东西，再打开工具。</strong>全片演示都从可验收的产出出发——简历、作品集、「离岗位还有多远」；目标落成交付物，指标才存在。</li>
+        <li><strong>「测状态」做成硬流程，但别信自评。</strong>五轮提问、每轮四问、逐题出题；AISA 近 3,400 人实操测评平均仅 46/100，75% 的人高估自己。</li>
+        <li><strong>先算「入场费」，再选路线。</strong>评论区的高赞共识是门槛在稳定网络环境；观众所称的 Grok Bot（名称未核实）30 美元/月且需境外支付，有人卡在密钥与境外支付，也有人不充钱、充 10 元就跑通了学习计划——先试跑再付费。</li>
+        <li><strong>「下等人」「笨蛋」是修辞，不是判定。</strong>高赞长评以一位没见过笔记本的送货小哥为例：不是笨，是环境没给过机会。编辑判断：这是激将话术，不解释学习能力。</li>
+        <li><strong>积累放在能带走的地方。</strong>每天关机前把所学、错题、明日计划写进本地笔记；工具会换，笔记不会。</li>
+        <li><strong>预算按订阅制算。</strong>有观众两天用掉 40% 额度；片中的「抵押照片和账号」式自律手段风险远大于收益，不要照做。</li>
+        <li><strong>把「学不会」拆成「没环境」和「没方法」。</strong>普华永道调研显示，中国内地员工中传统型员工占比仍在四成以上，且面临技能与认知双重落差；韩国经济人协会对 200 家营收千强企业的调查中，68% 认为新人只需基础实务级，而 55% 求职者认为须达高阶——企业要的没那么高，先补环境与方法。</li>
+      </ul>
+      <p class="src">原文：B 站视频《普通人学会AI的完整路径：定方向、测状态、找资料》（UP 主「像素范」，2026-10-23）<br><a href="https://www.bilibili.com/video/BV1SxnW6NEgp/" target="_blank" rel="noopener">https://www.bilibili.com/video/BV1SxnW6NEgp/</a></p>
+    </div><div class="le"><div class="detail-head">
+<h3>A Path for “Ordinary People Learning AI”: Three Method Steps — but the Sticking Points Are the Ladder and the Bill</h3>
+<button type="button" class="pill" data-close>Close</button>
+</div>
+<span class="tag">Summary · Order #3</span>
+<p><strong>One-line summary:</strong> In 17 minutes he is not mainly demonstrating features; he offers a three-part formula — set the direction yourself, let the AI draw out your current state by questioning, and hand the material-hunting to tools, saving the output into local notes before wrapping up. He puts the threshold at installation and the network environment (claiming “80% get stuck on the network environment”), while the comments section rewrites that more concretely: people get stuck on the ladder (梯子 — a tool for getting over the firewall), on overseas payment, and on token bills.</p>
+<h4>Key points</h4>
+<ul>
+<li><strong>The opening deals with “I don’t deserve to learn”</strong>: the starting impulse is “AI is made for ordinary people to use”; the threshold has only three rungs — being able to type, being able to install software, and being able to say clearly what you want.</li>
+<li><strong>The tool chain</strong>: domestic desktop apps (WorkBuddy, Doubao Desktop, GLM and the like) as the entry point, Hermes as the shell, and Grok Bot recommended among foreign models (the name is spelled inconsistently in the spoken transcript, and the actual product name has not been verified); installing Hermes requires connecting to GitHub, and “80% of places get stuck on the network environment.”</li>
+<li><strong>Prompts and a schedule you can copy</strong>: taking “switching to a new-media operations job” as the example — have the AI scrape the requirements of 100 job postings, with a résumé and portfolio as the deliverables; the level-check is fixed at “five rounds, four questions per round,” with a 20–30 minute quiz after each segment; on day 10, ask “how far am I from the job,” then do an audio mock interview.</li>
+<li><strong>“Testing your state” is the step that can’t be skipped</strong>: setting a direction is “without a direction there are no criteria for judgement”; testing your state relies on the AI asking questions and setting problems, one question at a time. Wording in the video such as “笨蛋教程” (“tutorial for idiots”) and “下等人” (“lower-class people”) has already sparked controversy in the comments (some commenters explicitly accept “idiot” but object to “lower-class people”); this summary draws no conclusion from them.</li>
+<li><strong>Materials must land in local notes</strong>: hand the searching to background tools; what he “most recommends, without rival” is Obsidian, valued for local storage and the ability to connect over MCP (Model Context Protocol — a standard way for AI tools to plug into other software); every day before shutting down, have the AI write what you learned, your mistakes and tomorrow’s plan into the notes, so that even if you change models it can keep teaching from where you left off.</li>
+<li><strong>“Dirty tricks” for self-drive</strong>: deposits, public pledges, deleting files, even putting private photos and accounts up as collateral and letting another AI change the password — the video does not discuss the risks. Editor’s note: not recommended.</li>
+<li><strong>The example of Da Bing</strong>: as retold by the creator (who himself says “I don’t know if it’s true”), a friend started from a 2011-era old Apple laptop and, after two evenings, could use multi-agent division of labour and make songs with Suno; but the creator immediately qualifies that this friend “is not an ordinary person” — editor’s observation: the whole video has no failure sample, and this tension is not developed further in it.</li>
+</ul>
+<h4>Ideas and suggestions for readers</h4>
+<ul>
+<li><strong>Write down clearly what you have to deliver before opening any tool.</strong> Every demonstration in the video starts from a checkable output — a résumé, a portfolio, “how far am I from the job”; once the goal becomes a deliverable, criteria exist.</li>
+<li><strong>Make “testing your state” a hard step in the process, but don’t trust self-assessment.</strong> Five rounds of questions, four per round, problems set one by one; in AISA’s hands-on assessment of nearly 3,400 people, the average score was only 46/100, and 75% of people overrated themselves.</li>
+<li><strong>Work out the “entry fee” before choosing a route.</strong> The highly-liked consensus in the comments is that the threshold is a stable network environment; the Grok Bot viewers mention (name unverified) costs US$30/month and needs overseas payment; some people get stuck on API keys and overseas payment, while others got a study plan running without paying anything, or on ¥10 — test-run first, pay later.</li>
+<li><strong>“Lower-class people” and “idiot” are rhetoric, not verdicts.</strong> A highly-liked long comment gives the example of a delivery rider who had never seen a laptop: not stupid — his environment never gave him the chance. Editorial judgement: this is goading rhetoric; it explains nothing about learning ability.</li>
+<li><strong>Keep your accumulation somewhere you can take with you.</strong> Every day before shutting down, write what you learned, your mistakes and tomorrow’s plan into local notes; tools change, notes don’t.</li>
+<li><strong>Budget on a subscription basis.</strong> One viewer used up 40% of a quota in two days; self-discipline devices of the “photos and accounts as collateral” kind carry risks far outweighing the benefits — don’t copy them.</li>
+<li><strong>Split “I can’t learn it” into “no environment” and “no method.”</strong> PwC research shows that traditional employees still make up over 40% of mainland China’s workforce and face a double gap in skills and awareness; in a survey by the Korea Economic Association of 200 companies among the top thousand by revenue, 68% thought new hires only needed basic, practical-level skills, while 55% of jobseekers thought they needed to reach an advanced level — employers ask for less than people think; fix the environment and the method first.</li>
+</ul>
+<p class="src">Original: Bilibili video 《普通人学会AI的完整路径：定方向、测状态、找资料》 (“The complete path for ordinary people to learn AI: set a direction, test your state, find materials”) (creator “像素范”, 2026-10-23)<br><a href="https://www.bilibili.com/video/BV1SxnW6NEgp/" target="_blank" rel="noopener">https://www.bilibili.com/video/BV1SxnW6NEgp/</a></p>
+</div></dialog>
+    <dialog class="modal detail pub" id="shareDetail5" aria-labelledby="shareDetailTitle5">
+      <div class="lz"><div class="detail-head">
+        <h3 id="shareDetailTitle5">55 分钟把 AI 黑话拆回原样：这套 13 期入门课，真正教的是判断而不是工具</h3>
+        <button type="button" class="pill" data-close autofocus>关闭</button>
+      </div>
+      <span class="tag">摘要 · 订单 #5</span>
+      <p><strong>一句话摘要：</strong>B 站 UP 主卡普迪姆把第一季 13 期拼成 55 分钟总集篇，从提示词讲到 Agent 成本，核心是分清「程序」与「模型」两种工具、再把 AI 当能力放大器——学 AI 的落点不是追新名词，而是保持好奇、自己拍板。</p>
+      <p>这片子是什么：2026 年 8 月 1 日到 9 月 23 日，卡普迪姆更完第一季 13 期（每期 2–7 分钟），10 月 13 日拼成 54:57 总集篇，简介称「第一季全 13 期完整连在一起」并给出 14 段目录时间码。13 集时长逐条相加 3305 秒、总集篇 3297 秒，差 8 秒，支持「整段拼接、未做实质重剪」的判断（元数据不能证明是否重录导语，本刊不写「确认未重剪」）。UP 主自称「爱因」，全片用《MyGO!!!!!》的角色和梗举例；最高赞评论（2217 赞）是「看完了，现在我想补 mygo」。取材说明：语音为本刊自跑 ASR 转写、非官方字幕，专名误识较多（如免费模型名转写作「混缘3／混源3／會員3」，疑为混元 3，未核实），引述以大意为准、关键结论标时间码。</p>
+      <h4>大纲要点</h4>
+      <ul>
+        <li><strong>阶段一 · 为什么重讲一遍（00:00–03:38）</strong>：先打靶「一周学会 AI」「领先 99%」式标题与满屏黑话——「翻了一晚上，没有一个词告诉我它到底是什么」。三年变化压成一句：2022 年花 100 块买 ChatGPT 账号，到 2026 年 7 月底片中称 DeepSeek 发布 V4 Flash 正式版，「智能变便宜了」。两句流行话被拆掉：AI 淘汰不了你（它就在你手机里），也踢不了你（它不知道你要什么）；洗车反例说明只会一问一答等于只用到它最笨的一面。方法论：把名词一个个拆回本来的样子，既不神话也不轻视。</li>
+        <li><strong>阶段二 · 提示词与「学 AI」的定义（03:38–09:50）</strong>：提示词不是魔法咒语，是写给 AI 的工作说明书，图和代码也是。具体度决定成败（「带包薯片」会拿回抹茶味，写清货架层数、口味、第二包半价才不会错）。他天天用的办法是双窗口：一个干活、一个当「提示词教练」，答错了就问干活窗口「你刚才为什么会理解错我的意思」，把原因丢给教练重写。「学 AI」的定义在 08:57：与具体技术无关，要学的是保持好奇、勇于实践两种思维模式。</li>
+        <li><strong>阶段三 · 设备、第一个 Agent、程序与模型的分工（09:50–26:36）</strong>：设备按需求分层——只写提示词手机够用；让 Agent 做 PPT、表格、网页需要电脑但不必高配（模型跑在厂商服务器上）；多 Agent 并行才轮到更强 CPU 和更大内存（是内存不是硬盘）；结论「先别急着买」。入门第一步是今天就用它解决一个具体问题，他推荐 WorkBuddy 练手并在置顶下回复里称「本期视频不是商单」（评论区另有一条他本人的一级评论，措辞略异，两条不并引）。核心分工：模型是训练出来的东西，应用（harness）是包在外面能读文件、调工具的那层，两者合起来才是 Agent；过程确定、答案唯一的事（账单、几百张照片重命名）交给 AI 写程序跑，跑一万次结果都一样；规则写不出来的事（语音转文字、理解一段话）才交给模型。「大」模型的意义在于：一个模型换一句提示词就换一种活，这是他说的「涌现」。</li>
+        <li><strong>阶段四 · 钱花在哪：token、上下文、缓存（26:36–38:08）</strong>：计费单位是 token 不是字（片中称 DeepSeek 官方换算约 1 个汉字 0.6 token，换 GPT 就不是这个数）。上下文每轮全量重发：第一轮几百 token，二十轮后几万，同样三个字贵几十倍；窗口装得下不等于记得清，六七成满就该压缩或新开。省钱实操：换话题开新对话，同材料反复用就别换；别整份日志往里贴。缓存规则只有一句「前面别动，一直往后加」；但他泼冷水：缓存命中率不等于 Agent 能力——「缓存应服务于任务，而不是让任务服务于缓存」。</li>
+        <li><strong>阶段五 · 怎么用、还学什么、复习（38:08–54:56）</strong>：能不能直接听 AI 的，标准是「如果这一次答错了，我承受得起吗」——番茄炒蛋无所谓，农药、药物、钱不行。三类风险：幻觉、不稳定性（同一题这次错下次对）、迎合（片中原话是「被训练得更加温暖……更容易迎合用户原本就错误的观点」，本刊概括为谄媚）。对策：重要的事让它自查、换个产品再问、点进原始论文与官方文档，「最后那一下信不信，得你自己来」。AI 是「能力放大器」：放大判断，也放大错误。结尾拒绝「追赶上」：借 learning rate 比喻，水太冷拧一点，别在冷热之间横跳。收尾用「整理相册」流程图串起整季并留三道复习题。</li>
+      </ul>
+      <h4>评论区在讨论什么</h4>
+      <p>已采 833 条一级评论（接口总数 2,576，样本偏热门页）。最集中的分歧是「到底还要不要专门学」：反方说「不用学啊，直接问就行了」（92 赞）；正方指出真小白「不是不肯问，是不知道问什么」（116 赞），以及「工具很强大，但我的语言逻辑组织不出措辞」（151 赞）。</p>
+      <h4>给读者的想法与建议</h4>
+      <ul>
+        <li><strong>把它当「地图」，不要当「教程」。</strong>13 个主题平均 4 分钟，任何一个都讲不到能上手：先记结构与名词对应，看完再挑当下真需要的那一集重看（13 集 BV 号见成稿来源区的「第一季 13 集清单」）。</li>
+        <li><strong>最该带走的是「程序 / 模型」这条分界线</strong>，判据是规则能不能写出来：规则确定就让它写脚本，不确定才用对话。</li>
+        <li><strong>双窗口改提示词成本最低</strong>：一个干活窗口加一个教练窗口，第一次就用在你最常犯的错上。顺带：评论区有三条高赞独立嫌本片文案「AI 味」重——结构可以学，腔调不必学。</li>
+        <li><strong>成本那一章带着「时点」读</strong>：缓存时长、模型版本、价格都是 2026 年 8–9 月录制口径，厂商都在改；唯一不过期的是 append-only 这条机制原理。</li>
+        <li><strong>「AI 都会了还学什么」不是鸡汤，是方法</strong>：拿 learning rate 反对「一有新风向就调头」，落点是自己能不能判断要不要更新。片中留的作业值得真做一遍：把第一集记下的问题加上背景、加上「如果我错了我最可能错在哪」，再问一次，对比两次回答。</li>
+      </ul>
+      <p>两处未核实与一处缺口（非建议，仅供核对）：片中引述的《我不得不把才华埋葬在昨天》作者身份、片中称陶哲轩在 2026 年国际数学家大会的演讲内容，本刊均未做独立核验（未核实，不当作事实引用）；全片只在讲中转站时提了一句数据隐私，没系统讨论合规与企业内使用边界。</p>
+      <p class="src">原文：B 站视频《【Re:从零开始的AI学习】第一季总集篇｜从入门到用好 AI》（UP 主「卡普迪姆」，2026-10-13）<br><a href="https://www.bilibili.com/video/BV1VZWc6dECG/" target="_blank" rel="noopener">https://www.bilibili.com/video/BV1VZWc6dECG/</a></p>
+    </div><div class="le"><div class="detail-head">
+<h3>55 Minutes That Take AI Jargon Apart and Put It Back Plainly: What This 13-Episode Beginner Course Really Teaches Is Judgement, Not Tools</h3>
+<button type="button" class="pill" data-close>Close</button>
+</div>
+<span class="tag">Summary · Order #5</span>
+<p><strong>One-line summary:</strong> Bilibili creator 卡普迪姆 (Capudim) stitches the 13 episodes of Season 1 into a 55-minute compilation, running from prompts to the cost of Agents; the core is telling two kinds of tools apart — “programs” and “models” — and then treating AI as an amplifier of ability: the point of learning AI is not chasing new buzzwords, but staying curious and making the final call yourself.</p>
+<p>What this video is: from 1 August to 23 September 2026, 卡普迪姆 finished the 13 episodes of Season 1 (2–7 minutes each), and on 13 October stitched them into a 54:57 compilation whose description calls it “all 13 episodes of Season 1, complete and joined together” and gives a 14-part timestamped table of contents. The 13 episodes’ running times add up to 3,305 seconds, the compilation to 3,297 seconds — a difference of 8 seconds, which supports the judgement “joined end to end, with no substantial re-editing” (metadata cannot prove whether the introductions were re-recorded, so this summary does not write “confirmed unre-edited”). The creator calls himself “爱因”; throughout, he uses characters and memes from <em>MyGO!!!!!</em> as examples; the most-liked comment (2,217 likes) is “finished it — now I want to catch up on MyGO.” A note on sources: the speech was transcribed with this publication’s own ASR (automatic speech recognition) run, not official subtitles, and proper names are often misrecognised (for instance, a free model’s name is transcribed as “混缘3 / 混源3 / 會員3”, suspected to be 混元 3 — Hunyuan 3 — and unverified); quotations follow the general sense, with timecodes marked for key conclusions.</p>
+<h4>Key points</h4>
+<ul>
+<li><strong>Stage one · Why go over it all again (00:00–03:38)</strong>: first he takes aim at titles like “learn AI in a week” and “ahead of 99%” and at a screen full of jargon — “I flipped through it all night, and not one word told me what it actually is.” Three years of change compressed into one line: in 2022, spending ¥100 to buy a ChatGPT account; by the end of July 2026, the video says, DeepSeek released the official V4 Flash — “intelligence has become cheap.” Two popular claims are taken apart: AI can’t eliminate you (it is right there in your phone), and it can’t kick you aside either (it doesn’t know what you want); the car-washing counterexample shows that only asking and answering, one question at a time, uses only its dumbest side. The method: take the nouns apart one by one and put them back as what they originally are — neither mythologise nor dismiss.</li>
+<li><strong>Stage two · Prompts and a definition of “learning AI” (03:38–09:50)</strong>: a prompt is not a magic spell; it is a work specification written for the AI, and images and code count as prompts too. Specificity decides success or failure (“bring a bag of crisps” gets you the matcha flavour back; write down the shelf level, the flavour and the second bag at half price, and it won’t go wrong). The method he uses every day is two windows: one does the work, one acts as a “prompt coach”; when the working window answers wrongly, ask it “why did you misunderstand me just now,” and throw the reason to the coach to rewrite. The definition of “learning AI” comes at 08:57: it has nothing to do with specific technology — what is to be learned is two modes of thinking, staying curious and daring to practise.</li>
+<li><strong>Stage three · Devices, your first Agent, and the division of labour between programs and models (09:50–26:36)</strong>: devices are tiered by need — a phone is enough for writing prompts alone; letting an Agent make presentations, spreadsheets and web pages needs a computer, but not a high-end one (the model runs on the vendor’s servers); only running multiple Agents in parallel brings in a stronger CPU and more memory (memory, not hard disk); the conclusion is “don’t rush to buy.” The first step for a beginner is to use it today to solve one specific problem; he recommends WorkBuddy for practice, and states in a reply under his pinned comment “this video is not sponsored content” (the comments section also holds a top-level comment by him with slightly different wording; the two are not quoted together). The core division of labour: a model is something trained; an application (the harness — the layer wrapped around the model that can read files and call tools) is the outer layer; only the two together make an Agent. Give tasks whose process is fixed and whose answer is unique (bills, renaming several hundred photos) to AI-written programs — run them ten thousand times and the result is the same; give tasks whose rules cannot be written down (speech to text, understanding a passage) to the model. The point of a “large” model is that one model, given a different prompt, does a different job — this is what he calls “emergence.”</li>
+<li><strong>Stage four · Where the money goes: tokens, context, cache (26:36–38:08)</strong>: the billing unit is the token, not the character (the video says DeepSeek’s official conversion is roughly 1 Chinese character = 0.6 tokens; with GPT the number is different). The context is re-sent in full every round: a few hundred tokens in the first round, tens of thousands after twenty rounds, and the same three characters cost dozens of times more; a window that can hold everything is not the same as remembering it clearly — at sixty to seventy percent full, you should compress or start fresh. Money-saving practice: open a new conversation when the topic changes; if you use the same material repeatedly, don’t switch; don’t paste whole logs in. The cache rule is a single sentence: “don’t touch the front; keep appending at the back” (append-only — new content is only ever added at the end, which is what makes the cached prefix reusable); but he pours cold water on it: a high cache hit rate is not the same as Agent capability — “the cache should serve the task, not make the task serve the cache.”</li>
+<li><strong>Stage five · How to use it, what else to learn, revision (38:08–54:56)</strong>: whether you can take the AI’s word directly comes down to one standard: “if it gets this one wrong, can I bear it?” — tomato-and-egg stir-fry doesn’t matter; pesticides, medicine and money do. Three kinds of risk: hallucination; instability (the same question, wrong this time and right next time); and sycophancy (in the video’s own words, it is “trained to be warmer… more likely to pander to the user’s originally wrong views,” which this summary generalises as flattery). Countermeasures: for important matters, make it check itself, ask another product, and click through to the original papers and official documents — “that last call on whether to believe it is yours to make.” AI is an “amplifier of ability”: it amplifies judgement, and it amplifies error too. The ending refuses “catching up”: borrowing the learning-rate metaphor (how big a step a learning algorithm takes at a time), if the water is too cold, turn it a little; don’t keep jumping between hot and cold. It closes by stringing the whole season together with an “organising the photo album” flowchart and leaving three revision questions.</li>
+</ul>
+<h4>What the comments section is discussing</h4>
+<p>833 top-level comments were collected (the interface reports 2,576 in total; the sample leans towards the popular pages). The sharpest disagreement is “do you still need to learn this specially at all”: the opposing side says “no need to learn — just ask directly” (92 likes); the supporting side points out that true beginners “aren’t unwilling to ask — they don’t know what to ask” (116 likes), and that “the tools are powerful, but my language and logic can’t organise the wording” (151 likes).</p>
+<h4>Ideas and suggestions for readers</h4>
+<ul>
+<li><strong>Treat it as a “map,” not a “tutorial.”</strong> Thirteen topics at an average of 4 minutes each — none of them goes deep enough to get you started: memorise the structure and which noun maps to what first, then pick the one episode you genuinely need right now and rewatch it (the BV numbers of the 13 episodes are in the “Season 1 episode list” in the sources area of the finished draft).</li>
+<li><strong>The thing most worth taking away is the “program / model” dividing line</strong>, and the test is whether the rules can be written down: if the rules are fixed, have it write a script; if they aren’t, use conversation.</li>
+<li><strong>The two-window prompt fix is the cheapest</strong>: one working window plus one coach window — use it first on the mistake you make most often. In passing: three highly-liked comments in the comments section independently complain that this video’s script has a heavy “AI flavour” — the structure is worth learning from; the tone doesn’t have to be.</li>
+<li><strong>Read the cost chapter with its “point in time” attached</strong>: cache durations, model versions and prices are all as recorded in August–September 2026, and the vendors keep changing them; the only part that doesn’t expire is the append-only mechanism.</li>
+<li><strong>“The AI can do it all — what is there left to learn” is not chicken soup; it is method</strong>: using the learning rate against “turning around the moment there is a new trend,” the landing point is whether you can judge for yourself whether an update is needed. The homework the video leaves is worth actually doing once: take the question you noted down in episode one, add background, add “if I’m wrong, where am I most likely to be wrong,” and ask again — then compare the two answers.</li>
+</ul>
+<p>Two unverified items and one gap (not suggestions; for checking only): the identity of the author of 《我不得不把才华埋葬在昨天》 (“I had to bury my talent in yesterday”) quoted in the video, and the content of Terence Tao’s speech at the 2026 International Congress of Mathematicians as described in the video, have not been independently verified by this publication (unverified; not cited as fact); data privacy gets only one mention, when relay stations are discussed, and the video nowhere systematically addresses compliance or the boundaries of use inside companies.</p>
+<p class="src">Original: Bilibili video 《第一季总集篇｜从入门到用好 AI》 (“[Re: Learning AI from Zero] Season 1 compilation | From getting started to using AI well”) (creator “卡普迪姆”, 2026-10-13)<br><a href="https://www.bilibili.com/video/BV1VZWc6dECG/" target="_blank" rel="noopener">https://www.bilibili.com/video/BV1VZWc6dECG/</a></p>
+</div></dialog>
+    <dialog class="modal detail pub" id="shareDetail11" aria-labelledby="shareDetailTitle11">
+      <div class="lz"><div class="detail-head">
+        <h3 id="shareDetailTitle11">换 AI 不丢上下文：3 类本地记忆文档怎么搭</h3>
+        <button type="button" class="pill" data-close autofocus>关闭</button>
+      </div>
+      <span class="tag">摘要 · 订单 #11</span>
+      <p><strong>一句话摘要：</strong>如果你正用 Claude、Codex、Gemini 或 WorkBuddy，又怕换工具后要重新交代自己是谁、任务做到哪，这支视频讲的是把背景、进度和文件夹规则写成 3 类本地纯文本，让不同 AI 开工前先读同一套材料；不过标题和口播称“6 个 AI 工具”，实际只点名 4 个。</p>
+      <p>视频作者说，他今年至少用过六个 AI 工具，这套本地文档跑了大半年。模型升级快，哪个好用就切哪个，麻烦的是换工具后重新介绍自己、找回任务进度。他的办法是把个人信息、任务进展和文件夹规则从聊天记录里拿出来，存成本地纯文本，用 Obsidian 管理。</p>
+      <h4>大纲要点</h4>
+      <ul>
+        <li><strong>先把上下文从聊天记录搬到本地。</strong>背景、进度和规则都放电脑本地；账号受限也不担心数据丢失，换模型不用从零开始。〔字幕：开头与结尾〕</li>
+        <li><strong>第一类是 AI 的默认入口文件，用几行指向同一套资料。</strong>Claude、Codex、Gemini 各自默认读自己的文件，命名不同且不能改；他在 CLAUDE.md、AGENTS.md、GEMINI.md 里只写“开工前先读对应文件”，再读 USER.md（我是谁、项目、思考习惯）和 SOUL.md（如直接做事别铺垫、先查资料再提问）。〔字幕：第一类文档〕</li>
+        <li><strong>第二类是一篇任务笔记，装下目标、下一步、带时间的进展和资料链接。</strong>Obsidian 笔记里放背景目标、下一步行动、进展记录、背景资料，资料用能互相跳转的双链放进去。把笔记发给 AI，它就知道事情到哪、其他 AI 做了什么，也能用不同模型跑同一任务找折中方案。〔字幕：第二类文档〕</li>
+        <li><strong>第三类是文件夹里的 README，相当于给 AI 的操作说明书。</strong>主要文件夹下放 README，规定 AI 进来先读它而不是自己找文件；不同文件夹规则不同，比如卡片区只增加不减少、引用图片要有完整路径，时间区日志只允许追加不整理。README 最下面还放带时间的 AI 历史进展记录。〔字幕：第三类文档〕</li>
+      </ul>
+      <h4>给读者的想法与建议</h4>
+      <ul>
+        <li><strong>先建一个本地文件夹，放三样东西。</strong>如果你正用着两三个 AI 工具：一份写你是谁和项目，一份写 AI 做事规则，一篇任务笔记记目标、下一步和带时间的进展；换工具时把任务笔记和入口文件一起交给新 AI。</li>
+        <li><strong>别把“打通 6 个”当成现成兼容清单。</strong>标题说“6 个”实际只点名 4 个，先拿正在用的那个试起。</li>
+      </ul>
+      <p class="src">原文：B 站视频《【无痛换AI】3类记忆文档，打通6个AI工具+Obsidian》（UP 主「Kiven大汉堡」，2026-11-25；本稿依据 B 站 AI 字幕转写）<br><a href="https://www.bilibili.com/video/BV1TTyrzdEcF/" target="_blank" rel="noopener">https://www.bilibili.com/video/BV1TTyrzdEcF/</a></p>
+    </div><div class="le"><div class="detail-head">
+<h3>Switch AIs Without Losing Context: How to Build 3 Kinds of Local Memory Documents</h3>
+<button type="button" class="pill" data-close>Close</button>
+</div>
+<span class="tag">Summary · Order #11</span>
+<p><strong>One-line summary:</strong> If you use Claude, Codex, Gemini or WorkBuddy and dread having to re-explain who you are and where a task stands every time you switch tools, this video is about writing your background, your progress and your folder rules into 3 kinds of local plain-text documents, so that different AIs read the same set of materials before they start work; note, though, that the title and narration claim “6 AI tools” while only 4 are actually named.</p>
+<p>The video’s creator says he has used at least six AI tools this year, and that this local-document setup has been running for over half a year. Models improve fast, so he switches to whichever works best; the hassle is that after switching, he has to introduce himself all over again and recover where his tasks stand. His fix is to take personal information, task progress and folder rules out of chat histories, store them as local plain text, and manage them with Obsidian.</p>
+<h4>Key points</h4>
+<ul>
+<li><strong>Move context out of chat histories and onto your own computer first.</strong> Background, progress and rules all live locally; if an account is restricted you don’t have to worry about losing the data, and switching models doesn’t mean starting from zero. [Subtitles: opening and closing]</li>
+<li><strong>The first kind is the AI’s default entry file, using a few lines to point to one shared set of materials.</strong> Claude, Codex and Gemini each read their own default file, with different names that can’t be changed; in CLAUDE.md, AGENTS.md and GEMINI.md he writes only “read the corresponding files before starting work,” and then to read USER.md (who I am, my projects, how I think) and SOUL.md (for example: get straight to work, no preamble; check sources before asking questions). [Subtitles: the first kind of document]</li>
+<li><strong>The second kind is a single task note holding the goal, the next steps, time-stamped progress and links to materials.</strong> The Obsidian note contains background and goals, next actions, a progress log and background materials, with the materials placed in it as bidirectional links — links that jump in both directions — so they connect to one another. Send the note to an AI and it knows where things stand and what other AIs have done — and you can also run the same task through different models to find a compromise solution. [Subtitles: the second kind of document]</li>
+<li><strong>The third kind is a README inside each folder — effectively an instruction manual for the AI.</strong> A README goes in each main folder, telling the AI to read it first when it enters instead of hunting for files itself; rules differ by folder — for example, the cards area is add-only, never remove; references to images must use full paths; logs in the time area may only be appended, never tidied up. At the very bottom of the README there is also a time-stamped record of the AI’s past progress. [Subtitles: the third kind of document]</li>
+</ul>
+<h4>Ideas and suggestions for readers</h4>
+<ul>
+<li><strong>Start with one local folder and three things in it.</strong> If you regularly use two or three AI tools: one document saying who you are and your projects, one with rules for how the AI should work, and one task note recording the goal, the next steps and time-stamped progress; when you switch tools, hand the task note and the entry file to the new AI together.</li>
+<li><strong>Don’t take “connects 6 tools” as a ready-made compatibility list.</strong> The title says “6” but only 4 are actually named — start by trying it with the tool you already use.</li>
+</ul>
+<p class="src">Original: Bilibili video 《3类记忆文档，打通6个AI工具+Obsidian》 (“Switch AIs painlessly: 3 kinds of memory documents connecting 6 AI tools + Obsidian”) (creator “Kiven大汉堡”, 2026-11-25; this summary is based on a transcription of Bilibili’s AI subtitles)<br><a href="https://www.bilibili.com/video/BV1TTyrzdEcF/" target="_blank" rel="noopener">https://www.bilibili.com/video/BV1TTyrzdEcF/</a></p>
+</div></dialog>
+  </section>
+
+  <div class="zig teal"></div>
+
+  <!-- 三、非 AI 主线旧文归档 -->
+  <section id="offtrack-archive">
+    <span class="tag muted lz">旧文归档 · 非 AI 使用主线</span>
+    <span class="tag muted le">Historical Archive · Outside AI Tips Track</span>
+    <h2 class="lz">站内旧文归档</h2>
+    <h2 class="le">Historical Articles Archive</h2>
+    <p class="sec-note lz">不属于新版「普通人理解和使用 AI」主线的历史文章，完整保留独立全文页，不再出现在新版首页主线。</p>
+    <p class="sec-note le">Historical articles outside the new practical-AI track remain accessible on their standalone pages without appearing on the new homepage track.</p>
+    <div class="pub-grid">
+      <article class="card pub">
+        <div>
+          <span class="tag muted lz">旧文归档 · 订单 #9</span>
+          <span class="tag muted le">Archived · Order #9</span>
+          <span class="tag muted lz">核验截至 2026-11-24</span>
+          <span class="tag muted le">Verified as of 2026-11-24</span>
+        </div>
+        <h3 class="lz">黄仁勋重返英伟达：董事会逆转之后，调查并未结束</h3>
+        <h3 class="le">Jensen Huang Returns to Nvidia: After the Board’s Reversal, the Investigation Is Not Over</h3>
+        <p class="meta-line"><span class="lz">主题：公司治理、国会质询与出口管制（成稿于 2026-11-24，文中后续时点未更新）</span><span class="le">Topic: corporate governance, hearings &amp; export controls (written 2026-11-24; later dates not updated)</span></p>
+        <p class="summary lz">英伟达董事会让黄仁勋重返首席执行官岗位，但公司内部调查还没有结论，国会两场质询也仍在日程上：复职改变了谁来管理公司，没有替调查回答任何问题。</p>
+        <p class="summary le">Nvidia’s board has brought Jensen Huang back as chief executive, but the company’s internal investigation has reached no conclusion, and two congressional hearings are still on the schedule: the reinstatement changed who runs the company; it answered none of the investigation’s questions.</p>
+        <div class="acts">
+          <a class="pill" href="../posts/9/"><span class="lz">阅读独立全文页</span><span class="le">Open standalone article</span></a>
+          <a class="pill" href="https://techcrunch.com/2026/11/23/nvidia-reverses-course-and-brings-jensen-huang-back-as-ceo/" target="_blank" rel="noopener"><span class="lz">原始信源</span><span class="le">Original source</span></a>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <footer>
+    <div>
+      <span class="lz"><strong>每日观察 · Daily Observation</strong> — 深度与旧文归档</span>
+      <span class="le"><strong>Daily Observation · 每日观察</strong> — Deep Reads &amp; Archive</span>
+    </div>
+    <div class="foot-links">
+      <a href="../"><span class="lz">返回首页</span><span class="le">Home</span></a>
+      <a href="../#tips"><span class="lz">AI 技巧</span><span class="le">AI Tips</span></a>
+      <a href="../#pool"><span class="lz">点单台</span><span class="le">Order Desk</span></a>
+      <a href="../#orderList"><span class="lz">我的订单·状态</span><span class="le">My Orders</span></a>
+    </div>
+  </footer>
+</main>
+
+<script>(function(){
+  "use strict";
+  var KEY = "qdaily-lang";
+  var TITLES = {
+    zh: "深度与旧文归档｜每日观察",
+    en: "Deep Reads & Archive | Daily Observation"
+  };
+  function setLang(l, persist){
+    document.documentElement.setAttribute("data-lang", l);
+    document.documentElement.setAttribute("lang", l === "en" ? "en" : "zh-CN");
+    if (persist !== false) {
+      try { localStorage.setItem(KEY, l); } catch (e) {}
+    }
+    var bz = document.getElementById("btn-zh"), be = document.getElementById("btn-en");
+    if (bz) bz.setAttribute("aria-pressed", l === "zh" ? "true" : "false");
+    if (be) be.setAttribute("aria-pressed", l === "en" ? "true" : "false");
+    document.title = TITLES[l];
+    document.dispatchEvent(new CustomEvent("qdaily-lang", { detail: l }));
+  }
+  var params = new URLSearchParams(window.location.search);
+  var qLang = params.get("lang");
+  var saved = "zh";
+  if (qLang === "zh" || qLang === "en") {
+    saved = qLang;
+  } else {
+    try { saved = localStorage.getItem(KEY) || "zh"; } catch (e) {}
+  }
+  if (saved !== "en") saved = "zh";
+  var bz = document.getElementById("btn-zh"), be = document.getElementById("btn-en");
+  if (bz) bz.addEventListener("click", function(){ setLang("zh", true); });
+  if (be) be.addEventListener("click", function(){ setLang("en", true); });
+  setLang(saved, false);
+
+  /* Mobile menu drawer */
+  var menuBtn = document.getElementById("menuToggle");
+  var drawer = document.getElementById("mobileDrawer");
+  if (menuBtn && drawer) {
+    menuBtn.addEventListener("click", function(){
+      var open = menuBtn.getAttribute("aria-expanded") === "true";
+      menuBtn.setAttribute("aria-expanded", open ? "false" : "true");
+      drawer.hidden = open;
+    });
+    document.addEventListener("keydown", function(e){
+      if (e.key === "Escape" && !drawer.hidden) {
+        drawer.hidden = true;
+        menuBtn.setAttribute("aria-expanded", "false");
+        menuBtn.focus();
+      }
+    });
+  }
+
+  /* Dialog open/close + backdrop + focus restoration */
+  var lastTrigger = null;
+  function onBackdropClick(dialog, close){
+    dialog.addEventListener("click", function(e){
+      if (e.target !== dialog) return;
+      var b = dialog.getBoundingClientRect();
+      if (e.clientX < b.left || e.clientX > b.right || e.clientY < b.top || e.clientY > b.bottom) close();
+    });
+  }
+  document.querySelectorAll("dialog.detail").forEach(function(dialog){
+    function close(){ dialog.close(); }
+    dialog.querySelectorAll("[data-close]").forEach(function(btn){
+      btn.addEventListener("click", close);
+    });
+    onBackdropClick(dialog, close);
+    dialog.addEventListener("close", function(){
+      if (lastTrigger && typeof lastTrigger.focus === "function") {
+        lastTrigger.focus();
+        lastTrigger = null;
+      }
+    });
+  });
+  document.querySelectorAll("button[data-dialog]").forEach(function(button){
+    button.addEventListener("click", function(){
+      var dialog = document.getElementById(button.dataset.dialog);
+      if (!dialog) return;
+      lastTrigger = button;
+      dialog.showModal();
+      dialog.scrollTop = 0;
+    });
+  });
+})();</script>
+</body>
+</html>
