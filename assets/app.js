@@ -695,6 +695,22 @@ if (tipsBody || tipView) loadTips();
 
 /* 长文：首页 Banner 轮动最新 3–5 条 / 长文页全部倒序，同一数据源 */
 var longData=null, longState="loading";
+/* 长文配图：long.json 里有 image 才显示；没图或图加载失败就退回无图版 */
+function longArt(item, cls){
+  if (!item || !item.image) return null;
+  var box = el("div", cls);
+  var img = document.createElement("img");
+  img.src = ROOT + item.image;
+  img.alt = pickText(item.image_alt);
+  img.width = 960; img.height = 640; img.decoding = "async";
+  if (cls === "long-art") img.loading = "lazy";
+  img.addEventListener("error", function(){
+    if (box.parentNode) box.parentNode.classList.remove("has-art");
+    box.remove();
+  });
+  box.appendChild(img);
+  return box;
+}
 function buildLongBanner(items){
   var isEn = LANG === "en";
   var shell = el("div", "headline-shell"); shell.id = "headline";
@@ -718,7 +734,10 @@ function buildLongBanner(items){
     body.appendChild(el("p", "hl-lede", pickText(item.summary)));
     var a = el("a", "btn primary", isEn ? "Read the article →" : "读全文 →");
     a.href = ROOT + item.url; body.appendChild(a);
-    sl.appendChild(body); track.appendChild(sl); return sl;
+    sl.appendChild(body);
+    var art = longArt(item, "hl-art");
+    if (art) { sl.classList.add("has-art"); sl.appendChild(art); }
+    track.appendChild(sl); return sl;
   });
   viewport.appendChild(track); shell.appendChild(viewport);
   hlEls = { section: shell, track: track, slides: slides, dots: [], counter: counter };
@@ -754,6 +773,7 @@ function renderLong(){
   var grid=el("div","tips-grid");
   items.forEach(function(item,idx){
     var card=el("article","tip-card "+(idx%2?"accent-teal":"accent-coral"));
+    var art=longArt(item,"long-art"); if(art) card.appendChild(art);
     var tags=el("div"); tags.appendChild(el("span","tag coral",LANG==="en"?"Long read":"长文")); card.appendChild(tags);
     card.appendChild(dateLine(item));
     card.appendChild(el("h3","",pickText(item.title)));

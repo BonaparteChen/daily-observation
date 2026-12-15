@@ -12,6 +12,11 @@
       "summary": {
         "zh": "英伟达董事会让黄仁勋重返首席执行官岗位，但公司内部调查还没有结论，国会两场质询也仍在日程上：复职改变了谁来管理公司，没有替调查回答任何问题。",
         "en": "Nvidia’s board has brought Jensen Huang back as chief executive, but the company’s internal investigation has reached no conclusion, and two congressional hearings are still on the schedule: the reinstatement changed who runs the company; it answered none of the investigation’s questions."
+      },
+      "image": "assets/long/post-9.webp",
+      "image_alt": {
+        "zh": "插画：空着的董事会椅子旁放着芯片、放大镜和没合上的调查文件夹",
+        "en": "Illustration: an empty boardroom chair beside a computer chip, a magnifying glass and an open investigation folder"
       }
     },
     {
@@ -25,6 +30,11 @@
       "summary": {
         "zh": "Lean 与 Mathlib 社区认证了黎曼猜想的形式化陈述和证明，但公开材料还没有显示有人读懂了完整论证，克雷数学研究所也仍把这个问题列为未解决。",
         "en": "The Lean and Mathlib communities have certified the formal statement and proof of the Riemann hypothesis, but the public record does not yet show that anyone has understood the complete argument, and the Clay Mathematics Institute still lists the problem as unsolved."
+      },
+      "image": "assets/long/post-8.webp",
+      "image_alt": {
+        "zh": "插画：彩色积木拼成的数学螺旋，盖着机器复核的勾选章，旁边还有散落的积木",
+        "en": "Illustration: a mathematical spiral built from colorful blocks, stamped with a machine-check tick, with loose blocks beside it"
       }
     },
     {
@@ -38,6 +48,11 @@
       "summary": {
         "zh": "美国部分职业的年轻人就业落后于低 AI 暴露职业的同龄人，但不少受访招聘决策者仍偏好有学位的候选人；对大学和求职者来说，更具体的问题是新人还有多少机会练手，又能拿什么证明自己会做事。",
         "en": "Young workers in some US occupations are falling behind their peers in low-AI-exposure occupations, yet many surveyed hiring decision-makers still prefer candidates with degrees; for universities and jobseekers, the more concrete questions are how many chances newcomers still get to practise, and what they can offer as proof that they can do the work."
+      },
+      "image": "assets/long/post-7.webp",
+      "image_alt": {
+        "zh": "插画：底部变窄的职业梯子、入门小门和挂在信号牌上的毕业证书",
+        "en": "Illustration: a career ladder narrowing at the bottom, a small entry doorway and a diploma on a signal post"
       }
     },
     {
@@ -51,6 +66,11 @@
       "summary": {
         "zh": "一个近 50 岁的电脑小白，通宵学 AI，把账号冲到被风控锁定，还继续充钱买流量——这个故事被用来论证「敢学」比天赋更能拉开差距。把这句话放进现有证据里，它只能当入场券，当不了解释项。",
         "en": "A computer novice of nearly 50 stayed up all night learning AI, pushed his token plan to the top until his account was locked by risk controls, and still kept paying for more traffic — this story is used to argue that “daring to learn” opens a bigger gap than talent. Put that claim against the existing evidence, and it can serve as a ticket in, but not as an explanation."
+      },
+      "image": "assets/long/post-6.webp",
+      "image_alt": {
+        "zh": "插画：深夜台灯下学电脑的中年人，旁边是入场券和敞开的门",
+        "en": "Illustration: a middle-aged man learning on a laptop late at night, beside an admission ticket and an open door"
       }
     }
   ]
