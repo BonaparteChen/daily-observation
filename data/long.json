@@ -2,6 +2,24 @@
   "schema_version": "1.0",
   "items": [
     {
+      "id": "post-10",
+      "published_at": "2026-12-16",
+      "url": "posts/10/",
+      "title": {
+        "zh": "AI 说“学了也白学”：一条 21 分钟的“真相”视频，哪些对得上原件、哪些只是话",
+        "en": "AI Says \"What You Learn Is Wasted\": A 21-Minute \"Truth\" Video — and What Actually Matches the Official Record"
+      },
+      "summary": {
+        "zh": "12 月 15 日傍晚，B 站 UP 主“在下刀哥”发了一条 21 分钟的视频，说向 GPT-6.3 Astra Ultra 要来了“AI 不愿意告诉人类的 10 个定理”，第一条就是“学了也白学”。对上同一天上午国家统计局发布的 1—11 月数据、以及 OECD 12 月 1 日的一份雇主与员工调查，这篇把视频里的话分成三层：能核的官方数字、“AI 的输出”、作者的判断与举例——再说到你明天做选择时哪一层用得上。",
+        "en": "On the evening of December 15, the Bilibili creator Zaixia Daoge posted a 21-minute video claiming he had asked GPT-6.3 Astra Ultra for \"10 theorems AI won't tell humans,\" the first of them \"what you learn is wasted.\" Set against the January–November figures the National Bureau of Statistics released that same morning and a December 1 OECD survey of employers and workers, this piece sorts the video's claims into three layers: official numbers you can check, \"AI's output,\" and the author's own judgments and anecdotes — then gets to which layer is of any use to you when you make a choice tomorrow."
+      },
+      "image": "assets/long/post-10.webp",
+      "image_alt": {
+        "zh": "孟菲斯风格的贴纸插画：电脑屏幕里蹦出一张长长的清单，旁边一只放大镜对着一叠统计报表逐项核对。",
+        "en": "Memphis-style sticker illustration: a long checklist popping out of a computer screen while a magnifying glass checks a stack of statistics tables item by item."
+      }
+    },
+    {
       "id": "post-9",
       "published_at": "2026-11-24",
       "url": "posts/9/",

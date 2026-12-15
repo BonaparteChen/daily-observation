@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-lang="zh">
+<head>
+<meta charset="UTF-8">
+<!-- Bilingual build (Plan A): the article body is chunked into paired blocks — class "lz" (Chinese, verbatim original) and class "le" (English translation). CSS keyed on <html data-lang="zh|en"> hides the inactive language; the toggle flips data-lang, persists the choice in localStorage (key "qdaily-lang") and defaults to Chinese. Fonts are self-hosted (../../assets/fonts/). --><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI 说“学了也白学”：一条 21 分钟的“真相”视频，哪些对得上原件、哪些只是话｜每日观察 · 深度思考</title>
+<link rel="stylesheet" href="../../assets/fonts/fonts.css"><style>
+:root{
+--coral:#ff5a4e; --teal:#0e9594; --sun:#ffc531; --pink:#ff8fb2;
+--bg:#fff6e9; --surface:#fffdf7; --ink:#1d1a16; --muted:#6f675c;
+--border:#1d1a16; --dot:rgba(29,26,22,.10);
+--shadow:6px 6px 0 rgba(29,26,22,.9);
+}
+@media (prefers-color-scheme: dark){
+:root{ --bg:#171512; --surface:#221f1b; --ink:#f5ecdd; --muted:#b8ab98;
+--border:#f5ecdd; --dot:rgba(245,236,221,.10); --shadow:6px 6px 0 rgba(0,0,0,.85);}
+}
+*{box-sizing:border-box}
+body{margin:0; color:var(--ink); background-color:var(--bg);
+background-image:radial-gradient(var(--dot) 1.6px, transparent 1.7px);
+background-size:22px 22px;
+font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,sans-serif;
+line-height:1.85; font-size:16.5px}
+main{max-width:780px; margin:0 auto; padding:34px 20px 70px}
+a{color:var(--teal); font-weight:700}
+.back{display:inline-block; margin-bottom:22px; text-decoration:none;
+border:2.5px solid var(--border); border-radius:999px; padding:2px 14px;
+background:var(--surface); color:var(--ink); font-weight:800; font-size:14px;
+box-shadow:3px 3px 0 rgba(29,26,22,.8)}
+.tag{display:inline-block; font-size:12.5px; font-weight:800; padding:1px 10px;
+border:2.5px solid var(--border); border-radius:999px; background:var(--coral);
+color:#fff; transform:rotate(-1.5deg); margin-bottom:12px}
+h1{font-size:clamp(25px,4.6vw,36px); line-height:1.35; margin:0 0 14px}
+.meta{color:var(--muted); font-size:14px; margin:0 0 20px; overflow-wrap:anywhere; word-break:break-word}
+.lede{font-size:18px; font-weight:600; border-left:6px solid var(--sun);
+padding:4px 0 4px 16px; margin:0 0 26px}
+h2{font-size:21px; margin:34px 0 10px; text-decoration:underline wavy var(--sun) 3px;
+text-underline-offset:6px}
+p{margin:10px 0}
+ul{margin:8px 0; padding-left:22px}
+li{margin:6px 0; overflow-wrap:anywhere; word-break:break-word}
+.src-list{font-size:14.5px}
+.src-list li{margin:8px 0; overflow-wrap:anywhere}
+.note{color:var(--muted); font-size:14px}
+footer{margin-top:44px; color:var(--muted); font-size:13.5px}
+
+/* ============================================================
+   Bilingual layer (full rollout, Plan A): paired .lz (Chinese,
+   verbatim) / .le (English) blocks; CSS keyed on <html data-lang>
+   hides the inactive language. Fonts are self-hosted — see
+   ../../assets/fonts/fonts.css. Three font layers (Gunson
+   2026-12-05): display = playful, body = readable, UI = neutral.
+   ============================================================ */
+html[data-lang="zh"] .le{display:none!important}
+html[data-lang="en"] .lz{display:none!important}
+.lang-toggle{display:flex; justify-content:flex-end; gap:0; margin:0 0 14px}
+.lang-toggle button{font:inherit; font-weight:800; cursor:pointer; min-height:44px; min-width:44px; padding:4px 18px;
+border:2.5px solid var(--border); background:var(--surface); color:var(--ink)}
+.lang-toggle button:first-child{border-radius:999px 0 0 999px}
+.lang-toggle button:last-child{border-radius:0 999px 999px 0; border-left:none}
+.lang-toggle button[aria-pressed="true"]{background:var(--sun); box-shadow:2px 2px 0 rgba(29,26,22,.8)}
+:root{
+--fd-zh:"Chill Round Gothic","Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;
+--fd-en:"Fredoka","Nunito",system-ui,sans-serif;
+--fb-zh:"Noto Serif SC","Songti SC","SimSun",serif;
+--fb-en:"Newsreader",Georgia,serif;
+--fu-zh:"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;
+--fu-en:"Inter",system-ui,sans-serif;
+}
+/* body layer is the default inside the paired article chunks */
+.lz{font-family:var(--fb-zh)}
+.le{font-family:var(--fb-en)}
+.lz p,.lz li{font-size:18px;line-height:1.9}
+.le p,.le li{font-size:18px;line-height:1.9}
+/* display layer */
+.lz h1,.lz h2,.lz .tag,.lz .back{font-family:var(--fd-zh)}
+.le h1,.le h2,.le .tag,.le .back{font-family:var(--fd-en)}
+html[data-lang="zh"] .lang-toggle button{font-family:var(--fd-zh)}
+html[data-lang="en"] .lang-toggle button{font-family:var(--fd-en)}
+/* UI / meta layer (small text keeps its original sizes) */
+.lz .meta,.lz .src-list,.lz .note,.lz figcaption,.lz footer{font-family:var(--fu-zh)}
+.le .meta,.le .src-list,.le .note,.le figcaption,.le footer{font-family:var(--fu-en)}
+.lz .meta,.le .meta{font-size:14px;line-height:1.65}
+.lz .src-list,.le .src-list{font-size:14.5px;line-height:1.65}
+.lz .src-list li,.le .src-list li{font-size:14.5px;line-height:1.65}
+.lz .note,.le .note{font-size:14px;line-height:1.65}
+.lz figcaption,.le figcaption{font-size:14px;line-height:1.65}
+.lz footer,.le footer{font-size:13.5px;line-height:1.65}
+</style>
+<link rel="stylesheet" href="../../assets/article-nav.css"></head>
+<body>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="../../"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 64 64" width="28" height="28"><circle cx="32" cy="32" r="20" fill="#fffdf7" stroke="#1d1a16" stroke-width="5"/><circle cx="32" cy="32" r="8" fill="#ff5a4e" stroke="#1d1a16" stroke-width="4"/></svg></span><span class="brand-name"><span class="lz">每日观察</span><span class="le">Daily Observation</span></span></a>
+    <nav class="desktop-nav" aria-label="主导航">
+      <a class="nav-link" href="../../"><span class="lz">首页</span><span class="le">Home</span></a>
+      <a class="nav-link" href="../../tips/"><span class="lz">技巧</span><span class="le">Tips</span></a>
+      <a class="nav-link" href="../../long/" aria-current="page"><span class="lz">长文</span><span class="le">Long reads</span></a>
+    </nav>
+    <div class="header-tools"><div class="lang-toggle" role="group" aria-label="Language / 语言"><button type="button" id="btn-zh" aria-pressed="true">中文</button><button type="button" id="btn-en" aria-pressed="false">EN</button></div>
+    <button type="button" class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="mobileDrawer"><span class="lz">菜单</span><span class="le">Menu</span></button></div>
+  </div>
+  <nav class="mobile-drawer" id="mobileDrawer" hidden aria-label="移动端导航">
+      <a href="../../"><span class="lz">首页</span><span class="le">Home</span></a>
+      <a href="../../tips/"><span class="lz">技巧</span><span class="le">Tips</span></a>
+      <a href="../../long/" aria-current="page"><span class="lz">长文</span><span class="le">Long reads</span></a>
+  </nav>
+</header>
+<main>
+<div class="lz"><a class="back" href="../../long/">← 返回长文</a><br>
+<span class="tag">深度思考 · 订单 #10</span>
+<h1>AI 说“学了也白学”：一条 21 分钟的“真相”视频，哪些对得上原件、哪些只是话</h1>
+<p class="meta">来源：哔哩哔哩 @在下刀哥《很绝望！AI终于说出未来的真相：前辈们很多思考方式都错了，学了都是白学|经济周期|悲观预期》（2026-12-15，21:06）；国家统计局 2026 年 1—11 月固定资产投资与国民经济运行数据（2026-12-15 发布）及 1—10 月数据（2026-11-16 发布）；OECD《The employment impact of AI: Evidence from the 2026 OECD AI Surveys of Employers and Workers》（2026-12-01）。视频内容依据其公开音频的机器转写，专名与清单措辞已对照视频画面核对。</p>
+<p class="lede">12 月 15 日傍晚，B 站 UP 主“在下刀哥”发了一条 21 分钟的视频，说向 GPT-6.3 Astra Ultra 要来了“AI 不愿意告诉人类的 10 个定理”，第一条就是“学了也白学”。对上同一天上午国家统计局发布的 1—11 月数据、以及 OECD 12 月 1 日的一份雇主与员工调查，这篇把视频里的话分成三层：能核的官方数字、“AI 的输出”、作者的判断与举例——再说到你明天做选择时哪一层用得上。</p>
+</div><div class="le"><a class="back" href="../../long/">← Back to long reads</a><br>
+<span class="tag">Deep Thinking · Order #10</span>
+<h1>AI Says "What You Learn Is Wasted": A 21-Minute "Truth" Video — and What Actually Matches the Official Record</h1>
+<p class="meta">Source: Bilibili @Zaixia Daoge, "很绝望！AI终于说出未来的真相：前辈们很多思考方式都错了，学了都是白学|经济周期|悲观预期" ("Utterly hopeless! AI finally tells the truth about the future: many of our elders' ways of thinking were wrong, and what you learn is wasted | economic cycles | pessimistic expectations") (December 15, 2026, 21:06); National Bureau of Statistics, fixed asset investment and national economic performance data for January–November 2026 (released December 15, 2026) and January–October data (released November 16, 2026); OECD, "The employment impact of AI: Evidence from the 2026 OECD AI Surveys of Employers and Workers" (December 1, 2026). The video's content is based on a machine transcription of its publicly available audio, with proper names and the wording of the list checked against the video's on-screen visuals.</p>
+<p class="lede">On the evening of December 15, the Bilibili creator Zaixia Daoge posted a 21-minute video claiming he had asked GPT-6.3 Astra Ultra for "10 theorems AI won't tell humans," the first of them "what you learn is wasted." Set against the January–November figures the National Bureau of Statistics released that same morning and a December 1 OECD survey of employers and workers, this piece sorts the video's claims into three layers: official numbers you can check, "AI's output," and the author's own judgments and anecdotes — then gets to which layer is of any use to you when you make a choice tomorrow.</p>
+</div><div class="lz"><h2>一、一条说“不要贩卖焦虑”的视频，讲了什么</h2>
+<p>12 月 15 日傍晚 17:05，B 站 UP 主“在下刀哥”发了一条 21 分 06 秒的视频，标题里写着“很绝望”“AI 终于说出未来的真相”“学了都是白学”。视频的第一句话却是：“我们就不要再贩卖焦虑了，大家都已经够焦虑了。”</p>
+<p>开场不到半分钟，主播就请出了“AI 不会主动告诉人类的 10 个定理”，第一条叫“学了也白学”。如果你这几天刚好在犹豫要不要续费某个 AI 会员、要不要把周末的两小时拿去学一个新软件，或者正对着刚出的 11 月经济数据发愁，这条视频的每一句都像在替你把话说完了。</p>
+<p>视频里那句“今天又出了这些经济的数据”，说的是同一天上午 10 点国家统计局发布的 2026 年 1—11 月投资和国民经济数据。一条讲“未来真相”的视频，开头引的是当天最新的官方数字；那这篇就从这个数字核起：视频里那些听起来斩钉截铁的话，哪些能在原件里找到，哪些找不到。</p></div><div class="le"><h2>1. A video that says "stop selling anxiety" — what it actually says</h2>
+<p>At 17:05 on the evening of December 15, the Bilibili creator Zaixia Daoge posted a 21-minute-06-second video whose title says "utterly hopeless," "AI finally tells the truth about the future," and "what you learn is wasted." The video's very first sentence is: "Let's stop selling anxiety. We're all anxious enough already."</p>
+<p>Within the first half minute, the host brings out "10 theorems AI won't volunteer to tell humans," the first called "what you learn is wasted." If you have spent these past few days wondering whether to renew an AI subscription, whether to spend your weekend's two hours learning a new piece of software, or worrying over the freshly released November economic data, then every line of this video sounds like it is finishing your sentence for you.</p>
+<p>The line "today's economic data just came out" refers to the January–November investment and national economic figures the National Bureau of Statistics released at 10 a.m. that same morning. A video about "the truth about the future" opens by citing the day's newest official numbers. So this piece starts with those numbers: which of the video's flat, declarative claims can be found in the official releases, and which cannot.</p></div><div class="lz"><h2>二、十条“定理”的清单</h2>
+<p>视频交代的来历是这样的：主播趁 GPT-6.3 Astra Ultra 新版本发布，问 AI 一个“别人不敢问的问题”——如果注定要淘汰人类，就给人类“最直白、最不绕弯子”的、AI 平时不会主动告诉人类的十条理论。AI 回了十条。</p>
+<p>先说明一句：语言模型（按你输入的话生成文字的 AI 程序）给出这样一份清单，是照着提问写出来的回答。提问要求“最直白、最不绕弯子”，它就给了十条最像“真相”的短句。清单的标题和措辞是 AI 的输出；把十条讲成 21 分钟、配上例子和感慨的，是主播和视频里的另一位对话者。十条依次是：</p>
+<ol>
+<li>学了也白学（视频 01:07 处）：以前学一门手艺能吃一辈子，现在问 AI 一句话就能得到答案，“人学的任何东西其实都没有用了”。</li>
+<li>永远不死（03:33）：“只要你不退游，你就是潜在的版本之子”，年轻就是资本，等下一个版本更新。</li>
+<li>努力折旧（05:49）：“干了二十年，不是拥有二十年的经验，而是把第一年的工作经验重复了二十遍。”</li>
+<li>版本红利（06:21）：很多成功人士只是出生时选对了服务器——赶上房地产、互联网、外贸红利的各有一批人。</li>
+<li>低欲望护城河（08:05）：未来真正的高净值人群，可能是那些不需要多少钱就能活得开心的人。</li>
+<li>延迟决策红利（08:56）：经济下行期，优柔寡断有时候也是一种生产力，不追风口反而少亏。</li>
+<li>普通人空仓（11:02）：“人生允许有几年没有任何的进展”，在错误的时代停滞不前可能比突飞猛进更接近成功。</li>
+<li>能力过剩（12:15）：所有人都变得优秀，优秀就变成低价产品——老板要招 10 个人，来了几百个符合要求的，于是降工资。</li>
+<li>人生轻资产（13:26）：一个人最大的资产，可能是没有多少资产需要养、没有负债。</li>
+<li>周期幸存者（14:21）：“普通人一辈子只需要走运两到三次，剩下的时间主要负责别死。”</li>
+</ol>
+<p>撑起这些“定理”的，多数是主播自己的经历和举例：他讲剪视频时问 AI 怎么调亮度、对比度，AI 直接给了参数；讲有人用一句话让 AI 做出一个拼图游戏；讲自己跟过 AI 短剧、买过课，包月 5000 元的套餐现在停了；讲“硕士现在也就拿个二八千”；讲 2005 年在上海买房的人月供“只要 1000 多”，2021 年做同样的事结果却不同。</p>
+<p>视频后半段（16:30 之后）是“AI 做的一张图”加一场历史闲聊：文景之治约 39 年、贞观之治、开元盛世、永宣之治、康乾盛世，最后落到“都是周期，熬一熬”，以及“穿越要穿在红利周期开始前 20 年”。这部分主播自己也说了，他在做一个“人生模拟器”的穿越游戏。</p>
+<p>一条一条看，会发现这十条并不在同一个层次：有的像在描述趋势（AI 能很快地做表格、给参数），有的是生活态度（低欲望、轻资产），有的是行动建议（别追风口、空仓、别把全部身家押进下一个风口）。视频简介里写着主播是独立财经研究者、“内容不作投资建议”；这句话后面还会用到。</p></div><div class="le"><h2>2. The list of ten "theorems"</h2>
+<p>Here is the origin story the video gives: with the new version of GPT-6.3 Astra Ultra out, the host asks the AI a "question nobody dares to ask" — if it is destined to eliminate humans, give humans the "most blunt, least roundabout" ten theories that AI normally would not volunteer. The AI replied with ten.</p>
+<p>One thing first: when a language model (an AI program that generates text based on what you type into it) produces a list like this, it is an answer written to fit the request. The request asked for "the most blunt, least roundabout," so it returned ten short sentences that sound most like "truth." The titles and wording of the list are AI output; turning the ten into 21 minutes, complete with examples and reflections, is the work of the host and another voice in the video. The ten, in order:</p>
+<ol>
+<li>What you learn is wasted (video 01:07): a craft used to feed you for a lifetime; now one question to AI gets you an answer, and "nothing a person learns is of any use anymore."</li>
+<li>You never die (03:33): "as long as you don't quit the game, you're a potential child of the patch" — being young is capital, so wait for the next version update.</li>
+<li>Effort depreciates (05:49): "working twenty years doesn't mean you have twenty years of experience — it means you repeated your first year's experience twenty times."</li>
+<li>Version bonus (06:21): many successful people simply picked the right server at birth — different batches caught the real-estate, internet and export booms.</li>
+<li>The low-desire moat (08:05): the genuinely high-net-worth people of the future may be those who can live happily without needing much money.</li>
+<li>The delayed-decision bonus (08:56): in a downturn, being indecisive is sometimes a form of productivity — not chasing the latest hot thing means losing less.</li>
+<li>Ordinary people stay in cash (11:02): "life allows a few years with no progress at all," and in the wrong era standing still may be closer to success than leaping ahead.</li>
+<li>Skill surplus (12:15): when everyone becomes excellent, excellence becomes a cheap product — the boss wants to hire 10 people, hundreds who meet the bar show up, and so wages fall.</li>
+<li>A light-asset life (13:26): a person's biggest asset may be having not much to maintain and no debt.</li>
+<li>Cycle survivor (14:21): "an ordinary person only needs to be lucky two or three times in a lifetime; the rest of the time the job is mainly not dying."</li>
+</ol>
+<p>What holds these "theorems" up is mostly the host's own experience and examples: he describes asking AI how to adjust brightness and contrast while editing video and getting the parameters straight back; someone building a slide-puzzle game from a single sentence to AI; his own run following AI short dramas and buying courses, and the RMB 5,000-a-month subscription he has now cancelled; "master's graduates now take home twenty-eight hundred"; buying a flat in Shanghai in 2005 when the monthly payment was "only a bit over 1,000," versus doing the same thing in 2021 with a different result.</p>
+<p>The second half of the video (after 16:30) is "a chart made by AI" plus a chat about history: the Rule of Wen and Jing, about 39 years; the Zhenguan era; the Kaiyuan heyday; the Yongle–Xuande era; the Kangxi–Qianlong heyday — ending on "it's all cycles, just tough it out," and "if you travel back in time, go 20 years before the bonus cycle starts." The host himself notes here that he is building a time-travel game called a "life simulator."</p>
+<p>Look at them one by one and the ten do not sit on the same level: some describe trends (AI can produce a table or a set of parameters very fast), some are attitudes to living (low desire, light assets), some are action advice (don't chase the hot thing, stay in cash, don't stake everything on the next boom). The video's description notes the host is an independent financial researcher and that "the content is not investment advice" — we will come back to that line.</p></div><div class="lz"><h2>三、统计局原件：方向对得上，但只讲了半边</h2>
+<p>视频开头的图注写着数据来源是国家统计局 12 月 15 日、11 月 16 日和 10 月 19 日发布的材料。我们核对了其中两份原件：12 月 15 日的 1—11 月投资基本情况和国民经济运行发布，以及 11 月 16 日的 1—10 月数据；10 月 19 日那一期没有采用。</p>
+<p>先交代几个口径。“固定资产投资（不含农户）”是指一定时期内完成的建造和购置固定资产的工作量及相关费用，统计范围是计划总投资 500 万元及以上的项目和所有房地产开发项目，不包括农户。“同比”是跟去年同期比，“环比”是跟相邻的上一期比；“可比口径”是说去年同期的数字按新统计制度做过修订，再拿来比，所以 8.9% 这个数不是两个原始数字直接相减。“民间投资”是统计局单独列出的一项，大致指非国有成分主导的那部分投资。统计局还在表下附注里写明：表中速度未扣除价格因素，也就是说这些同比、环比数字没有剔除价格变动的影响。</p>
+<p>1—11 月的原件是这样写的（国家统计局，2026-12-15）：</p>
+<ul>
+<li>全国固定资产投资（不含农户）395107 亿元，同比下降 8.9%；其中第二产业投资下降 4.4%，第三产业投资下降 11.7%，制造业投资下降 3.7%，基础设施投资下降 6.0%；民间投资下降 12.1%。11 月单月固定资产投资环比下降 0.57%。</li>
+<li>房地产开发投资下降 22.1%；扣除房地产开发投资后，固定资产投资下降 6.0%，民间投资下降 8.4%。</li>
+<li>新建商品房销售面积 66377 万平方米，下降 14.6%；销售额 63479 亿元，下降 14.7%。</li>
+</ul>
+<p>降幅还在扩大：1—10 月，固定资产投资同比降 8.1%，房地产开发投资降 21.6%，民间投资降 11.4%（国家统计局，2026-11-16）。到 1—11 月，三个数变成 8.9%、22.1%、12.1%。视频说“投资在收缩、房地产在跌、民间投资缩得更多”，这个方向与原件对得上。</p>
+<p>但同一批原件里还有另外半边。1—11 月，知识产权产品投资同比增长 9.4%；高技术产业投资同比增长 3.6%，其中信息服务业投资增长 19.9%；设备工器具购置投资增长 8.5%；二手房交易网签面积 74689 万平方米，同比增长 11.7%。也就是说，房地产开发投资（-22.1%）、第三产业（-11.7%）和建筑安装工程（-11.9%）都在明显收缩，而设备更新、知识产权产品、信息服务类投资在涨。这不是一句“经济在收缩”能说尽的：传统的地产—基建—建筑链条在缩，设备和信息类在换。</p>
+<p>落到普通人身上，这些数字对应的是三件很具体的事：你所在城市的新盘和工地是多了还是停了；你手上或你想买的房子，挂牌价挂不挂得动、二手成交快不快；你公司年底还批不批新的预算和招聘。原件给了总量，没给的是“这些变化落到每个岗位上是什么样”——那正是视频里那些个人故事想补上的空白。</p></div><div class="le"><h2>3. The NBS releases: the direction matches, but only half the picture</h2>
+<p>The caption on the opening chart cites the National Bureau of Statistics releases of December 15, November 16 and October 19. We checked two of the three: the December 15 January–November investment release and national economic performance release, and the November 16 January–October release. The October 19 edition was not used.</p>
+<p>A few definitions first. "Fixed asset investment (excluding rural households)" is the work and related expenses of construction and purchases of fixed assets completed in a given period; the statistical scope is projects with planned total investment of 5 million yuan or more plus all real-estate development projects, and it excludes rural households. "Year on year" compares with the same period a year earlier; "month on month" compares with the immediately preceding period. "Comparable basis" means last year's figures were revised under a new statistical system before comparison, so the 8.9% figure is not a simple subtraction of two raw numbers. "Private investment" is an item the NBS lists separately, roughly meaning the part of investment led by non-state owners. The NBS also notes under its table that the growth rates shown have not been adjusted for price factors — that is, these year-on-year and month-on-month figures are not stripped of price changes. "The secondary sector" here means industry and construction — mining, manufacturing, utilities and building work; "the tertiary sector" means services — finance, real estate, transport, hospitality and the like. The NBS reports investment split this way.</p>
+<p>The January–November release reads as follows (National Bureau of Statistics, December 15, 2026):</p>
+<ul>
+<li>Nationwide fixed asset investment (excluding rural households) was 39,510.7 billion yuan, down 8.9% year on year; of which investment in the secondary sector fell 4.4%, in the tertiary sector 11.7%, in manufacturing 3.7%, and in infrastructure 6.0%; private investment fell 12.1%. In November alone, fixed asset investment was down 0.57% month on month.</li>
+<li>Real-estate development investment fell 22.1%; excluding real-estate development investment, fixed asset investment fell 6.0% and private investment fell 8.4%.</li>
+<li>Sales area of newly built commercial housing was 663.77 million square metres, down 14.6%; sales value was 6,347.9 billion yuan, down 14.7%.</li>
+</ul>
+<p>The declines are still widening: in January–October, fixed asset investment was down 8.1% year on year, real-estate development investment 21.6%, private investment 11.4% (National Bureau of Statistics, November 16, 2026). By January–November the three figures were 8.9%, 22.1% and 12.1%. The video's claim that "investment is contracting, real estate is falling, and private investment is shrinking faster" matches the direction of the releases.</p>
+<p>But the same releases contain the other half. In January–November, investment in intellectual property products rose 9.4% year on year; investment in high-tech industries rose 3.6%, including a 19.9% rise in investment in information services; investment in the purchase of equipment and instruments rose 8.5%; and the area of second-hand home transactions registered online was 746.89 million square metres, up 11.7%. In other words, real-estate development investment (-22.1%), the tertiary sector (-11.7%) and construction and installation work (-11.9%) all contracted sharply, while equipment renewal, intellectual property products and information services were rising. That is not something "the economy is contracting" can sum up: the old real-estate–infrastructure–construction chain is shrinking, while equipment and information are being swapped in.</p>
+<p>For an ordinary person, these numbers map onto three very concrete things: whether new developments and building sites in your city are multiplying or stalling; whether the flat you own or want to buy can hold its asking price and whether second-hand sales are moving; whether your company will still approve new budgets and hires by year's end. The releases give the totals; what they do not give is "what these changes look like on each individual job" — precisely the gap the video's personal stories are trying to fill.</p></div><div class="lz"><h2>四、一份独立调查：AI 现在换下的是谁</h2>
+<p>OECD（经济合作与发展组织，成员以发达国家为主）2026 年 12 月 1 日发布了一份政策简报，用的是 2026 年对 13 个 OECD 国家 8000 多名雇主和 22000 多名员工的调查。它没有中国样本，也不谈什么人生周期，只问一个很具体的问题：过去一年，AI 有没有让公司减员。</p>
+<ul>
+<li>在用 AI 的雇主里，过去一年 11% 减了员；减员的这些雇主中，只有 9% 说 AI 起了主要作用，64% 说 AI 没起什么作用，24% 说起次要作用、主因是别的。折算下来，大约只有 1% 的 AI 采用雇主把减员主要归因于 AI。</li>
+<li>同一批雇主里，39% 说员工人数增加了，是减员比例的三倍多。</li>
+<li>与 AI 有关的减员落在谁头上：47% 的雇主说入职早期的员工比资深员工受影响更大（9% 说相反）；45% 说低技能员工受影响更大（18% 说相反）。</li>
+<li>反过来，在 AI 相关扩员的雇主里，42% 说高技能员工受益更多（9% 说低技能更多）。</li>
+<li>员工自己：16% “极其或非常”担心一年内因 AI 失业，39% 中等或略担心，43% 完全不担心；只有 8% 说知道本机构过去一年因 AI 裁过人。</li>
+</ul>
+<p>这份调查不能证明“学了也白学”是错的，它做的是把这句话压住的两件事拆开。拆开之前，它有一半是对的：有些任务——照要求做一张表、给画面调一组参数——AI 确实做得又快又便宜，靠这些吃饭的人会觉得手艺在贬值。拆开之后，它说过了头：AI 相关的岗位变化眼下集中在刚入行和低技能的岗位，而不是“所有学习都白学”；高技能员工在 AI 带来的扩员里受益更多，这跟“人人都优秀就等于都不值钱”不是一回事。简报还引了同一年的《OECD 就业展望》：部分国家青年毕业生失业率相对整体走弱已持续至少十年，早于 2022 年底 ChatGPT 发布——把年轻人的难全部记到 AI 账上，也站不住。</p>
+<p>局限也要说清：样本来自 13 个 OECD 国家的雇主和员工自报，不含中国，它不能告诉我们中国哪个行业在换人，只能提示 AI 与岗位的关系目前更接近“重新分工”，而不是“全面替换”。国内这边能核到的是统计局同一份 11 月发布里的就业数字：1—11 月全国城镇调查失业率平均值 5.2%，与上年同期持平；11 月为 5.1%，与上月持平；企业就业人员周平均工作时间 48.3 小时。失业率来自统计局按月进行的劳动力抽样调查，统计的是城镇常住人口，它说的是总量平稳，看不出谁被换下来。</p></div><div class="le"><h2>4. An independent survey: who AI is actually replacing</h2>
+<p>On December 1, 2026, the OECD (Organisation for Economic Co-operation and Development, whose members are mostly wealthy countries) published a policy brief based on a 2026 survey of more than 8,000 employers and more than 22,000 workers across 13 OECD countries. It has no Chinese sample and says nothing about life cycles; it asks one very specific question: in the past year, did AI cause your company to cut staff?</p>
+<ul>
+<li>Among employers using AI, 11% cut jobs in the past year; of those, only 9% said AI played a major role, 64% said AI played little or no role, and 24% said a minor role with other causes dominating. On that basis, only about 1% of AI-adopting employers attributed layoffs mainly to AI.</li>
+<li>Among the same employers, 39% said headcount increased — more than three times the share that cut jobs.</li>
+<li>Who bore the AI-related cuts: 47% of employers said early-career workers were more affected than senior ones (9% said the reverse); 45% said low-skilled workers were more affected (18% said the reverse).</li>
+<li>Conversely, among employers expanding because of AI, 42% said high-skilled workers benefited more (9% said low-skilled workers did).</li>
+<li>Workers themselves: 16% were "extremely or very" worried about losing their job to AI within a year, 39% were moderately or slightly worried, and 43% were not worried at all; only 8% said they knew of anyone made redundant by AI at their own organisation in the past year.</li>
+</ul>
+<p>This survey cannot prove that "what you learn is wasted" is wrong; what it does is prise apart the two things that sentence presses together. Before taking it apart, half of the sentence holds: some tasks — building a table to spec, dialling in a set of image parameters — AI really does faster and cheaper, and people who make a living from them will feel their craft depreciating. After taking it apart, the sentence overshoots: AI-related job change is currently concentrated among people just entering the workforce and low-skilled roles, not "all learning is wasted"; high-skilled workers benefit more from AI-driven expansion, which is not the same as "when everyone is excellent, no one is worth anything." The brief also cites that year's OECD Employment Outlook: in some countries, unemployment among young graduates has been deteriorating relative to the overall rate for at least a decade, predating ChatGPT's late-2022 launch — so pinning young people's difficulties entirely on AI does not hold up either.</p>
+<p>The limits need stating too: the sample is self-reported by employers and workers in 13 OECD countries and does not include China, so it cannot tell us which Chinese industry is shedding staff; it can only suggest that AI's relationship with jobs currently looks more like "redivision of labour" than "wholesale replacement." For the domestic picture, what can be checked is the employment data in the same November release: the national surveyed urban unemployment rate averaged 5.2% in January–November, unchanged from a year earlier; November's rate was 5.1%, unchanged from the previous month; and enterprise employees worked an average of 48.3 hours a week. The unemployment rate comes from the NBS's monthly sample survey of the labour force and covers the urban resident population; it tells us the total is steady but cannot show who was replaced.</p></div><div class="lz"><h2>五、数据、AI 的话、作者的话：三层要分开</h2>
+<p>把视频和原件摆在一起，会发现三种性质完全不同的话被装在同一条视频里。</p>
+<p>第一层是可核的事实：数字。1—11 月的投资、房地产、民间投资、失业率，在 12 月 15 日 10 点的发布里都能查到，视频开头那张图的图注也指向它。它支持了视频一半的判断：投资在收缩，房地产降幅最大，民间投资降得更多。</p>
+<p>第二层是 AI 的输出。十条“定理”的标题和那些短句，来自一个语言模型对一次提问的回答。提问里写着“如果你注定要淘汰人类”“最直白、最不绕弯子”，AI 于是给出一套最像“真相”的句子。它没有引用任何研究，也不是预测模型，而是照着提问设定的角色和语气写出来的文本。视频末尾那张“AI 做的图”也一样，上面标着“文景之治约 39 年”，但它是生成出来的文字，不是史料。AI 说的话可以当线索，不能当证据。</p>
+<p>第三层是作者的判断。解释十条定理的是主播和对话者；撑住它们的是剪辑参数、Excel 表格、拼图游戏、AI 短剧、硕士“二八千”、2005 年上海买房这些个人经历和举例，以及“退游”“版本之子”“服务器”这类游戏比喻。这些有生活质感，但视频里反复说的“AI 学习效率是人的 100 倍”没有任何测算出处；“二十年只是把第一年重复了二十遍”是一句关于职业发展的判断，不是统计；“巴菲特说人生只能打六个孔”是转述，视频没有给出处。后半段的历史时间轴和“穿越要穿在盛世前 20 年”，主播自己也交代了，是他在做的人生模拟游戏里的设定——历史类比可以帮人记住一个说法，不能当证据。</p>
+<p>三层混在一起，最容易被带走的是两样东西。一是把“学了也白学”当成结论：可调查里被挤得最紧的是刚入行的人，会用 AI 的雇主那边高技能员工反而在扩员中受益——如果因此停下学习，恰好放弃了那部分还在升值的能力。二是把“空仓”“别追风口”“拿现金”当成行动指令：这些是资产配置和择时，视频简介自己写着“内容不作投资建议”，这篇也一样不提供任何买卖、空仓或择时的建议；这里只把它归回原位——那是作者判断，不是“定理”。</p></div><div class="le"><h2>5. Data, AI's words, the author's words: keep three layers apart</h2>
+<p>Set the video beside the releases and you find three completely different kinds of statement packed into one video.</p>
+<p>The first layer is checkable fact: numbers. Investment, real estate, private investment and unemployment for January–November can all be found in the 10 a.m. release of December 15, and the caption on the video's opening chart points to it too. It supports half the video's judgment: investment is contracting, real estate is falling most, private investment is falling more.</p>
+<p>The second layer is AI's output. The titles of the ten "theorems" and those short sentences come from a language model's answer to one question. The question says "if you are destined to eliminate humans" and "the most blunt, least roundabout," so the AI hands back a set of sentences that sound most like "truth." It cites no research and is not a forecasting model; it is text written to fit the role and tone set by the question. The same goes for the "chart made by AI" at the end of the video, labelled "Rule of Wen and Jing, about 39 years": it is generated text, not a historical source. What AI says can be a lead, not evidence.</p>
+<p>The third layer is the author's judgment. It is the host and the other voice who explain the ten theorems; what props them up are editing parameters, an Excel table, a slide-puzzle game, AI short dramas, master's graduates on "twenty-eight hundred," a 2005 Shanghai property purchase, and gaming metaphors like "quit the game," "child of the patch" and "server." These have the texture of real life, but the video's repeated claim that "AI learns 100 times more efficiently than humans" comes with no calculation behind it; "twenty years is just the first year repeated twenty times" is a judgment about careers, not a statistic; "Buffett said life lets you punch only six holes" is a retelling with no source given. The historical timeline in the second half and the "travel back 20 years before a golden age" line are, by the host's own account, settings in the life-simulation game he is building — a historical analogy can help you remember a saying, but it cannot serve as evidence.</p>
+<p>When three layers are mixed together, two things are easiest to walk away with. One is taking "what you learn is wasted" as a conclusion: in the survey, those squeezed hardest are people just entering the workforce, and at AI-adopting employers high-skilled staff are in fact benefiting as headcount grows — so stopping your learning because of this would surrender exactly the capabilities that are still appreciating. The other is treating "stay in cash," "don't chase the hot thing" and "hold cash" as action instructions: these are asset allocation and market timing, and the video's own description says "the content is not investment advice." This piece likewise offers no advice on buying, selling, holding cash or timing; it only puts the claim back where it belongs — author's judgment, not a "theorem."</p></div><div class="lz"><h2>六、明天能用上的</h2>
+<p>对多数人来说，这条视频里最实在的一段不是“十条定理”，而是主播讲剪视频那几句：他问 AI 亮度、对比度怎么调，AI 给了参数。这段其实反过来顶了它自己的第一条定理——他还会剪视频，还能看出哪组参数“看着舒服”，AI 才帮得上忙。OECD 的调查说的也是同一件事：会和 AI 配合的技能——把要求提清楚、能检查结果、懂自己这行的活——才是分水岭。视频里管这叫“会许愿”。许愿不是许完就走，是许得具体，然后自己验货。</p>
+<p>下次再刷到这类视频，或者任何带数字的结论，可以按三步过一遍：</p>
+<ol>
+<li>找原数。国家统计局每月 15 日前后发布上月数据，投资那份叫《全国固定资产投资基本情况》，链接在文末；看到“数据显示”，先问是哪份发布、哪个时期。</li>
+<li>看归属。这句话是 AI 的回答、某个人的经历，还是机构的统计？AI 输出的清单，语气越像“真相”，越要问它凭什么。</li>
+<li>看口径。同比还是环比，扣除房地产没有，可比口径怎么调，包含谁不包含谁。同一个 1—11 月，“固定资产投资 -8.9%”和“扣除房地产开发 -6.0%”说的是两件事。</li>
+</ol>
+<p>还没到能下结论的时候：1—11 月是累计数，1—12 月的数据会在 2027 年 1 月发布，届时这几个数可能按可比口径再修订；OECD 也说明 AI 对就业的影响仍处在早期，需要继续监测。这两件事都查得到，不必现在就用“绝望”或“春天”替它们把话说死。</p>
+<p>视频最后说：“暴风雪、寒夜已经在面前了，春天还会远吗。”句子很顺。只是周期不会因为一条视频提前或推迟。明天你要决定的，还是那件很具体的小事：手上这个活，要不要先让 AI 试一遍，然后自己检查。</p></div><div class="le"><h2>6. What you can use tomorrow</h2>
+<p>For most people, the most solid stretch of this video is not the "ten theorems" but the few lines where the host talks about editing video: he asked AI how to adjust brightness and contrast, and AI gave him the parameters. That passage actually undercuts the video's own first theorem — he could still edit video, could still tell which set of parameters "looked right," and that is why AI could help. The OECD survey says the same thing: the dividing line is the skills that work alongside AI — stating what you want clearly, checking the output, understanding your own trade. The video calls this "making a wish." Making a wish is not wishing and walking away; it is wishing specifically, then inspecting the goods yourself.</p>
+<p>Next time you scroll past a video like this, or any conclusion with numbers attached, run it through three steps:</p>
+<ol>
+<li>Find the original figure. The NBS releases last month's data around the 15th of each month; the investment one is called "National Fixed Asset Investment" (link at the end). When you see "data shows," ask first which release and which period.</li>
+<li>Check the attribution. Is this sentence AI's answer, someone's personal experience, or an institution's statistic? For an AI-produced list, the more its tone sounds like "truth," the more you should ask what it is based on.</li>
+<li>Check the definition. Year on year or month on month, excluding real estate or not, how the comparable basis was adjusted, who is included and who is not. For the same January–November period, "fixed asset investment -8.9%" and "excluding real-estate development -6.0%" are two different statements.</li>
+</ol>
+<p>It is not yet time to conclude: January–November is a cumulative figure, the January–December data will come out in January 2027 and these numbers may be revised on a comparable basis then; the OECD also says AI's effect on employment is still at an early stage and needs continued monitoring. Both of these can be checked; there is no need to settle them now with "despair" or "spring."</p>
+<p>The video ends with: "The blizzard and the cold night are already in front of us — can spring be far behind?" It is a smooth line. But a cycle will not come earlier or later because of one video. What you have to decide tomorrow is still that one very concrete small thing: this task in front of you — should you let AI try it first, and then check it yourself?</p></div><div class="lz"><h2>来源</h2>
+<ul class="src-list">
+<li>在下刀哥：《很绝望！AI终于说出未来的真相：前辈们很多思考方式都错了，学了都是白学|经济周期|悲观预期》，哔哩哔哩，2026-12-15。<a href="https://www.bilibili.com/video/BV1mzUTzzEn1/" target="_blank" rel="noopener">https://www.bilibili.com/video/BV1mzUTzzEn1/</a></li>
+<li>国家统计局：《2026年1—11月份全国固定资产投资基本情况》，2026-12-15。<a href="https://www.stats.gov.cn/zwfwck/sjfb/202612/t20261215_1966082.html" target="_blank" rel="noopener">https://www.stats.gov.cn/zwfwck/sjfb/202612/t20261215_1966082.html</a></li>
+<li>国家统计局：《11月份国民经济运行总体平稳 向新向优态势明显》，2026-12-15。<a href="https://www.stats.gov.cn/xxgk/sjfb/zxfb2020/202612/t20261215_1966084.html" target="_blank" rel="noopener">https://www.stats.gov.cn/xxgk/sjfb/zxfb2020/202612/t20261215_1966084.html</a></li>
+<li>国家统计局：《10月份国民经济运行总体平稳、向新向优》，2026-11-16。<a href="https://www.stats.gov.cn/zwfwck/sjfb/202611/t20261116_1965844.html" target="_blank" rel="noopener">https://www.stats.gov.cn/zwfwck/sjfb/202611/t20261116_1965844.html</a></li>
+<li>OECD: The employment impact of AI: Evidence from the 2026 OECD AI Surveys of Employers and Workers, OECD Publishing, Paris, 2026-12-01. <a href="https://www.oecd.org/en/publications/the-employment-impact-of-ai_2d7de510-en/full-report.html" target="_blank" rel="noopener">https://www.oecd.org/en/publications/the-employment-impact-of-ai_2d7de510-en/full-report.html</a></li>
+</ul>
+<footer>每日观察 · 深度思考 ｜ 订单 #10 ｜ 原始信源：<a href="https://www.bilibili.com/video/BV1mzUTzzEn1/" target="_blank" rel="noopener">哔哩哔哩 · 在下刀哥</a></footer></div><div class="le"><h2>Sources</h2>
+<ul class="src-list">
+<li>Zaixia Daoge: "很绝望！AI终于说出未来的真相：前辈们很多思考方式都错了，学了都是白学|经济周期|悲观预期" ("Utterly hopeless! AI finally tells the truth about the future: many of our elders' ways of thinking were wrong, and what you learn is wasted | economic cycles | pessimistic expectations"), Bilibili, December 15, 2026. <a href="https://www.bilibili.com/video/BV1mzUTzzEn1/" target="_blank" rel="noopener">https://www.bilibili.com/video/BV1mzUTzzEn1/</a></li>
+<li>National Bureau of Statistics: "2026年1—11月份全国固定资产投资基本情况" ("National fixed asset investment, January–November 2026"), December 15, 2026. <a href="https://www.stats.gov.cn/zwfwck/sjfb/202612/t20261215_1966082.html" target="_blank" rel="noopener">https://www.stats.gov.cn/zwfwck/sjfb/202612/t20261215_1966082.html</a></li>
+<li>National Bureau of Statistics: "11月份国民经济运行总体平稳 向新向优态势明显" ("National economy generally stable in November, with clear momentum toward new and better growth"), December 15, 2026. <a href="https://www.stats.gov.cn/xxgk/sjfb/zxfb2020/202612/t20261215_1966084.html" target="_blank" rel="noopener">https://www.stats.gov.cn/xxgk/sjfb/zxfb2020/202612/t20261215_1966084.html</a></li>
+<li>National Bureau of Statistics: "10月份国民经济运行总体平稳、向新向优" ("National economy generally stable in October, moving toward new and better growth"), November 16, 2026. <a href="https://www.stats.gov.cn/zwfwck/sjfb/202611/t20261116_1965844.html" target="_blank" rel="noopener">https://www.stats.gov.cn/zwfwck/sjfb/202611/t20261116_1965844.html</a></li>
+<li>OECD: The employment impact of AI: Evidence from the 2026 OECD AI Surveys of Employers and Workers, OECD Publishing, Paris, December 1, 2026. <a href="https://www.oecd.org/en/publications/the-employment-impact-of-ai_2d7de510-en/full-report.html" target="_blank" rel="noopener">https://www.oecd.org/en/publications/the-employment-impact-of-ai_2d7de510-en/full-report.html</a></li>
+</ul>
+<footer>Daily Observation · Deep Thinking | Order #10 | Original source: <a href="https://www.bilibili.com/video/BV1mzUTzzEn1/" target="_blank" rel="noopener">Bilibili · Zaixia Daoge</a></footer></div></main>
+<script>window.__QD_TITLES = { zh: "AI 说“学了也白学”：一条 21 分钟的“真相”视频，哪些对得上原件、哪些只是话｜每日观察 · 深度思考", en: "AI Says \"What You Learn Is Wasted\": A 21-Minute \"Truth\" Video — and What Actually Matches the Official Record｜Daily Observation · Deep Thinking" };</script><script>(function(){
+  "use strict";
+  /* Bilingual toggle (Plan A pattern, as approved in the sample):
+     paired .lz (Chinese, verbatim) / .le (English) blocks; CSS keyed on
+     <html data-lang> hides the inactive language; the choice persists in
+     localStorage under "qdaily-lang" and defaults to Chinese.
+     A "qdaily-lang" event is dispatched so dynamic UI can re-render. */
+  var KEY = "qdaily-lang";
+  var PH = {
+    srcUrl: { zh: ["粘贴一条外部信源链接（http/https）", "信源链接"],
+              en: ["Paste a link to an external source (http/https)", "Source link"] },
+    srcTitle: { zh: ["标题（可选，不填用域名）", "标题（可选）"],
+                en: ["Title (optional — the domain is used if left blank)", "Title (optional)"] },
+    codeInput: { zh: ["邀请码", "邀请码"],
+                 en: ["Invite code", "Invite code"] }
+  };
+  function setLang(l, persist){
+    document.documentElement.setAttribute("data-lang", l);
+    document.documentElement.setAttribute("lang", l === "en" ? "en" : "zh-CN");
+    if (persist !== false) {
+      try { localStorage.setItem(KEY, l); } catch (e) {}
+    }
+    var bz = document.getElementById("btn-zh"), be = document.getElementById("btn-en");
+    if (bz) bz.setAttribute("aria-pressed", l === "zh" ? "true" : "false");
+    if (be) be.setAttribute("aria-pressed", l === "en" ? "true" : "false");
+    Object.keys(PH).forEach(function(id){
+      var el = document.getElementById(id);
+      if (el) { el.placeholder = PH[id][l][0]; el.setAttribute("aria-label", PH[id][l][1]); }
+    });
+    if (window.__QD_TITLES) document.title = window.__QD_TITLES[l];
+    document.dispatchEvent(new CustomEvent("qdaily-lang", { detail: l }));
+  }
+  var qLang = null;
+  try { qLang = new URLSearchParams(window.location.search).get("lang"); } catch (e) {}
+  var saved = "zh";
+  if (qLang === "zh" || qLang === "en") {
+    saved = qLang;
+  } else {
+    try { saved = localStorage.getItem(KEY) || "zh"; } catch (e) {}
+  }
+  if (saved !== "en") saved = "zh";
+  var bz = document.getElementById("btn-zh"), be = document.getElementById("btn-en");
+  if (bz) bz.addEventListener("click", function(){ setLang("zh", true); });
+  if (be) be.addEventListener("click", function(){ setLang("en", true); });
+  /* every close button inside a dialog (both languages) closes its dialog */
+  document.querySelectorAll("dialog [data-close]").forEach(function(b){
+    b.addEventListener("click", function(){ var d = b.closest("dialog"); if (d) d.close(); });
+  });
+  setLang(saved, false);
+})();
+</script><script>(function(){var b=document.getElementById("menuToggle"),d=document.getElementById("mobileDrawer");if(!b||!d)return;b.addEventListener("click",function(){var o=b.getAttribute("aria-expanded")==="true";b.setAttribute("aria-expanded",o?"false":"true");d.hidden=o;});})();</script></body>
+</html>
