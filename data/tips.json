@@ -351,8 +351,8 @@
         "origin_tag": "adapted_method",
         "verify_status": "editorial_tested",
         "footnote": {
-          "zh": "原文思路：小柚与籽鼠；三块提示词为按原文方法整理（原文未给 Prompt）；编辑适配：视频里是在 Hermes 里生成 GPT-6.3 Astra 子代理，这里换成任意两个模型或两个模型档位；编辑实测：三块提示词已按上面的成都例子在本机模型通道真跑一遍，记录见 verify.md。",
-          "en": "Original idea: Xiaoyou & Zishu; the three prompt blocks are put together from the method described in the original (the original gives no prompts); editorial adaptation: in the video a GPT-6.3 Astra subagent is spawned inside Hermes — here it's any two models or two model tiers; editorial test: the three prompt blocks were actually run on this machine's model channel using the Chengdu example above; see verify.md for the record."
+          "zh": "原文思路：小柚与籽鼠；三块提示词为按原文方法整理（原文未给 Prompt）；编辑适配：视频里是在 Hermes 里生成 GPT-6.3 Astra 子代理，这里换成任意两个模型或两个模型档位；编辑实测：三块提示词已按上面的成都例子真跑一遍。",
+          "en": "Original idea: Xiaoyou & Zishu; the three prompt blocks are put together from the method described in the original (the original gives no prompts); editorial adaptation: in the video a GPT-6.3 Astra subagent is spawned inside Hermes — here it's any two models or two model tiers; editorial test: the three prompt blocks were actually run using the Chengdu example above."
         }
       },
       "tldr": {
