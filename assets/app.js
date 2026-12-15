@@ -48,32 +48,19 @@ if (menuBtn && drawer) {
 }
 
 /* ① 首页长文 Banner：最新 3–5 条轮动（现有几条轮几条，最多 5 条），
-   7 秒自动换；悬停/聚焦先停，可以手动切、暂停；减少动态时不自动换。 */
-var hlEls = null;          /* {section,track,slides,dots,counter,status,pause,prev,next,dotsWrap} */
+   每 7 秒自动切下一篇，也可以点圆点切。 */
+var hlEls = null;          /* {section,track,slides,dots,counter,dotsWrap} */
 var hlIndex = 0;
-var hlPaused = false;
-var hlHover = false;
-var hlFocus = false;
 var hlTimer = null;
 var mqReduce = window.matchMedia ? window.matchMedia("(prefers-reduced-motion: reduce)") : { matches: false };
-function hlIsInteractionPaused(){ return hlHover || hlFocus; }
-function hlUpdateStatus(){
+function hlUpdateLabels(){
   if (!hlEls) return;
   var isEn = LANG === "en";
   hlEls.section.setAttribute("aria-label", isEn ? "Latest long reads" : "最新长文");
-  if (hlEls.prev) hlEls.prev.setAttribute("aria-label", isEn ? "Previous long read" : "上一篇长文");
-  if (hlEls.next) hlEls.next.setAttribute("aria-label", isEn ? "Next long read" : "下一篇长文");
   if (hlEls.dotsWrap) hlEls.dotsWrap.setAttribute("aria-label", isEn ? "Choose a long read" : "选一篇长文");
   hlEls.dots.forEach(function(d, i){
     d.setAttribute("aria-label", isEn ? ("Long read " + (i + 1)) : ("第 " + (i + 1) + " 篇长文"));
   });
-  if (!hlEls.status || !hlEls.pause) return;
-  if (mqReduce.matches) hlEls.status.textContent = isEn ? "Reduced motion · switch manually" : "减少动态 · 手动切换";
-  else if (hlPaused) hlEls.status.textContent = isEn ? "Paused · switch manually" : "已暂停 · 手动切换";
-  else if (hlIsInteractionPaused()) hlEls.status.textContent = isEn ? "Paused while you look" : "你看着的时候先停下";
-  else hlEls.status.textContent = isEn ? "Changes every 7 seconds" : "每 7 秒换一篇";
-  hlEls.pause.setAttribute("aria-pressed", hlPaused ? "true" : "false");
-  hlEls.pause.textContent = hlPaused ? (isEn ? "Resume" : "继续轮播") : (isEn ? "Pause" : "暂停轮播");
 }
 function hlGo(idx){
   if (!hlEls || !hlEls.slides.length) return;
@@ -92,11 +79,8 @@ function hlGo(idx){
 }
 function hlRestartTimer(){
   if (hlTimer) { clearInterval(hlTimer); hlTimer = null; }
-  if (!hlEls || hlEls.slides.length < 2 || mqReduce.matches || hlPaused || hlIsInteractionPaused()) return;
+  if (!hlEls || hlEls.slides.length < 2) return;
   hlTimer = setInterval(function(){ hlGo(hlIndex + 1); }, 7000);
-}
-if (mqReduce && mqReduce.addEventListener) {
-  mqReduce.addEventListener("change", function(){ hlUpdateStatus(); hlRestartTimer(); });
 }
 
 /* 双语文案表（点单契约 + AI 技巧详情） */
@@ -304,14 +288,6 @@ function renderEmptyState(container){
   box.appendChild(icon);
   box.appendChild(el("h3", "", t("emptyTitle")));
   box.appendChild(el("p", "", t("emptyDesc")));
-  var acts = el("div", "acts");
-  var aPool = el("a", "btn primary", t("goPool"));
-  aPool.href = ROOT + "#pool";
-  var aArch = el("a", "btn", t("goArchive"));
-  aArch.href = ROOT + "long/";
-  acts.appendChild(aPool);
-  acts.appendChild(aArch);
-  box.appendChild(acts);
   container.replaceChildren(box);
 }
 function renderErrorState(container){
@@ -756,30 +732,14 @@ function buildLongBanner(items){
   hlEls = { section: shell, track: track, slides: slides, dots: [], counter: counter };
   if (items.length > 1) {
     var controls = el("div", "hl-controls");
-    var group = el("div", "hl-ctrl-group");
-    var prev = el("button", "hl-btn", "←"); prev.type = "button"; prev.id = "hlPrev";
-    var next = el("button", "hl-btn", "→"); next.type = "button"; next.id = "hlNext";
-    var pause = el("button", "hl-btn"); pause.type = "button"; pause.id = "hlPause";
     var dotsWrap = el("div", "hl-dots"); dotsWrap.id = "hlDots";
     hlEls.dots = items.map(function(_, i){
       var d = el("button", "hl-dot"); d.type = "button";
       d.addEventListener("click", function(){ hlGo(i); hlRestartTimer(); });
       dotsWrap.appendChild(d); return d;
     });
-    prev.addEventListener("click", function(){ hlGo(hlIndex - 1); hlRestartTimer(); });
-    next.addEventListener("click", function(){ hlGo(hlIndex + 1); hlRestartTimer(); });
-    pause.addEventListener("click", function(){ hlPaused = !hlPaused; hlUpdateStatus(); hlRestartTimer(); });
-    group.appendChild(prev); group.appendChild(next); group.appendChild(pause); group.appendChild(dotsWrap);
-    var status = el("span", "hl-status"); status.id = "hlStatus";
-    status.setAttribute("role", "status"); status.setAttribute("aria-live", "polite");
-    controls.appendChild(group); controls.appendChild(status); shell.appendChild(controls);
-    hlEls.prev = prev; hlEls.next = next; hlEls.pause = pause; hlEls.dotsWrap = dotsWrap; hlEls.status = status;
-    shell.addEventListener("mouseenter", function(){ hlHover = true; hlUpdateStatus(); hlRestartTimer(); });
-    shell.addEventListener("mouseleave", function(){ hlHover = false; hlUpdateStatus(); hlRestartTimer(); });
-    shell.addEventListener("focusin", function(){ hlFocus = true; hlUpdateStatus(); hlRestartTimer(); });
-    shell.addEventListener("focusout", function(e){
-      if (!shell.contains(e.relatedTarget)) { hlFocus = false; hlUpdateStatus(); hlRestartTimer(); }
-    });
+    controls.appendChild(dotsWrap); shell.appendChild(controls);
+    hlEls.dotsWrap = dotsWrap;
   }
   return shell;
 }
@@ -795,7 +755,7 @@ function renderLong(){
     if (!bannerItems.length) { hlEls = null; box.replaceChildren(el("p","pool-note",LANG==="en"?"No long reads yet.":"还没有长文。")); return; }
     hlIndex = Math.min(hlIndex, bannerItems.length - 1);
     box.replaceChildren(buildLongBanner(bannerItems));
-    hlGo(hlIndex); hlUpdateStatus(); hlRestartTimer();
+    hlGo(hlIndex); hlUpdateLabels(); hlRestartTimer();
     return;
   }
   hlEls = null;
@@ -1272,7 +1232,7 @@ function loadOrders(){
 
 document.addEventListener("qdaily-lang", function(e){
   LANG = e.detail === "en" ? "en" : "zh";
-  hlUpdateStatus();
+  hlUpdateLabels();
   renderRoute();
   renderLong();
   renderFeeds();

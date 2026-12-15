@@ -214,13 +214,6 @@
     gap:10px; padding:12px 22px 16px; border-top:2.5px solid var(--on-color);
     background:rgba(255,253,247,.55);
   }
-  .hl-ctrl-group{display:flex; flex-wrap:wrap; align-items:center; gap:8px}
-  .hl-btn{
-    min-height:44px; min-width:44px; padding:6px 14px;
-    border:2.5px solid var(--on-color); border-radius:999px;
-    background:var(--surface); color:var(--ink); font-weight:800; cursor:pointer;
-  }
-  .hl-btn[aria-pressed="true"]{background:var(--coral); color:var(--on-color)}
   .hl-dots{display:flex; align-items:center; gap:4px}
   .hl-dot{
     width:44px; height:44px; padding:0; border:0; border-radius:50%;
@@ -234,7 +227,6 @@
     transition:transform .15s ease, background-color .15s ease;
   }
   .hl-dot[aria-current="true"]::before{background:var(--coral); transform:scale(1.15)}
-  .hl-status{font-size:12.5px; font-weight:700; color:var(--on-color)}
 
   /* ② AI 技巧 */
   .tips-grid{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:22px}
