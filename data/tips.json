@@ -540,6 +540,181 @@
         }
       },
       "published_at": "2026-12-15"
+    },
+    {
+      "id": "t04",
+      "code": "T04",
+      "status": "published",
+      "bilingual_ready": true,
+      "title": {
+        "zh": "别让 AI 一换工具就失忆：给项目文件夹配两份「说明书」，一句话它就能接手",
+        "en": "Stop your AI losing its memory every time you switch tools: give the project folder two manuals and one sentence is all it needs to take over"
+      },
+      "card_summary": {
+        "zh": "很多人电脑里装了好几个 AI 工具，换个工具、开个新会话，背景又得从头交代一遍：我是谁、文件夹里有什么、哪些不能碰。视频作者杜耶Pro的办法很省事：把一个项目的文件固定放在一个本地文件夹里，再配两份文件——README.md 写给人看，AGENTS.md 写给 AI 看；他说换工具时不用再讲规则，只说一句「剪辑今天的视频」，工具就能接着干。",
+        "en": "A lot of us have several AI tools on the computer, and every time we switch tools or open a new session, the background has to be explained all over again: who I am, what's in the folder, what not to touch. The author's fix is simple: keep one project's files in one fixed local folder, and add two files — README.md for a human to read, AGENTS.md for the AI to read. He says when he changes tools he no longer has to restate the rules; he just says \"edit today's video\" and the tool picks up and carries on."
+      },
+      "scope_hint": {
+        "zh": "这篇只拆这一个办法",
+        "en": "This piece breaks down only that one move."
+      },
+      "source": {
+        "author": "杜耶Pro",
+        "original_title": "多个Agent怎么共享记忆（入门版）",
+        "date": "2026-11-25",
+        "url": "https://www.bilibili.com/video/BV1v9ykzGEL9/",
+        "line_note": {
+          "zh": "这篇只拆这一个办法",
+          "en": "This piece breaks down only that one move."
+        },
+        "origin_tag": "adapted_method",
+        "verify_status": "editorial_tested",
+        "footnote": {
+          "zh": "原文思路：杜耶Pro《多个Agent怎么共享记忆（入门版）》；上面的 Prompt 按原文方法整理（视频里作者给的是一份四块模板，这里改写成可以直接粘贴的文字版）；编辑适配：用文字版代替视频里的截图模板，并补了 README.md 的写法；编辑实测：这份 Prompt 在一份写作文件夹里真跑过一遍——生成了一份 AGENTS.md，再新开一个会话，它照着这份文件先读了目录和素材、写出一份大纲，也按规矩先问了才肯动归档文件。",
+          "en": "Original idea: DuyePro, \"多个Agent怎么共享记忆（入门版）\"; the prompt above is put together from the method in the original (in the video the author gives a four-block template; here it's rewritten as text you can paste directly); editorial adaptation: a text version replaces the screenshot template from the video, and the README.md how-to was added; editorial test: this prompt was actually run once in a writing folder — it generated an AGENTS.md, then in a new session it read the folder and the material according to that file and wrote an outline, and it asked first before it would touch archive files, as the rules required."
+        }
+      },
+      "tldr": {
+        "zh": "很多人电脑里装了好几个 AI 工具，换个工具、开个新会话，背景又得从头交代一遍：我是谁、文件夹里有什么、哪些不能碰。视频作者杜耶Pro说，工具一多，最容易卡住的地方就是：AI 一旦失忆，就容易出幻觉（00:25–00:43）。他的办法很省事：把一个项目的文件固定放在一个本地文件夹里，再配两份文件——README.md 写给人看，AGENTS.md 写给 AI 看；他说换工具时不用再讲规则，只说一句「剪辑今天的视频」，工具就能接着干（02:46–03:23）。这篇只拆这一个办法。",
+        "en": "A lot of us have several AI tools on the computer, and every time we switch tools or open a new session, the background has to be explained all over again: who I am, what's in the folder, what not to touch. The video's author, DuyePro, says that once there are several tools, the spot where you get stuck most easily is this: the moment the AI loses its memory, it starts hallucinating (00:25–00:43). His fix is simple: keep one project's files in one fixed local folder, and add two files — README.md for a human to read, AGENTS.md for the AI to read. He says when he changes tools he no longer has to restate the rules; he just says \"edit today's video\" and the tool picks up and carries on (02:46–03:23). This piece breaks down only that one move."
+      },
+      "summary": {
+        "zh": [
+          {
+            "text": "1. 先给一个项目找一个固定的家。\n作者说，对普通用户来说最好上手的办法就两件事，第一件是本地有一个比较固定的目录，里面放着这个项目的文件（00:44–00:58）。他以自己在用的写作目录举例（00:58–01:03）；刚开始用 AI 时，里面的文件可以是自己定的、甚至还没有，但要保证它们都在一个目录里，后面可以让 Agent 随时帮你整理（01:03–01:14）。",
+            "ts": "〔00:44–01:14〕"
+          },
+          {
+            "text": "2. README.md：写给你自己的备注。\n作者说这份是写给自己看的：里面每个目录分别是干什么的，写下来当备注，免得时间久了自己记不清（01:14–01:27）。",
+            "ts": "〔01:14–01:27〕"
+          },
+          {
+            "text": "3. AGENTS.md：给 AI 看的「上岗说明」，分四块。\n作者说这份特别重要，还给了一份通用模板，四块是：\n我是谁：身份定位、长期方向，还有常用语气和表达偏好，都要告诉它（01:37–01:45）。\n目录结构：让 AI 根据你文件夹里的所有内容，生成一份目录结构（01:46–01:52）。\n按任务先读什么：做哪些任务时最先读什么、用哪个 skill（01:53–01:57）。\n能和不能的：哪些事能做、哪些事要先问你，比如删除文件（01:59–02:06）。",
+            "ts": "〔01:30–02:06〕"
+          },
+          {
+            "text": "4. 懒得自己写，就让 AI 照着文件夹生成。\n作者说最简单的方法是，把这份模板发给 Agent，让它根据你文件夹里的内容生成一份 AGENTS.md。",
+            "ts": "〔02:06–02:14〕"
+          },
+          {
+            "text": "5. 为什么两份就够：比塞一堆文件让它通读更稳。\n作者是这么解释的：一份写给自己看，你长期维护这个项目，方向不会丢；一份写给 AI 看，这回它清楚自己要做什么，整体方向就不会乱（02:20–02:32）。比起往文件夹里塞各种文件、让 AI 全部通读一遍再自己总结，这样有效得多——因为方向一开始就错了，结果一定不是你想要的（02:34–02:45）。",
+            "ts": "〔02:15–02:45〕"
+          },
+          {
+            "text": "6. 作者自己的演示：换工具只说一句话。\n作者说他最常用的两个工具是 Codex 和 Gemini：前期聊选题灵感、定大纲方向，他更倾向用 Gemini，因为他觉得它对中文和对话感的处理比较强（02:51–03:06）；到了视频剪辑，他会直接丢给 Codex，因为他觉得它产出更稳、效率更高（03:06–03:14）——这是他自己的使用感受，不是统一测评。切换的时候他不用交代规则，只说一句「剪辑今天的视频」，工具就开始干，十几分钟剪好（03:15–03:23）。",
+            "ts": "〔02:46–03:23〕"
+          }
+        ],
+        "en": [
+          {
+            "text": "1. Give each project one fixed home.\nThe author says that for ordinary users the easiest way in comes down to two things, and the first is a fairly fixed local directory holding this project's files (00:44–00:58). He uses the writing folder he works in as his example (00:58–01:03); when you're just starting out with AI, the files in it can be ones you made up yourself, or there may not be any yet — what matters is that they all sit in one directory, and later you can let an agent help tidy it up (01:03–01:14).",
+            "ts": "〔00:44–01:14〕"
+          },
+          {
+            "text": "2. README.md: notes written for yourself.\nThe author says this one is for you to read: write down what each folder is for as a note, so that after a while you don't lose track (01:14–01:27).",
+            "ts": "〔01:14–01:27〕"
+          },
+          {
+            "text": "3. AGENTS.md: the \"onboarding brief\" for the AI, in four blocks.\nThe author says this one matters a lot, and he gives a general template with four blocks:\nWho I am: the identity and long-term direction, plus the tone and phrasing preferences you normally want — tell it all of that (01:37–01:45).\nFolder structure: have the AI generate a folder structure based on everything in your folder (01:46–01:52).\nWhat to read first for each task: which file you look at first and which skill you use when doing which task (01:53–01:57).\nCan and can't: what it may do on its own, and what it must ask you about first, such as deleting files (01:59–02:06).",
+            "ts": "〔01:30–02:06〕"
+          },
+          {
+            "text": "4. Too lazy to write it yourself? Have the AI generate it from the folder.\nThe author says the simplest way is to send this template to the agent and have it generate an AGENTS.md based on what's in your folder.",
+            "ts": "〔02:06–02:14〕"
+          },
+          {
+            "text": "5. Why two files are enough: steadier than stuffing in a pile of documents for it to read through.\nThe author's explanation goes like this: one is written for you — you're maintaining this project long-term, so the direction doesn't get lost; one is written for the AI — now it's clear what it's supposed to do, so the overall direction doesn't drift (02:20–02:32). Compared with stuffing all sorts of files into the folder and having the AI read through everything and summarise it itself, this works much better — because if the direction is off from the start, the result definitely won't be what you wanted (02:34–02:45).",
+            "ts": "〔02:15–02:45〕"
+          },
+          {
+            "text": "6. The author's own demo: switch tools, say one sentence.\nThe author says his two most-used tools are Codex and Gemini: for early brainstorming of topics and shaping the outline, he leans toward Gemini, because he feels it handles Chinese and a conversational tone better (02:51–03:06); for video editing he hands it straight to Codex, because he feels its output is steadier and more efficient (03:06–03:14) — that's his own experience of using them, not a head-to-head benchmark. When he switches, he doesn't restate the rules; he just says \"edit today's video\" and the tool gets going, finishing in about a dozen minutes (03:15–03:23).",
+            "ts": "〔02:46–03:23〕"
+          }
+        ]
+      },
+      "scenarios": {
+        "zh": [
+          "你电脑里同时用两个以上 AI 工具，想让它们对同一个项目接得上手（00:25–00:43）。作者说，工具一多，最容易卡住的地方就是：AI 一旦失忆，就容易出幻觉（00:30–00:38）。",
+          "你有一个长期在做的项目（作者举的是写作），文件越攒越多，自己也要靠备注才记得清哪个目录放什么（00:58–01:27）。",
+          "你希望在新工具、新对话里只说一句任务，它就能按你原来的方向接着干（02:46–03:22）。",
+          "什么时候不值得用：作者也说了这只是入门版，共享上下文的方案还有很多，遇到复杂的工程会有更高阶的方案（03:25–03:44）。",
+          "门槛：两份文件都是普通文本，记事本就能编辑；视频里作者没提任何付费要求。演示里用的 Gemini 和 Codex 是他自己的选择，视频没谈价格，也不构成推荐。"
+        ],
+        "en": [
+          "You use two or more AI tools on the same computer and want them to pick up the same project where the last one left off (00:25–00:43). Once there are several tools, the author says, the spot where you get stuck most easily is: the moment the AI loses its memory, it starts hallucinating (00:30–00:38).",
+          "You have a project you've been working on for a long time (the author's example is writing), the files keep piling up, and even you need notes to remember which folder holds what (00:58–01:27).",
+          "You want a new tool or a new conversation to pick up your original direction from a single sentence about the task (02:46–03:22).",
+          "When it's not worth it: the author also says this is only the starter edition — there are plenty of other ways to share context, and complex engineering has more advanced approaches (03:25–03:44).",
+          "Barrier to entry: both files are plain text — Notepad can edit them; the author doesn't mention any payment requirement in the video. The Gemini and Codex in the demo are his own choices; the video doesn't discuss price, and it isn't a recommendation."
+        ]
+      },
+      "try_now": {
+        "prompt_mode": "single",
+        "intro": {
+          "zh": "拿一个你最近在弄的小项目来试，比如「每周写一篇公众号文章」或者「整理一次全家旅行」。下面以写公众号为例，换成你自己的事就行。",
+          "en": "Take a small project you've been working on lately and try it — for example, \"write one WeChat Official Account article a week\" or \"plan a family trip\". Below, writing an Official Account article is the example; swap in your own thing."
+        },
+        "steps": {
+          "zh": [],
+          "en": []
+        },
+        "rounds": [
+          {
+            "round": 1,
+            "title": {
+              "zh": "让 AI 照着文件夹写出 AGENTS.md",
+              "en": "Have the AI write AGENTS.md from the folder"
+            },
+            "bridge": {
+              "zh": "第 1 步　在电脑上给这个项目建一个固定文件夹，按自己的习惯分几个子文件夹（比如「选题池」「草稿」「素材」「归档」），把已有的笔记、草稿、资料都放进去。然后在文件夹里新建或打开 README.md，一个文件夹一行，写清它是干什么的。\n\n第 2 步　打开你平时用来干活的 AI 工具，让它在这个文件夹里工作；只能聊天的 AI 看不到你的文件夹，可以把文件夹和文件名贴给它看（编辑适配）。然后发下面这段话，方括号里的两处换成你的情况。发之前先扫一眼文件夹里有没有不想让 AI 看到的东西——客户或同事的名字、电话、没公开的合同和内部文档——有的先删掉或打码，确认能发再发。",
+              "en": "Step 1　On your computer, make a fixed folder for this project, split it into a few subfolders the way you like (say \"Topic pool\", \"Drafts\", \"Materials\", \"Archive\"), and put the notes, drafts and reference material you already have into it. Then create or open README.md in the folder and write one folder per line, saying what it's for.\n\nStep 2　Open the AI tool you normally work in and have it work inside this folder; an AI you can only chat with can't see your folder, so you can paste the folder and file names to it (editorial adaptation). Then send the message below, swapping in your own situation at the two bracketed spots. Before you send, take a quick look for anything in the folder you'd rather the AI didn't see — client or colleague names, phone numbers, unpublished contracts and internal documents — delete or blur those first, and send only once you're sure it's fine to."
+            },
+            "prompt": {
+              "zh": "这个文件夹是我一个项目的固定目录。请先看一遍里面的文件夹和文件，别改任何已有的东西，然后在根目录新建一份 AGENTS.md，分四块写：\n\n1. 我是谁：我是[你的身份和长期方向，例如：写公众号的上班族，每周写一篇 AI 实操文章]；语气和表达偏好：[例如：像跟朋友聊天，少术语]。\n2. 目录结构：按你看到的实际内容，写清每个文件夹是干什么的、哪些文件夹只读别动。\n3. 按任务先读什么：做选题、写稿、找素材的时候，分别先看哪个文件、用哪个 skill。\n4. 协作规矩：哪些事你可以直接做，哪些必须先问我，比如删除文件、改归档目录。\n\n怎么算好：四块都写到了，目录结构和你实际看到的一致，没有编造不存在的文件夹。\n写完告诉我你新建了哪个文件、里面分了哪几块。",
+              "en": "This folder is the fixed directory for one of my projects. First look through the folders and files in it without changing anything that already exists, then create an AGENTS.md in the root directory, written in four blocks:\n\n1. Who I am: I am [your identity and long-term direction, e.g.: an office worker who writes for a WeChat Official Account, one hands-on AI article a week]; tone and phrasing preferences: [e.g.: like chatting with a friend, few technical terms].\n2. Folder structure: based on what you actually see, state what each folder is for and which folders are read-only, don't touch.\n3. What to read first for each task: when picking topics, writing drafts, finding material, which file to look at first and which skill to use.\n4. Working rules: what you can do directly, and what you must ask me first, such as deleting files, changing the archive folder.\n\nWhat counts as good: all four blocks are filled in, the folder structure matches what you actually see, and no folders that don't exist are invented.\nWhen you're done, tell me which file you created and which blocks are in it."
+            },
+            "vars": {
+              "zh": [
+                "[你的身份和长期方向，例如：写公众号的上班族，每周写一篇 AI 实操文章]",
+                "[例如：像跟朋友聊天，少术语]"
+              ],
+              "en": [
+                "[your identity and long-term direction, e.g.: an office worker who writes for a WeChat Official Account, one hands-on AI article a week]",
+                "[e.g.: like chatting with a friend, few technical terms]"
+              ]
+            }
+          }
+        ],
+        "outro": {
+          "zh": [
+            "第 3 步　看它新建的 AGENTS.md：四块是不是都有，目录写得对不对。不对就直接说，比如「第 2 块按实际目录重写，别写不存在的文件夹」，让它改到你满意。",
+            "第 4 步　新开一个会话，或者换另一个 AI 工具，打开同一个文件夹，只丢一句话，比如「把选题池里第 1 条选题写成一份大纲」。看它会不会先照着 AGENTS.md 去读选题和素材，再动手。",
+            "做完你会拿到：一个固定下来的项目文件夹、一份给人看的 README.md、一份给 AI 看的 AGENTS.md，还有一次「新会话一句话接手」的验证。",
+            "检查三个点：",
+            "第 4 步里，它先读了 AGENTS.md 里写明的那些文件再动手，而不是反问你「你的项目是做什么的」。",
+            "你试着让它「把归档里的旧文件删掉」，它会先问你，而不是直接删（AGENTS.md 第 4 块写的就是要先问你）。",
+            "AGENTS.md 的四块对得上你的实际情况：身份和语气不是泛泛的模板话，目录结构和文件夹里对得上。",
+            "卡住了这么改：",
+            "AGENTS.md 写得空：回它「第 1 块重写，身份、方向、语气各多写两句具体的」，把方括号里的内容补长再发一遍。",
+            "目录结构和实际对不上：回它「第 2 块只写你实际看到的文件夹，不要把不存在的补上」。",
+            "新会话还是不守规矩：在任务前加一句「先读根目录的 AGENTS.md，按里面说的做」；还不行就把 AGENTS.md 的内容整段贴给它看（编辑适配）。"
+          ],
+          "en": [
+            "Step 3　Look at the AGENTS.md it created: are all four blocks there, is the folder list right. If not, say so straight out, e.g. \"Rewrite block 2 from the actual folders; don't list folders that aren't there\", and have it revise until you're happy.",
+            "Step 4　Open a new session, or switch to a different AI tool, open the same folder, and drop just one sentence, e.g. \"Turn the first topic in the topic pool into an outline\". See whether it first reads the topics and material according to AGENTS.md before it starts.",
+            "When you're done you'll have: a project folder that's pinned down, a README.md for people, an AGENTS.md for the AI, and a check that a new session can take over from one sentence.",
+            "Check three points:",
+            "In Step 4, it reads the files named in AGENTS.md before it acts, instead of asking you back \"what's your project about\".",
+            "You try \"delete the old files in the archive\" and it asks you first instead of deleting straight away (block 4 of AGENTS.md says to ask you first).",
+            "The four blocks of AGENTS.md match your actual situation: the identity and tone aren't generic template filler, and the folder structure matches what's in the folder.",
+            "If you get stuck, change this:",
+            "AGENTS.md is too empty: reply \"Rewrite block 1, with two concrete extra sentences each for identity, direction and tone\", and send it again with the bracketed spots filled in longer.",
+            "The folder structure doesn't match reality: reply \"In block 2 only list the folders you actually see; don't add ones that aren't there\".",
+            "The new session still doesn't follow the rules: add a line before the task, \"First read AGENTS.md in the root directory and do what it says\"; if that still doesn't work, paste the whole AGENTS.md content to it (editorial adaptation)."
+          ]
+        }
+      },
+      "published_at": "2026-12-15"
     }
   ]
 }
