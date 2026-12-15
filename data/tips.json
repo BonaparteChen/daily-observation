@@ -321,6 +321,225 @@
         }
       },
       "published_at": "2026-12-15"
+    },
+    {
+      "id": "t03",
+      "code": "T03",
+      "status": "published",
+      "bilingual_ready": true,
+      "title": {
+        "zh": "把重活派给最能干的模型去打工：一张派活单、三块现成提示词，主力照旧顺手",
+        "en": "Let the strongest model do the heavy lifting: one work order, three ready-made prompts, and your daily driver stays just as smooth"
+      },
+      "card_summary": {
+        "zh": "很多人挑模型是\"一个用到头\"：哪个最强就让它从早干到晚。视频作者的结论是：硬实力最强的那位，反而不适合当日常主力——它很老实，你给什么指令就做什么，别指望它替你把没说清楚的地方想全。办法是主力不换，遇到又难又要精的活，先让主力把需求整理成一张清楚的\"派活单\"，再交给更能啃硬活的模型去打工，干完由主力验收。",
+        "en": "A lot of people pick a model by going all-in on one: whichever is strongest runs everything from morning to night. What the author found is the opposite: the one with the most raw capability is actually not suited to being the everyday driver — it's very obedient, it does whatever you tell it to do, and you shouldn't count on it to think through the parts you didn't spell out. Their method is to keep the daily driver as is: when a job is both hard and needs to be done with care, first have the daily driver turn the request into a clear \"work order\", then hand it to a model that's better at chewing through hard work, and let the daily driver sign off when it's done."
+      },
+      "scope_hint": {
+        "zh": "本篇只拆「主力 + 打工仔」分工这一招",
+        "en": "this piece breaks down only one move: the \"daily driver + hired hand\" split"
+      },
+      "source": {
+        "author": "小柚与籽鼠",
+        "original_title": "GPT-6.3 Astra 虽然强，但还是只能沦为打工仔",
+        "date": "2026-12-15",
+        "url": "https://www.bilibili.com/video/BV1iLUNz7EEb/",
+        "line_note": {
+          "zh": "本篇只拆「主力 + 打工仔」分工这一招",
+          "en": "this piece breaks down only one move: the \"daily driver + hired hand\" split"
+        },
+        "origin_tag": "adapted_method",
+        "verify_status": "editorial_tested",
+        "footnote": {
+          "zh": "原文思路：小柚与籽鼠；三块提示词为按原文方法整理（原文未给 Prompt）；编辑适配：视频里是在 Hermes 里生成 GPT-6.3 Astra 子代理，这里换成任意两个模型或两个模型档位；编辑实测：三块提示词已按上面的成都例子在本机模型通道真跑一遍，记录见 verify.md。",
+          "en": "Original idea: Xiaoyou & Zishu; the three prompt blocks are put together from the method described in the original (the original gives no prompts); editorial adaptation: in the video a GPT-6.3 Astra subagent is spawned inside Hermes — here it's any two models or two model tiers; editorial test: the three prompt blocks were actually run on this machine's model channel using the Chengdu example above; see verify.md for the record."
+        }
+      },
+      "tldr": {
+        "zh": "很多人挑模型是\"一个用到头\"：哪个最强就让它从早干到晚，用着别扭了就把主力整个换掉。视频作者小柚与籽鼠用下来的结论是：硬实力最强的那位，反而不适合当日常主力（00:05–00:12）——它很老实，你给什么指令就做什么，别指望它替你把没说清楚的地方想全（00:50–01:10）。他的办法是主力不换，遇到又难又要精的活，先让主力把需求整理成一张清楚的\"派活单\"，再交给更能啃硬活的模型去打工，干完由主力验收。下面三块提示词，就是把\"派活单\"这件事替你写好了。",
+        "en": "A lot of people pick a model by going all-in on one: whichever is strongest runs everything from morning to night, and when it starts to feel awkward they replace the whole daily driver. What Xiaoyou & Zishu found after using them is the opposite: the one with the most raw capability is actually not suited to being the everyday driver (00:05–00:12) — it's very obedient, it does whatever you tell it to do, and you shouldn't count on it to think through the parts you didn't spell out (00:50–01:10). Their method is to keep the daily driver as is: when a job is both hard and needs to be done with care, first have the daily driver turn the request into a clear \"work order\", then hand it to a model that's better at chewing through hard work, and let the daily driver sign off when it's done. The three prompt blocks below have the \"work order\" part written for you."
+      },
+      "summary": {
+        "zh": [
+          {
+            "text": "1. 先把活分成\"想清楚\"和\"做出来\"两半。\n作者拿漫画分工打比方：人类是编辑，定大方向；主力模型是原作，把\"比较泛、比较抽象、凭感觉\"的大思路拆成具体的点子和方案；最能啃硬活的模型是作画，拿到成型的原作稿，就能把技术力和完成度拉满（02:08–02:20、02:41–02:45）。所以派活给打工仔之前，原稿得先备好——一份清楚到不用猜的方案。",
+            "ts": "〔01:50–03:10〕"
+          },
+          {
+            "text": "2. 最强的那位，作者说它\"只会做，不会想\"。\n作者说 GPT-6.3 Astra 写复杂代码、啃硬骨头、做高难度工程任务是\"断档第一\"，设计精密度和完成度也最强（00:34–00:47、01:11–01:17）；但它偏保守，你下什么指令就认认真真照做，不会主动发散创意，也不会帮你把模糊的想法补全、把细枝末节提前想好（00:50–01:10）。这是作者\"用下来\"的判断，模型能力以 2026-12-15 这个节点为准。落到用法上就一句：别把模糊念头直接丢给它，要给它明确方案。",
+            "ts": "〔00:29–01:50〕"
+          },
+          {
+            "text": "3. 大多数时候别拆。\n作者原话是\"没必要为了分工而分工\"（04:43）。查资料、聊想法、处理日常琐事、写个小脚本，直接让主力自己做完就够了——响应快，上下文也连贯（04:45–04:54）。只有\"难度确实比较高、对最终成品的要求也比较高\"的时候，才值得把这套搭配打开（04:55–05:01）。",
+            "ts": "〔04:35–05:05〕"
+          },
+          {
+            "text": "4. 手动点名，别等自动路由。\n有人会问：为什么不让系统自己判断什么时候切到强模型？作者给了两个理由：现在的自动路由效果还没那么好（真够好用了，官方或开源社区早该跟进流行起来）；再说你发需求时顺嘴说一句的事，其实很轻松，而且什么时候切、交给谁干，边界更清楚也更可控（05:25–05:32）。",
+            "ts": "〔05:04–05:36〕"
+          },
+          {
+            "text": "5. 落地就是\"在同一处开个分身\"，不用搬去另一个软件。\n视频里，作者是在 Hermes 里让主力模型遇到重活时直接生成一个 GPT-6.3 Astra 子代理去干；主力负责听懂需求、完善方案、派活，再盯着验收把关（06:14–06:20）。他没有去跨软件调别的工具，因为一旦跨出去，你之前的历史背景、项目习惯、个人偏好都得重新写成一段提示词转述给对面，工具链也是隔开的（06:43–06:52）；留在同一处，攒下的工具、技能、记忆都能直接用（06:55–07:05）。没用 Hermes 也一样：两个模型、或同一个工具里切到更强的模型档位，派活单就是那段\"转述\"。",
+            "ts": "〔05:52–07:20〕"
+          }
+        ],
+        "en": [
+          {
+            "text": "1. First, split the job into \"thinking it through\" and \"building it\".\nThe author borrows the division of labour in comics: the human is the editor, who sets the overall direction; the daily-driver model is the writer, who turns the \"rather vague, rather abstract, gut-feel\" big idea into concrete points and plans; the model that's best at hard work is the artist, who, once handed a finished script, can max out the craft and the polish (02:08–02:20, 02:41–02:45). So before assigning work to the hired hand, the script has to be ready — a plan clear enough that nobody has to guess.",
+            "ts": "〔01:50–03:10〕"
+          },
+          {
+            "text": "2. The strongest one, the author says, \"can only do, not think\".\nThe author says GPT-6.3 Astra is \"No. 1 by a wide margin\" at writing complex code, grinding through hard problems and taking on high-difficulty engineering tasks, and also strongest on design precision and completeness (00:34–00:47, 01:11–01:17); but it leans conservative: it diligently does exactly what you instruct, won't volunteer creative detours, and won't fill in your fuzzy ideas or think through the fine details ahead of time (00:50–01:10). This is the author's judgement \"from using it\"; model capability is as of 2026-12-15. In practice it comes down to one line: don't throw a vague idea at it — give it a clear plan.",
+            "ts": "〔00:29–01:50〕"
+          },
+          {
+            "text": "3. Most of the time, don't split.\nThe author's exact words: \"there's no need to divide the work just for the sake of dividing the work\" (04:43). Looking things up, bouncing ideas around, handling everyday chores, writing a small script — just let the daily driver finish it on its own: quick response, coherent context (04:45–04:54). Only when \"the difficulty is genuinely high and the bar for the final result is also high\" is this pairing worth switching on (04:55–05:01).",
+            "ts": "〔04:35–05:05〕"
+          },
+          {
+            "text": "4. Call the model by name; don't wait for auto-routing.\nSome people ask: why not let the system decide when to switch to the strong model? The author gives two reasons: auto-routing isn't that good yet (if it really worked well, official channels or the open-source community would have jumped on it and it would be everywhere by now); and saying one extra sentence when you send a request is easy, while the boundary of when to switch and who does what is clearer and more controllable (05:25–05:32).",
+            "ts": "〔05:04–05:36〕"
+          },
+          {
+            "text": "5. In practice it's \"spawning another agent in the same place\" — you don't have to move to another app.\nIn the video, the author works inside Hermes: when heavy work comes up, the daily-driver model spawns a GPT-6.3 Astra subagent to do it; the daily driver understands the request, refines the plan and assigns the work, then watches the sign-off and quality check (06:14–06:20). He doesn't reach across apps to another tool, because the moment you step outside, all your earlier background, project habits and personal preferences have to be rewritten as a prompt to brief the other side, and the toolchain is walled off too (06:43–06:52); stay in one place and the tools, skills and memory you've built up can be used directly (06:55–07:05). Without Hermes it's the same: two models, or switching to a stronger model tier in the same tool — the work order is that \"briefing\".",
+            "ts": "〔05:52–07:20〕"
+          }
+        ]
+      },
+      "scenarios": {
+        "zh": [
+          "三件小事，对上了就可以这么干：",
+          "要写复杂代码、啃硬骨头、做高难度工程任务（00:34–00:40）。",
+          "做对成品要求高的活：一份要发给别人看的方案、策划或长文，你自己也说不清全部细节（04:55–05:01，01:19–01:30）。",
+          "手里已经有材料（一堆笔记、会议记录、需求文档），想把它变成一份拿得出手的成品（编辑延伸，对应原文 02:41–02:45\"把成型的原作稿递到作画手里\"）。",
+          "什么时候不值得用：查资料、聊想法、日常琐事、写个小脚本，直接让主力做完更顺（04:45–04:54）。",
+          "门槛：要两个能用的模型（或同一个工具里的两档模型）。视频里是 Gemini 4 Neon 当主力、GPT-6.3 Astra 干重活，都在 Hermes 里用（00:14–00:26、05:41–05:47）——这是作者在他那个节点的推荐，不是测评结论。视频没提付费门槛。"
+        ],
+        "en": [
+          "Three quick checks — if they line up, go ahead:",
+          "You need to write complex code, grind through hard bones, or take on high-difficulty engineering tasks (00:34–00:40).",
+          "The work has a high bar for the final output: a proposal, plan or long article someone else will read, where you can't describe every detail yourself (04:55–05:01, 01:19–01:30).",
+          "You already have the materials in hand (a pile of notes, meeting records, requirement docs) and want to turn them into a presentable deliverable (editorial extension, matching the original's 02:41–02:45 \"handing a finished script to the artist\").",
+          "When it isn't worth it: looking things up, bouncing ideas around, everyday chores, writing a small script — letting the daily driver just do it goes more smoothly (04:45–04:54).",
+          "Threshold: you need two usable models (or two model tiers in the same tool). In the video, Gemini 4 Neon is the daily driver and GPT-6.3 Astra does the heavy work, both used inside Hermes (00:14–00:26, 05:41–05:47) — that's the author's recommendation at that point in time, not a benchmark conclusion. The video doesn't mention any paid threshold."
+        ]
+      },
+      "try_now": {
+        "prompt_mode": "multi_round",
+        "intro": {
+          "zh": "拿一件你手里有点难、又想要好结果的小活来试。下面用\"把一堆杂乱的成都旅行笔记排成 3 天行程表\"当例子，你换成自己的事就行。",
+          "en": "Take a small job you have on hand that's a bit hard and where you want a good result. The example below uses \"turn a messy pile of Chengdu travel notes into a 3-day itinerary\" — swap in your own task."
+        },
+        "steps": {
+          "zh": [],
+          "en": []
+        },
+        "rounds": [
+          {
+            "round": 1,
+            "title": {
+              "zh": "让主力把想法整理成一张派活单",
+              "en": "Have the daily driver turn the idea into a work order"
+            },
+            "bridge": {
+              "zh": "第 1 步　打开你平时用的那个 AI，把下面这块整段贴进去，方括号里的三处换成你的内容，发出去。",
+              "en": "Step 1　Open the AI you normally use, paste the whole block below in, replace the three bracketed spots with your own content, and send it."
+            },
+            "prompt": {
+              "zh": "我有个想法还没想清楚，你先别急着做，帮我把我想法整理成一张派活单，我要拿它去让另一个模型干活。\n\n我的想法：【帮我周末去成都玩 3 天，把这堆乱笔记排成一份能照着走的行程表】\n我手上的材料：【周六早上到成都，先去酒店放行李。想去宽窄巷子、武侯祠、锦里，晚上吃火锅（朋友推荐了小龙坎，说要排队）。周日想去看熊猫，得早点起。下午可能去春熙路逛逛。周一上午博物馆，下午坐 4 点的高铁走。住的地方在春熙路附近。预算中等。有个朋友不吃辣。】\n最后想要的东西：【一份能直接发给同行的 3 天行程表，一天一张卡片的样子，手机上看得清】\n\n派活单请按这个格式写：\n1. 目标（一句话）\n2. 交付物（做成什么、什么格式、给谁看）\n3. 必须包含的内容（逐条列出）\n4. 别做的事（不要碰什么、不要改什么）\n5. 验收标准（怎么判断做得好不好，3 条以内）\n6. 还不确定的点（需要我拍板的，列出来问我）\n\n写完先别做，等我确认派活单。",
+              "en": "I have an idea I haven't thought through yet. Don't rush to do it — first help me turn my idea into a work order, because I'm going to use it to get another model to do the work.\n\nMy idea: [Help me plan a 3-day weekend trip to Chengdu and turn this messy pile of notes into an itinerary I can actually follow]\nWhat I have on hand: [Arriving in Chengdu Saturday morning, first dropping my bags at the hotel. Want to see Kuanzhai Alley, Wuhou Shrine and Jinli, and have hotpot for dinner (a friend recommended Xiaolongkan, said there's a queue). Sunday I want to see the pandas, so I need to get up early. Might wander around Chunxi Road in the afternoon. Monday morning a museum, then the 4 pm high-speed train out. Staying near Chunxi Road. Medium budget. One friend doesn't eat spicy food.]\nWhat I want in the end: [A 3-day itinerary I can send straight to the people coming with me, one card per day, readable on a phone]\n\nWrite the work order in this format:\n1. Goal (one sentence)\n2. Deliverable (what to make, in what format, who it's for)\n3. Must include (list item by item)\n4. Don't do (what not to touch, what not to change)\n5. Acceptance criteria (how to tell if it's good — no more than 3)\n6. Still uncertain (things I need to decide — list them and ask me)\n\nDon't start doing the work after writing it. Wait for me to confirm the work order."
+            },
+            "vars": {
+              "zh": [
+                "【帮我周末去成都玩 3 天，把这堆乱笔记排成一份能照着走的行程表】",
+                "【周六早上到成都，先去酒店放行李。想去宽窄巷子、武侯祠、锦里，晚上吃火锅（朋友推荐了小龙坎，说要排队）。周日想去看熊猫，得早点起。下午可能去春熙路逛逛。周一上午博物馆，下午坐 4 点的高铁走。住的地方在春熙路附近。预算中等。有个朋友不吃辣。】",
+                "【一份能直接发给同行的 3 天行程表，一天一张卡片的样子，手机上看得清】"
+              ],
+              "en": [
+                "[Help me plan a 3-day weekend trip to Chengdu and turn this messy pile of notes into an itinerary I can actually follow]",
+                "[Arriving in Chengdu Saturday morning, first dropping my bags at the hotel. Want to see Kuanzhai Alley, Wuhou Shrine and Jinli, and have hotpot for dinner (a friend recommended Xiaolongkan, said there's a queue). Sunday I want to see the pandas, so I need to get up early. Might wander around Chunxi Road in the afternoon. Monday morning a museum, then the 4 pm high-speed train out. Staying near Chunxi Road. Medium budget. One friend doesn't eat spicy food.]",
+                "[A 3-day itinerary I can send straight to the people coming with me, one card per day, readable on a phone]"
+              ]
+            }
+          },
+          {
+            "round": 2,
+            "title": {
+              "zh": "派活单定了，交给更强的模型照单做",
+              "en": "Once the work order is set, hand it to the stronger model"
+            },
+            "bridge": {
+              "zh": "第 2 步　看它回你的派活单，只改不满意的地方。比如第 5 条写得含糊，就直接回它\"第 5 条改成……\"，让它重写；派活单确认了再往下一步走。\n\n第 3 步　打开另一个更强的模型（或者同一工具里切到最强的模型档位），把派活单和你的原始材料一起贴进去，用下面这块。",
+              "en": "Step 2　Look at the work order it sends back, and only change what you're not happy with. For example, if item 5 is vague, just reply \"Change item 5 to ...\" and have it rewrite; once the work order is confirmed, move on to the next step.\n\nStep 3　Open another, stronger model (or switch to the strongest model tier in the same tool), paste in the work order and your original materials together, using the block below."
+            },
+            "prompt": {
+              "zh": "你是负责动手干活的模型。下面这张派活单已经定好了，请照它做出来，不要自己改方向。\n\n派活单：\n【把主力模型写好的派活单整段贴在这里】\n\n原始材料：\n【贴原始材料，没有就写\"没有\"】\n\n别动的地方：派活单里的目标、交付物格式和\"别做的事\"不要改；有冲突或看不明白的地方先列出来问我，别自己猜。\n\n做完给我三样东西：\n1. 成品（按派活单要求的格式）\n2. 你做了什么（每一步一行，说清楚做了什么）\n3. 你觉得最可能不达标的地方，以及要我做决定的 1–3 个点\n\n怎么算好：派活单第 3 条的每一项都有对应交付，第 4 条一条都没碰，用到的数字和事实都能在原始材料里找到出处。",
+              "en": "You are the model that does the hands-on work. The work order below is already settled — build it as specified, and don't change the direction on your own.\n\nWork order:\n[Paste the whole work order the daily-driver model wrote here]\n\nOriginal materials:\n[Paste the original materials; if there are none, write \"none\"]\n\nWhat not to touch: don't change the goal, the deliverable format or the \"Don't do\" items in the work order. If something conflicts or is unclear, list it and ask me first — don't guess.\n\nWhen you're done, give me three things:\n1. The finished piece (in the format the work order asks for)\n2. What you did (one line per step, saying clearly what was done)\n3. Where you think it's most likely to fall short, and 1–3 points that need me to decide\n\nWhat counts as good: every item in item 3 of the work order has a matching deliverable, none of the item 4 items were touched, and every number and fact used can be traced back to the original materials."
+            },
+            "vars": {
+              "zh": [
+                "【把主力模型写好的派活单整段贴在这里】",
+                "【贴原始材料，没有就写\"没有\"】"
+              ],
+              "en": [
+                "[Paste the whole work order the daily-driver model wrote here]",
+                "[Paste the original materials; if there are none, write \"none\"]"
+              ]
+            }
+          },
+          {
+            "round": 3,
+            "title": {
+              "zh": "把成品贴回主力，让它照单验收",
+              "en": "Take the finished piece back to the daily driver to check"
+            },
+            "bridge": {
+              "zh": "第 4 步　把成品贴回第 1 步那个主力 AI，用下面这块让它验收。",
+              "en": "Step 4　Paste the finished piece back to the daily-driver AI from Step 1, and use the block below to have it check the work."
+            },
+            "prompt": {
+              "zh": "把下面这份成品对照派活单检查一遍，不要重写，只做三件事：\n1. 逐条对照第 3 条和第 5 条，标出哪些没做到或做得不够\n2. 列出你认为必须改的 1–3 个具体地方，说清楚怎么改\n3. 如果都达标，直接说\"可以交付\"，再补一句最值得再打磨的地方\n\n派活单：\n【贴派活单】\n\n成品：\n【贴成品】",
+              "en": "Check the finished piece below against the work order. Don't rewrite it — do only three things:\n1. Go through item 3 and item 5 line by line, and mark what wasn't done or wasn't done well enough\n2. List the 1–3 specific places you think must be changed, and say how to change them\n3. If everything passes, just say \"ready to deliver\", then add one line on the part most worth polishing further\n\nWork order:\n[Paste the work order]\n\nFinished piece:\n[Paste the finished piece]"
+            },
+            "vars": {
+              "zh": [
+                "【贴派活单】",
+                "【贴成品】"
+              ],
+              "en": [
+                "[Paste the work order]",
+                "[Paste the finished piece]"
+              ]
+            }
+          }
+        ],
+        "outro": {
+          "zh": [
+            "第 5 步　验收意见里点名\"必须改\"的地方，回第 3 步把这几处贴给它，只让它改这几处，别整篇重写。",
+            "做完你会拿到三样东西：一张写明目标、交付物、边界和验收标准的派活单；一份照单做出来的成品；一份逐条对照的验收意见（可能直接说\"可以交付\"，也可能点名必须改的地方）。",
+            "检查三个点：",
+            "派活单第 5 条的每一条，你都能回答\"做到 / 没做到\"。像\"做得好不好\"这种没法判断的，不算。",
+            "第 3 步的回复里，除了成品，还有\"可能不达标的地方\"那一条。",
+            "第 4 步要么明确说\"可以交付\"，要么点名 1–3 处必须改的地方——只夸不挑问题，就是没验到。",
+            "卡住了这么改：",
+            "派活单写得太空，比如\"做一个好方案\"——回第 1 步，把【最后想要的东西】写具体（给谁看、什么形式、多长），让它重写派活单。",
+            "强模型说信息不够、开始自己猜——在【原始材料】里补上你手上的原文件；或者在派活单第 4 条加一句\"信息不够就停下来问我\"。",
+            "强模型擅自动了方案的方向——在第 3 步\"别动的地方\"后面加一句\"派活单的目标和交付格式一律不许改\"；要是它改得有道理，先拿回主力改派活单，再重新派。"
+          ],
+          "en": [
+            "Step 5　For the places the review names as \"must change\", go back to Step 3, paste just those spots to it, and have it only change those spots — don't have it rewrite the whole thing.",
+            "When you're done you'll have three things: a work order that spells out the goal, deliverable, boundaries and acceptance criteria; a finished piece built to that order; and a line-by-line review (it may simply say \"ready to deliver\", or it may name must-change spots).",
+            "Check three points:",
+            "For every item in item 5 of the work order, you can answer \"done / not done\". Anything like \"does it look good\" that can't be judged doesn't count.",
+            "In the Step 3 reply, besides the finished piece, there's the \"where it's most likely to fall short\" line.",
+            "Step 4 either clearly says \"ready to deliver\", or names 1–3 must-change spots — praise with no problems picked out means it didn't really check.",
+            "If you get stuck, change this:",
+            "The work order is too empty, like \"make a good proposal\" — go back to Step 1, make [What I want in the end] specific (who it's for, what form, how long), and have it rewrite the work order.",
+            "The strong model says there isn't enough information and starts guessing — add the original files you have to [Original materials]; or add a line to item 4 of the work order: \"If the information isn't enough, stop and ask me\".",
+            "The strong model changes the direction of the plan on its own — after \"What not to touch\" in Step 3, add \"The goal and deliverable format in the work order may not be changed under any circumstances\"; if its change actually makes sense, take it back to the daily driver to revise the work order first, then assign it again."
+          ]
+        }
+      },
+      "published_at": "2026-12-15"
     }
   ]
 }
