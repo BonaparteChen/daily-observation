@@ -1,0 +1,28 @@
+{
+  "schema_version": "1.0",
+  "anchor_date": "2026-12-15",
+  "items": [
+    {
+      "id": "take-action",
+      "title": {
+        "zh": "最好的缓解焦虑的办法，就是 take action。",
+        "en": "The best cure for anxiety is to take action."
+      },
+      "body": {
+        "zh": "不迷信、不神话 AI。我们把好视频和文章拆成能马上上手的技巧，也写讲清来龙去脉的长文，陪你把 AI 真正用进生活。",
+        "en": "No myths, no worship. We break good videos and articles into tips you can use right away, and write long reads that explain the whole story — so AI becomes part of your life, not a source of stress."
+      }
+    },
+    {
+      "id": "not-expert",
+      "title": {
+        "zh": "把 AI 用起来，不用先成为专家。",
+        "en": "Use AI. You do not need to be an expert first."
+      },
+      "body": {
+        "zh": "这里有能马上照着做的 AI 技巧，也有讲清来龙去脉的长文。你看到好视频或文章，也可以发给我们拆。",
+        "en": "Find AI tips you can try right away, long reads that explain the whole story, and a desk where you can send us a good video or article."
+      }
+    }
+  ]
+}

@@ -12,6 +12,70 @@ if (PAGE === "home" && CURRENT_TIP_ID) {
   window.location.replace(ROOT + "tips/?" + legacy.toString());
   return;
 }
+/* 头版感悟文本库（data/slogans.json）：每天一条，按 Asia/Shanghai 日期
+   确定性轮换——同一天所有访客看同一条，刷新不变。anchor_date 当天
+   显示库里第一条，之后逐日按顺序轮；加新条目自动进轮换。
+   加载失败/为空/全禁用时静默保留 index.html 的静态版。 */
+if (PAGE === "home") (function(){
+  var intro = document.querySelector(".intro");
+  if (!intro) return;
+  var nodes = {
+    zhTitle: intro.querySelector("h1.lz"), enTitle: intro.querySelector("h1.le"),
+    zhBody: intro.querySelector("p.lz"), enBody: intro.querySelector("p.le")
+  };
+  if (!nodes.zhTitle || !nodes.enTitle || !nodes.zhBody || !nodes.enBody) return;
+  var list = [nodes.zhTitle, nodes.enTitle, nodes.zhBody, nodes.enBody];
+  /* 先藏住静态文字等当天条目，免得先闪一条错的再跳；久等不到就放出来 */
+  list.forEach(function(n){ n.style.visibility = "hidden"; });
+  var done = false;
+  function reveal(){ done = true; list.forEach(function(n){ n.style.visibility = ""; }); }
+  setTimeout(function(){ if (!done) reveal(); }, 2500);
+  function dayNumber(ymd){
+    var p = String(ymd || "").split("-");
+    if (p.length !== 3) return null;
+    var ms = Date.UTC(+p[0], +p[1] - 1, +p[2]);
+    return isNaN(ms) ? null : Math.round(ms / 86400000);
+  }
+  function shanghaiToday(){
+    try {
+      return new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Shanghai", year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date());
+    } catch (ex) {
+      var d = new Date();
+      return d.getFullYear() + "-" + (d.getMonth() + 1) + "-" + d.getDate();
+    }
+  }
+  function text(v){ return typeof v === "string" && v.trim() ? v : ""; }
+  fetch(ROOT + "data/slogans.json", { cache: "no-store" })
+    .then(function(r){ if (!r.ok) throw new Error(r.status); return r.json(); })
+    .then(function(d){
+      var items = (d && Array.isArray(d.items) ? d.items : []).filter(function(it){
+        return it && it.enabled !== false && it.title && it.body &&
+          text(it.title.zh) && text(it.title.en) && text(it.body.zh) && text(it.body.en);
+      });
+      if (!items.length) { reveal(); return; }
+      var anchor = dayNumber(d.anchor_date);
+      if (anchor === null) anchor = dayNumber("2026-12-15");
+      var today = dayNumber(shanghaiToday());
+      if (today === null) { reveal(); return; }
+      var idx = ((today - anchor) % items.length + items.length) % items.length;
+      var it = items[idx];
+      nodes.zhTitle.textContent = it.title.zh;
+      nodes.enTitle.textContent = it.title.en;
+      nodes.zhBody.textContent = it.body.zh;
+      nodes.enBody.textContent = it.body.en;
+      if (it.id) intro.setAttribute("data-slogan-id", String(it.id));
+      var byZh = it.by && text(it.by.zh), byEn = it.by && text(it.by.en);
+      if (byZh || byEn) {
+        var acts = intro.querySelector(".acts");
+        var bz = el("p", "intro-by lz", byZh || byEn);
+        var be = el("p", "intro-by le", byEn || byZh);
+        if (acts) { intro.insertBefore(bz, acts); intro.insertBefore(be, acts); }
+        else { intro.appendChild(bz); intro.appendChild(be); }
+      }
+      reveal();
+    })
+    .catch(reveal);
+})();
 function byNewest(a,b){
   var d=String(b.published_at||"").localeCompare(String(a.published_at||""));
   return d || String(b.id||"").localeCompare(String(a.id||""));

@@ -534,6 +534,8 @@
   html[data-lang="en"] .intro h1,html[data-lang="en"] .page-title{font-family:var(--fd-en)}
   .intro p{font-family:var(--fb-zh);font-size:18px;line-height:1.75;max-width:760px;margin:0 0 20px}
   html[data-lang="en"] .intro p{font-family:var(--fb-en)}
+  .intro p.intro-by{font-family:var(--fu-zh);font-size:14px;font-weight:700;line-height:1.5;margin:-10px 0 20px}
+  html[data-lang="en"] .intro p.intro-by{font-family:var(--fu-en)}
   .acts{display:flex;flex-wrap:wrap;gap:10px}
   .card-date{color:var(--muted);font-size:13.5px;font-weight:700;margin:0 0 10px}
   .section-more{margin:20px 0 0}
