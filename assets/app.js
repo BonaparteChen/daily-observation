@@ -93,19 +93,15 @@ var STR = {
     srcManual: "手动添加",
     btnDeep: "写成长文", btnShare: "写成简短摘要", btnSkip: "跳过",
     typeDeep: "长文", typeShare: "简短摘要",
-    badgeCand: "可以点", badgeUnverified: "还没查过", badgeManual: "你贴的链接",
+    badgeCand: "可以点", badgeManual: "你贴的链接",
     errLink: "链接格式不对：请粘贴一条以 http:// 或 https:// 开头的完整链接。",
     noneYet: "暂无",
-    noOrders: "还没有订单。下第一张单试试。",
-    ordersFail: "订单现在看不到，稍后再看。",
     submitOrder: "提交订单", submitting: "提交中…", resubmit: "重新提交",
     codeEmpty: "先填邀请码再提交。",
     codeWrong: "邀请码不对，请重新填写；也可以点「放弃下单」关掉弹窗。",
     submitFailStatus: function(s){ return "提交失败（" + s + "），可以重试，或点「放弃下单」关掉弹窗。"; },
     submitFailNet: "提交失败：网络问题，可以重试，或点「放弃下单」关掉弹窗。",
-    orderOk: function(n){ return "已下单，订单号 #" + n + "。已经排上了，进度会显示在下面的「大家最近点的单」里。"; },
-    st_published: "已经发出来", st_reviewing: "写好了，在检查", st_producing: "正在写", st_accepted: "已经接单", st_waiting: "等着接单", st_closed: "这一单关了，没发出来",
-    orderDetails: "订单详情",
+    orderOk: function(n){ return "已下单，订单号 #" + n + "。"; },
     feedLoading: "正在把可以点的文章和视频搬过来，稍等一下…",
     feedError: "这份名单没加载出来，可能是网络问题。你贴的链接不受影响。",
     feedUpdated: function(when){ return "这份名单最后更新：" + when + "（北京时间）。"; },
@@ -146,19 +142,15 @@ var STR = {
     srcManual: "Added manually",
     btnDeep: "Write a long read", btnShare: "Write a short summary", btnSkip: "Skip",
     typeDeep: "Long read", typeShare: "Short summary",
-    badgeCand: "You can order this", badgeUnverified: "Not checked yet", badgeManual: "Your link",
+    badgeCand: "You can order this", badgeManual: "Your link",
     errLink: "That link doesn’t look right: please paste a complete link starting with http:// or https://.",
     noneYet: "None yet",
-    noOrders: "No orders yet. Place the first one and try it out.",
-    ordersFail: "Order statuses can’t be synced right now; check back in a bit.",
     submitOrder: "Submit order", submitting: "Submitting…", resubmit: "Submit again",
     codeEmpty: "Enter the invite code before submitting.",
     codeWrong: "That invite code isn’t right — please enter it again, or click “Cancel order” to close this dialog.",
     submitFailStatus: function(s){ return "Submission failed (" + s + "). You can try again, or click “Cancel order” to close this dialog."; },
     submitFailNet: "Submission failed: a network problem. You can try again, or click “Cancel order” to close this dialog.",
-    orderOk: function(n){ return "Order placed, order number #" + n + ". It is in line; progress will show below under “Recent orders from everyone.”"; },
-    st_published: "Out now", st_reviewing: "Written, being checked", st_producing: "Being written", st_accepted: "Picked up", st_waiting: "Waiting", st_closed: "Closed, not published",
-    orderDetails: "Order details",
+    orderOk: function(n){ return "Order placed, order number #" + n + "."; },
     feedLoading: "Loading the articles and videos you can order…",
     feedError: "This list did not load — probably the network. Links you paste still work.",
     feedUpdated: function(when){ return "This list was last updated " + when + " (Beijing time)."; },
@@ -944,7 +936,6 @@ function makeFeedItem(item){
   var li = el("li");
   var badges = el("div", "feed-badges");
   badges.appendChild(el("span", "tag coral", t("badgeCand")));
-  badges.appendChild(el("span", "tag muted", t("badgeUnverified")));
   if (isManualFeedItem(item)) badges.appendChild(el("span", "tag sun", t("badgeManual")));
   li.appendChild(badges);
 
@@ -1111,7 +1102,6 @@ codeOk.addEventListener("click", function(){
       removeFeedItem(order.item);
       refreshCounts();
       orderMsg(t("orderOk")(res.j.number), false);
-      setTimeout(loadOrders, 1500);
     } else if (pendingOrder !== order) {
       return;
     } else if (res.status === 403) {
@@ -1126,110 +1116,6 @@ codeOk.addEventListener("click", function(){
 
 }
 
-/* 状态只认标签（标签是累积的，取最靠后的一步）：
-   已发布 > 待审 > 生产中 > 已接单 > 无标签＝等着接单。
-   单子关了但没「已发布」标签，绝不算发出来了，明说关了没发。 */
-function orderStatusKey(issue){
-  var names = Array.isArray(issue.labels) ? issue.labels.map(function(l){ return l && l.name; }) : [];
-  if (names.indexOf("已发布") >= 0) return "st_published";
-  if (issue.state === "closed") return "st_closed";
-  if (names.indexOf("待审") >= 0) return "st_reviewing";
-  if (names.indexOf("生产中") >= 0) return "st_producing";
-  if (names.indexOf("已接单") >= 0) return "st_accepted";
-  return "st_waiting";
-}
-/* 已发布的文章链接只认订单评论里明确写出的本站具体网址：
-   优先「文章链接：<网址>」那一行（管线关单口径），其次评论里的
-   posts/<号>/、tips/?tip=、archive/<号>/ 这类具体文章网址（旧单就是这么写的）。
-   首页、#share 这种不指到具体文章的不算；没有明确链接就不冒充，标题只链订单本身。
-   点单正文是提交者写的，不从正文取文章链接。 */
-function siteArticlePath(raw, marked){
-  var u;
-  try { u = new URL(raw); } catch (ex) { return null; }
-  var path = u.pathname;
-  if (u.hostname === "bonapartechen.github.io") {
-    if (path.indexOf("/daily-observation/") !== 0) return null;
-    path = path.slice("/daily-observation".length);
-  } else if (u.hostname !== "qdaily.gunson.win") {
-    return null;
-  }
-  var rel = path.replace(/^\/+/, "");
-  var specific = /^posts\/[^/]+\/?$/.test(rel) || /^archive\/[^/]+\/?$/.test(rel) ||
-    (/^tips\/?$/.test(rel) && !!u.searchParams.get("tip"));
-  if (!specific && !(marked && rel && rel !== "")) return null;
-  return ROOT + rel + u.search;
-}
-function articleLinkFromComments(comments){
-  var bodies = (Array.isArray(comments) ? comments : []).map(function(c){ return String((c && c.body) || ""); });
-  var i, m;
-  for (i = bodies.length - 1; i >= 0; i--) {
-    m = bodies[i].match(/(?:文章链接|Article(?: link)?)\s*[:：]\s*(https?:\/\/[^\s<>"'）)】\]]+)/);
-    if (m) { var marked = siteArticlePath(m[1].replace(/[。，、；]+$/, ""), true); if (marked) return marked; }
-  }
-  for (i = bodies.length - 1; i >= 0; i--) {
-    var urls = bodies[i].match(/https?:\/\/[^\s<>"'）)】\]]+/g) || [];
-    for (var j = 0; j < urls.length; j++) {
-      var found = siteArticlePath(urls[j].replace(/[。，、；]+$/, ""), false);
-      if (found) return found;
-    }
-  }
-  return null;
-}
-function loadOrders(){
-  var list = document.getElementById("orderList");
-  if (!list) return;
-  fetch("https://api.github.com/repos/BonaparteChen/daily-observation/issues?labels=" + encodeURIComponent("点单") + "&state=all&per_page=20")
-    .then(function(r){ if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
-    .then(function(items){
-      list.replaceChildren();
-      if (!Array.isArray(items)) throw new Error("Unexpected response");
-      if (!items.length) {
-        list.appendChild(el("li", "none", t("noOrders")));
-        return;
-      }
-      items.forEach(function(issue){
-        var li = el("li");
-        var key = orderStatusKey(issue);
-        li.setAttribute("data-order-status", key);
-        var stLabel = t(key);
-        li.appendChild(el("span", "order-chip", LANG === "en" ? ("[" + stLabel + "]") : ("【" + stLabel + "】")));
-        var safeIssueUrl = safeHttpUrl(issue && issue.html_url);
-        var titleNode;
-        if (safeIssueUrl) {
-          titleNode = el("a", "order-title", issue.title);
-          titleNode.href = safeIssueUrl; titleNode.target = "_blank"; titleNode.rel = "noopener";
-        } else {
-          titleNode = el("span", "order-title", (issue && issue.title) || "");
-        }
-        li.appendChild(titleNode);
-        list.appendChild(li);
-        if (key !== "st_published") return;
-        var commentsUrl = (typeof issue.comments_url === "string" && issue.comments_url.indexOf("https://api.github.com/") === 0)
-          ? issue.comments_url
-          : "https://api.github.com/repos/BonaparteChen/daily-observation/issues/" + issue.number + "/comments";
-        fetch(commentsUrl)
-          .then(function(r){ return r.ok ? r.json() : null; })
-          .then(function(comments){
-            var article = articleLinkFromComments(comments);
-            if (!article || !li.isConnected) return;
-            /* 有明确文章链接：标题直接去文章，订单本身退成小链接 */
-            var a = el("a", "order-title order-article", issue.title);
-            a.href = article;
-            li.replaceChild(a, titleNode);
-            if (safeIssueUrl) {
-              var d = el("a", "order-detail-link", t("orderDetails"));
-              d.href = safeIssueUrl; d.target = "_blank"; d.rel = "noopener";
-              li.appendChild(d);
-            }
-          })
-          .catch(function(){ /* 评论读不到就保持链订单，不猜文章网址 */ });
-      });
-    })
-    .catch(function(){
-      list.replaceChildren(el("li", "none", t("ordersFail")));
-    });
-}
-
 document.addEventListener("qdaily-lang", function(e){
   LANG = e.detail === "en" ? "en" : "zh";
   hlUpdateLabels();
@@ -1237,8 +1123,6 @@ document.addEventListener("qdaily-lang", function(e){
   renderLong();
   renderFeeds();
   renderDone();
-  loadOrders();
 });
-loadOrders();
 refreshCounts();
 })();

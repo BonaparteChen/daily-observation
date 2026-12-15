@@ -351,13 +351,7 @@
   }
   .done-cols .none,.feed .none{color:var(--muted); border-style:dashed}
   .counts{font-weight:800}
-  .order-chip{
-    display:inline-block; font-weight:800; font-size:12.5px; padding:1px 8px;
-    border:2px solid var(--on-color); border-radius:999px;
-    background:var(--sun); color:var(--on-color); margin-right:6px;
-  }
   .pool-note{color:var(--muted); font-size:14px; margin:12px 0 0}
-  .order-detail-link{margin-left:8px; font-size:13px; white-space:nowrap}
   .feed-state-card{margin-top:12px; text-align:left}
   .desk-rules{margin:14px 0 4px; padding-left:20px; display:grid; gap:6px; font-size:15px; max-width:760px}
 
