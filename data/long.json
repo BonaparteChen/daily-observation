@@ -2,6 +2,24 @@
   "schema_version": "1.0",
   "items": [
     {
+      "id": "post-11",
+      "published_at": "2026-12-18",
+      "url": "posts/11/",
+      "title": {
+        "zh": "xQc 对着 AI 吼了一周，做出 9 个游戏原型，却迟迟没有发布",
+        "en": "xQc Yelled at AI for a Week, Built 9 Game Prototypes, and Still Hasn't Shipped"
+      },
+      "summary": {
+        "zh": "12 月 8 日到 16 日，主播 xQc 在直播里用 AI 编程代理做游戏：先是 Roblox，12 月 13 日换到 Unreal Engine 5，照二手综述的说法一天里做了 9 个原型（他本人频道上传的录播标题只写「9 GAMES in Unreal Engine 5」，没写是不是一场做完）——Twitch 峰值 81,540 人看。到 12 月 18 日本稿核查时，没查到一个能公开玩的版本。这件事里真正值得普通人抄走的，不是对着屏幕吼，而是他分工的方法、为什么原型来得快而成品来得慢，以及那个 $8,215.37 究竟算不算账单。",
+        "en": "From December 8 to 16, streamer xQc built games live on stream using AI coding agents: first Roblox, then, on December 13, Unreal Engine 5, where — going by a secondhand roundup — he made 9 prototypes in one day (the replay title on his own channel says only \"9 GAMES in Unreal Engine 5\" and never says they were all finished in one stream). The Twitch peak was 81,540 viewers. As of this draft's check on December 18, we found no publicly playable version. What's actually worth borrowing from this, for ordinary people, isn't yelling at a screen — it's how he divided the work, why prototypes arrive fast and finished games arrive slow, and whether that $8,215.37 counts as a bill."
+      },
+      "image": "assets/long/post-11.webp",
+      "image_alt": {
+        "zh": "孟菲斯贴纸风格的编辑插画：一名主播像乐队指挥一样调度一群小机器人代理搬运游戏零件，旁边有用量仪表和暂停符号；无文字、无品牌标志、非真人肖像。",
+        "en": "A Memphis-style sticker editorial illustration: a streamer conducting a crew of small robot agents as they carry game parts, with a usage meter and a pause symbol alongside; no text, no brand logos, not a portrait of a real person."
+      }
+    },
+    {
       "id": "post-10",
       "published_at": "2026-12-16",
       "url": "posts/10/",
