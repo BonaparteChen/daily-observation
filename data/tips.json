@@ -715,6 +715,178 @@
         }
       },
       "published_at": "2026-12-15"
+    },
+    {
+      "id": "t05",
+      "code": "T05",
+      "status": "published",
+      "bilingual_ready": true,
+      "title": {
+        "zh": "让 AI 搭班子干活：先排好谁指挥、谁干活、谁挑刺",
+        "en": "Staffing Your AI Like a Team: Decide First Who Directs, Who Does the Work, and Who Pokes Holes in It"
+      },
+      "card_summary": {
+        "zh": "现在大家用 AI 干活基本两种：一个对话从头问到尾，或者同一个活撒给好几个 AI，每个都说自己行，最后没人对结果负责。我们刚定版的这套排法反过来：默认只让一个指挥的带一个干活的，最贵的档点名才上，想多深默认中等、卡住才一档一档加，验收另开一个没沾过手的席位签字。这套 2026-12-17 刚定版、下一单才生效，还没跑过真实的工程单，所以这篇只讲怎么排。",
+        "en": "Right now people use AI in basically two ways: one chat window asked from start to finish, or the same job thrown at several AIs where each says it's fine and nobody is accountable. The arrangement we just finalized does the opposite: by default one director leading one doer, the priciest tier only when named, thinking depth medium by default and stepped up one notch at a time when stuck, and sign-off going to a seat that never touched the work. It was finalized on 2026-12-17 and takes effect from the next job, and has not yet run a real engineering job — so this piece only explains how to arrange the seats."
+      },
+      "scope_hint": null,
+      "source": {
+        "author": "Gunson",
+        "original_title": "Orca 工程开发策略",
+        "date": "2026-12-17",
+        "url": "",
+        "line_note": {
+          "zh": "自家定版，站内首发",
+          "en": "In-house playbook, first published on this site"
+        },
+        "origin_tag": "editorial_adapted",
+        "verify_status": "editorial_tested",
+        "footnote": {
+          "zh": "策略为每日观察 / Gunson 2026-12-17 定版，下一单起生效；本篇 Prompt 是编辑按策略条文整理的读者版，不是定版原文。编辑实测只验证了这段 Prompt 能让 AI 产出一张可用的座位表，没有验证这套策略在真实工程里的效果。",
+          "en": "The playbook is finalized by Daily Observations / Gunson on 2026-12-17 and takes effect from the next job; this post's Prompt is the editors' reader-facing version compiled from the playbook rules, not the finalized original text. The editor's test only verified that this Prompt can get an AI to produce a usable seating chart; it did not verify how this playbook performs on real engineering work."
+        }
+      },
+      "tldr": {
+        "zh": "现在大家用 AI 干活基本两种：一个对话从头问到尾，或者同一个活撒给好几个 AI，每个都说自己行，最后没人对结果负责。我们刚定版的这套排法反着来——默认只让一个指挥的带一个干活的；最贵的那个档平时不开，点名才上；想多深默认中等，卡住了才一档一档加；验收另开一个没沾过手的席位来签字。先说清楚：这套是 2026-12-17 刚定版、下一单才生效的，还没跑过真实的工程单，所以这篇只讲怎么排，不打包票排完能省多少。",
+        "en": "Right now people use AI in basically two ways: one chat window asked from start to finish, or the same job thrown at several AIs where each one says it's fine and nobody ends up accountable for the result. The arrangement we just finalized does the opposite — by default just one director leading one doer; the priciest tier stays off unless named; thinking depth defaults to medium and only goes up a notch at a time when you're stuck; and sign-off goes to a seat that has never touched the work. To be upfront: this playbook was only finalized on 2026-12-17 and takes effect from the next job, and it has not yet run a real engineering job — so this piece only explains how to arrange the seats, and makes no promise about how much it will save."
+      },
+      "summary": {
+        "zh": [
+          {
+            "text": "我们内部把这套排法叫 Orca 工程开发策略，定在 2026-12-17：手上正在跑的单不中途换人，下一单起照这个来；某一次活如果被点名换档，就听点名的。排法一共七条，一条一条说。"
+          },
+          {
+            "text": "1. 默认是「监督者」，不是一窝蜂。 监督者就是有一个编排的家伙管全局：拆活、派活、收结果。我们的默认席位是这样：编排者用 GPT 6.2 Sol 这一档，动手干活的执行者用 Hydrogen；活复杂或者重要，编排升到 6.3 Astra，执行升到 Neon。我们的判断是：写代码这类活前后互相牵扯，一步错了后面全歪，得有人统着才不乱，所以默认选监督者。"
+          },
+          {
+            "text": "2. 「蜂群」只在一种活上出场。 蜂群是 Google 那套 Swarm 的做法：一个 leader 当头儿派活，几个 Worker 并行各干各的，再单独配一个 verifier 验收。我们的席位是：leader 和 verifier 用 GPT Sol（升档是 Astra），Worker 用 Hydrogen（升档是 Neon）。按我们的判断，它留给那种读得多、写得少、彼此完全不相干的批量活，或者还摸不清路、要同时铺开几条线去探的活；而且同一份文件只让一个 AI 写。"
+          },
+          {
+            "text": "3. 想多深，默认中等，别一上来就拉满。 每个席位的思考强度默认是 medium——也就是让 AI 动笔前多想的那档。只有真卡住、要攻坚的时候，才一档一档往上加，不跳档，也不让谁常驻最高档。原因挺实在：同一个套餐里的用量是共享的，而「多想一会儿」这件事，比换个模型名字更耗用量。"
+          },
+          {
+            "text": "4. 探路的活，先派最便宜的那档。 不管用哪种模式，摸清情况这一步默认交给 Hydrogen-low（Hydrogen 的低思考档）：先去看看这摊活长什么样，再决定正式怎么排人。"
+          },
+          {
+            "text": "5. 最贵的档，点名才上；老的默认席退了。 Claude Opus 只有重要任务被点名的时候才用；Carbon 从默认席位上退下来了，不再默认上场。"
+          },
+          {
+            "text": "6. 验收单独一席，还得换一双没干过活的眼睛。 验收（QA）讲究「新鲜上下文」：审的人不是写的人，也不是编排的那个，要开个干净的新对话从头看结果，不带干活时的聊天记录；能再换一家不同公司出的模型来审更好，那叫「异构」，算加分项，不是硬要求。我们安排 GPT Sol 当验收主席，GPT 额度不够或者用不了的时候，由 DeepSeek 顶上，实际是谁顶的，要记下来。跑一遍看会不会立刻坏（冒烟）、把问题重现一遍、跑现成的测试、写个小脚本核一下，这类轻量测试默认给 DeepSeek Flash。一句话：编排的会话不自己验收，写码的不审自己的码。"
+          },
+          {
+            "text": "7. 四条不变的规矩。 领头的人（pilot）由这次开发负责人自己当；做视觉的 Manus 只接基于已经确认的框架的视觉活；运维的人不排进这套开发席位；每次开工前那份开发简报，必须写清用了哪些席位，以及为什么这次算复杂。"
+          },
+          {
+            "text": "这些模型名你手上没有也不打紧，按档位平移就行：会指挥的当编排档，快而稳干活的当执行档，比执行档再强一截的就是升一档。"
+          }
+        ],
+        "en": [
+          {
+            "text": "We call this arrangement internally the Orca Engineering Dev Playbook, set on 2026-12-17: jobs already running don't switch seats mid-flight, and from the next job on it applies as written; if a particular job is told to switch tiers by name, follow that instruction. There are seven rules; let's take them one at a time."
+          },
+          {
+            "text": "1. The default is \"supervisor\", not a swarm. A supervisor means one orchestrating party runs the whole thing: breaks the work down, hands it out, collects results. Our default seats are like this: the orchestrator uses the GPT 6.2 Sol tier, and the executor doing the hands-on work uses Hydrogen; if the job is complex or important, the orchestrator steps up to 6.3 Astra and the executor to Neon. Our judgment: code-writing work is tangled front-to-back — one wrong step and everything downstream skews — so someone has to hold it together, which is why we default to supervisor."
+          },
+          {
+            "text": "2. \"Swarm\" only shows up for one kind of job. A swarm is Google's Swarm approach: one leader hands out work, several Workers each run in parallel, and a separate verifier signs off. Our seats: the leader and verifier use GPT Sol (upgrade tier is Astra), Workers use Hydrogen (upgrade tier is Neon). By our judgment, it's kept for batch jobs that read a lot and write little and are completely unrelated to each other, or for jobs where the path isn't clear yet and you need to fan out several lines to explore; and any single file has only one AI writing to it."
+          },
+          {
+            "text": "3. How deep to think: medium by default, don't crank it to max off the bat. Every seat's thinking effort defaults to medium — the setting that makes the AI think a bit before writing. Only when you're truly stuck and need to break through do you step up one notch at a time, no skipping, and nobody sits at the top setting permanently. The reason is pretty practical: usage within the same plan is shared, and \"thinking a bit longer\" burns more usage than switching model names does."
+          },
+          {
+            "text": "4. For scouting work, send the cheapest tier first. No matter which mode you use, getting a read on the lay of the land goes by default to Hydrogen-low (Hydrogen's low thinking tier): first go see what the job actually looks like, then decide how to staff it for real."
+          },
+          {
+            "text": "5. The priciest tier only comes on when named; the old default seat has stepped back. Claude Opus is used only when an important task names it; Carbon has stepped down from the default seats and no longer comes in by default."
+          },
+          {
+            "text": "6. Sign-off gets its own seat, and it needs a pair of eyes that never did the work. QA insists on \"fresh context\": the reviewer is not the writer and not the orchestrator, but a clean new conversation that looks at the result from scratch without the working chat history; it's even better if you can bring in a model from a different company to review — that's called \"heterogeneous\", a bonus, not a hard requirement. We assign GPT Sol as QA chair; when GPT quota is short or GPT is unavailable, DeepSeek stands in, and whoever actually stood in must be recorded. Running a quick check for immediate breakage (smoke test), reproducing the problem, running existing tests, writing a small script to verify — lightweight tests like these go to DeepSeek Flash by default. In one line: the orchestrating session doesn't sign off on itself, and whoever wrote the code doesn't review their own code."
+          },
+          {
+            "text": "7. Four rules that don't change. The pilot is the person in charge of this development job themselves; Manus, which does visual work, only takes visual work built on an already-confirmed framework; ops people are not put into these development seats; and the brief written before every job starts must state which seats are used and why this one counts as complex."
+          },
+          {
+            "text": "Don't worry if you don't have these models on hand — just map them by tier: the one that can direct goes in the orchestrator tier, the fast-and-steady one doing the work goes in the executor tier, and anything a step above the executor is the upgrade tier."
+          }
+        ]
+      },
+      "scenarios": {
+        "zh": [
+          "如果你手上正有一件要分好几步、前后互相牵扯的活——比如让 AI 把店里的收款流水整理成每周的营业额报表，或者照着你的想法搭一个小页面——就按监督者排：一个编排、一个干活、另开一个验收。",
+          "要是手头是一堆互不相干、只要读一读查一查的批量活，比如几十份材料各写一张要点卡、一批资料按同一标准逐条核对，才交给蜂群，让几个一起干。",
+          "还有一种：活刚开头，你还看不清从哪下手，那就先派一个低档的去探路。",
+          "排一张座位表，一个你常用的 AI 聊天工具就够，不需要同款模型。真要照表开工，才需要你能同时开几个对话，或者手上有两三个不同的 AI——这一条是我们顺着排法推的，策略条文里没单写。",
+          "什么时候不值得用：一句话就能问完的小事，直接问就行，不用排表；一件事只有一个动作、前后没有牵扯，也不用特意加个验收席，你自己看一眼就够。"
+        ],
+        "en": [
+          "If you have a job on hand that takes several steps and is tangled front-to-back — like having AI turn the shop's payment records into a weekly revenue report, or building a small page following your idea — staff it as supervisor: one orchestrator, one doer, and a separate sign-off.",
+          "If what you have is a pile of unrelated batch jobs that only need reading and checking — like writing one key-point card for each of dozens of documents, or checking a batch of material item by item against the same standard — then hand it to a swarm and let several work at once.",
+          "One more: if the job has just begun and you can't yet see where to start, send a low-tier one to scout first.",
+          "Laying out a seating chart only takes one AI chat tool you already use — you don't need the same models. To actually start work from that chart, you do need to be able to open several conversations at once, or have two or three different AIs on hand — that point is our own inference from the arrangement, and isn't written separately in the playbook rules.",
+          "When it's not worth it: for small things you can ask in one sentence, just ask, no seating chart needed; and if a task is a single action with nothing tangled around it, you don't need to add a sign-off seat either — taking a look yourself is enough."
+        ]
+      },
+      "try_now": {
+        "prompt_mode": "single",
+        "intro": {
+          "zh": "你先挑一件自己手上真的要做的活，最好是分成好几步的那种；然后打开你常用的那个 AI。",
+          "en": "First pick a job you actually have on hand, ideally one that splits into several steps; then open the AI you normally use."
+        },
+        "steps": {
+          "zh": [],
+          "en": []
+        },
+        "rounds": [
+          {
+            "round": 1,
+            "title": {
+              "zh": "让 AI 先排一张「谁上」的座位表",
+              "en": "Have the AI lay out a \"who's on\" seating chart first"
+            },
+            "bridge": {
+              "zh": "1. 打开你平时用的 AI 聊天窗口，这一步不用装任何东西。\n\n2. 在脑子里用一句话把活说清楚，比如「把店里三个月的收款流水整理成每周的营业额表，顺便看出哪个时段最忙」。\n\n3. 如果材料里有客户的名字、手机号、账号这类不想外传的东西，先删掉或涂掉，再往下走。\n\n4. 把下面这段复制过去，把方括号里的四个空换成你自己的情况，发出去。",
+              "en": "1. Open your usual AI chat window — nothing to install for this step.\n\n2. In one sentence, get the job clear in your head, e.g. \"turn three months of the shop's payment records into a weekly revenue table, and point out which time slot is busiest.\"\n\n3. If the material contains customers' names, phone numbers, account numbers or the like that you don't want to share, delete or blur them first before going on.\n\n4. Copy the text below, replace the four bracketed blanks with your own situation, and send it."
+            },
+            "prompt": {
+              "zh": "我手上有个任务，想请你先帮我排一张“谁上”的座位表，先别急着动手。\n\n任务：[一句话说清你的任务]\n我能用的 AI：[你常用的那几个，比如聊天 AI、能写代码的 AI 工具]\n已经到哪一步了：[刚开始／已经在跑]\n这次活对我算不算复杂或重要：[算／不算／拿不准，你帮我判断]\n\n请按下面这套排法来排：\n\n1. 先定模式：活是一环扣一环、彼此牵扯的，用“监督者”——一个编排的人管全局、别人干活；只有互不相干、读一读查一查的批量活，才用“蜂群”——一个头儿、几个干活的、一个独立验收。告诉我这次选哪个、为什么。\n2. 每个席位写清楚：干什么活、用哪一档模型（默认档；复杂或重要的活写上升一档是什么）、思考强度（默认中等，只有卡住攻坚才一档一档往上加，不许一上来开最高）、什么情况下升档。\n3. 单列一个验收席位：必须换一个没参与干活的 AI 来看结果，不能是编排的那个，也不能是写的人自己。\n4. 派一个低档的先探路（先摸清材料长什么样，再正式开工）。\n5. 最贵的那个档只在“重要任务”时点名用，别默认上。\n6. 最后两行写：这活归谁领头；开工前要写清用这些席位的理由。\n\n我用的不是你说的那几款模型也没关系，按档位对上就行：会指挥的当编排档，快而稳干活的当执行档，比它更强的是升一档。\n\n别动我的任务内容，别帮我干活，只排表。做完给我一张表，列：模式｜席位｜干什么｜用哪档｜思考强度｜何时升档｜谁验收；再加三句话说明你为什么选这个模式。哪些是默认、哪些是升档，直接标出来。",
+              "en": "I have a task on hand, and I'd like you to first lay out a \"who's on\" seating chart for me — don't rush to start working on it yet.\n\nTask: [describe your task in one sentence]\nAIs I can use: [the ones you normally use, e.g. a chat AI, a coding-capable AI tool]\nWhere things stand: [just starting / already running]\nDoes this job count as complex or important for me: [yes / no / not sure, you help me judge]\n\nPlease lay it out using the following arrangement:\n\n1. Decide the mode first: if the work is chain-linked and entangled, use \"supervisor\" — one orchestrator runs the whole thing, others do the work; only for batch jobs that are unrelated and only need reading and checking do you use \"swarm\" — one leader, several doers, one independent sign-off. Tell me which one you pick for this job and why.\n2. For every seat, spell out: what work it does, which model tier it uses (the default tier; for complex or important jobs, what the step-up tier is), thinking effort (medium by default, only step up one notch at a time when stuck and pushing through, never start at the top), and under what conditions it upgrades.\n3. List a sign-off seat separately: it must be an AI that took no part in the work looking at the result — not the orchestrator, and not the writer themselves.\n4. Send a low-tier one to scout first (get clear on what the material looks like, then start in earnest).\n5. The priciest tier is used only when an \"important task\" names it — don't put it in by default.\n6. On the last two lines write: who leads this job; and that before starting, the reason for using these seats must be written down.\n\nIt's fine if I don't use those models you named — just match them by tier: the one that can direct goes in the orchestrator tier, the fast-and-steady one doing the work goes in the executor tier, and anything stronger than that is the upgrade tier.\n\nDon't touch my task content, don't do the work for me, only lay out the chart. When done, give me a table with columns: Mode | Seat | What it does | Which tier | Thinking effort | When it upgrades | Who signs off; plus three sentences explaining why you chose this mode. Mark which are default and which are upgrades directly."
+            },
+            "vars": {
+              "zh": [
+                "[一句话说清你的任务]",
+                "[你常用的那几个，比如聊天 AI、能写代码的 AI 工具]",
+                "[刚开始／已经在跑]",
+                "[算／不算／拿不准，你帮我判断]"
+              ],
+              "en": [
+                "[describe your task in one sentence]",
+                "[the ones you normally use, e.g. a chat AI, a coding-capable AI tool]",
+                "[just starting / already running]",
+                "[yes / no / not sure, you help me judge]"
+              ]
+            }
+          }
+        ],
+        "outro": {
+          "zh": [
+            "5. 它回完，你检查三件事：回来的是一张表；验收那一行不是编排的、也不是干活的那个；思考强度写的是默认中等，并且写了什么情况才升档。三样都对上，这张表就能拿着去排人了。",
+            "做完你会拿到一张座位表和一句话的三条理由：为什么选这个模式、归谁领头、开工前要写清哪些理由。要是它不听劝直接开始干活了，回一句「先别动手，只排表」重新要一遍。",
+            "卡住了也别慌：",
+            "它把思考强度全写成最高档：回一句「思考强度先按默认中等，只有卡住攻坚才一档一档往上加」。",
+            "验收席它又派回给干活的那个：回一句「验收换一个没参与干活的 AI，要么另开一个新对话，要么换一家」。",
+            "你手里的模型名跟表里的对不上：告诉它「我只有 X 和 Y，按档位对上就行」。"
+          ],
+          "en": [
+            "5. Once it replies, check three things: what came back is a table; the sign-off row is neither the orchestrator nor the doer; thinking effort says medium by default, and says under what conditions it upgrades. If all three line up, you can take this chart and staff from it.",
+            "When you're done you'll have a seating chart and three one-line reasons: why this mode was chosen, who leads, and what reasons must be written down before starting. If it won't listen and just starts working, reply \"don't start yet, just the seating chart\" and ask again.",
+            "Stuck? Don't panic:",
+            "It sets all thinking effort to the top tier: reply \"set thinking effort to medium by default first, and only step up one notch at a time when stuck and pushing through.\"",
+            "It assigns the sign-off seat back to the one doing the work: reply \"give sign-off to an AI that took no part in the work — either open a new conversation, or bring in a different company's model.\"",
+            "The model names you have don't match the table: tell it \"I only have X and Y, just match them by tier.\""
+          ]
+        }
+      },
+      "published_at": "2026-12-17"
     }
   ]
 }
