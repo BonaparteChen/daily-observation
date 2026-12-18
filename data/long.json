@@ -6,12 +6,12 @@
       "published_at": "2026-12-18",
       "url": "posts/11/",
       "title": {
-        "zh": "xQc 对着 AI 吼了一周，做出 9 个游戏原型，却迟迟没有发布",
-        "en": "xQc Yelled at AI for a Week, Built 9 Game Prototypes, and Still Hasn't Shipped"
+        "zh": "一行代码不会写，他指挥几十个 AI 没日没夜做游戏：xQc 这场直播大戏，普通人能偷师什么？",
+        "en": "Can't Write a Single Line of Code, Yet He Directed Dozens of AIs to Build a Game Around the Clock: What Can Ordinary People Steal from xQc's Livestream Spectacle?"
       },
       "summary": {
-        "zh": "12 月 8 日到 16 日，主播 xQc 在直播里用 AI 编程代理做游戏：先是 Roblox，12 月 13 日换到 Unreal Engine 5，照二手综述的说法一天里做了 9 个原型（他本人频道上传的录播标题只写「9 GAMES in Unreal Engine 5」，没写是不是一场做完）——Twitch 峰值 81,540 人看。到 12 月 18 日本稿核查时，没查到一个能公开玩的版本。这件事里真正值得普通人抄走的，不是对着屏幕吼，而是他分工的方法、为什么原型来得快而成品来得慢，以及那个 $8,215.37 究竟算不算账单。",
-        "en": "From December 8 to 16, streamer xQc built games live on stream using AI coding agents: first Roblox, then, on December 13, Unreal Engine 5, where — going by a secondhand roundup — he made 9 prototypes in one day (the replay title on his own channel says only \"9 GAMES in Unreal Engine 5\" and never says they were all finished in one stream). The Twitch peak was 81,540 viewers. As of this draft's check on December 18, we found no publicly playable version. What's actually worth borrowing from this, for ordinary people, isn't yelling at a screen — it's how he divided the work, why prototypes arrive fast and finished games arrive slow, and whether that $8,215.37 counts as a bill."
+        "zh": "从 12 月 8 日起，xQc 不写一行代码，全靠动嘴和画图，指挥几十个 AI 代理在直播里做游戏：先在 Roblox 里造岛城，再换到 Unreal Engine 5 一口气折腾出 9 个游戏。他到底怎么给 AI 分工、为什么能跑起来不等于好玩、普通人今晚就能偷师哪三招——先跑出粗糙版亲手试、敢删废稿、把大活拆成小工种——这篇都讲清了。",
+        "en": "Starting December 8, xQc wrote not a single line of code, relying entirely on talking and sketching to direct dozens of AI agents to build games live on stream: first an island city in Roblox, then a move to Unreal Engine 5 to work through 9 games. Just how he divided the work among the AIs, why getting it to run is not the same as being fun, and which three moves ordinary people can steal tonight — get a rough version running and try it yourself, dare to delete throwaway drafts, break big jobs into small specialist trades — this piece lays it all out."
       },
       "image": "assets/long/post-11.webp",
       "image_alt": {
