@@ -2,6 +2,24 @@
   "schema_version": "1.0",
   "items": [
     {
+      "id": "post-12",
+      "published_at": "2026-12-19",
+      "url": "posts/12/",
+      "title": {
+        "zh": "人应该怎样度过一生：四个 AI 给了四份答案，这是综合结论",
+        "en": "How Should a Person Spend Their Life? Four AIs Gave Four Answers — This Is the Synthesis"
+      },
+      "summary": {
+        "zh": "一条 B 站视频把「人应该怎样度过一生」丢给 GPT-6.3 Astra；我们让 Astra、Carbon、DeepSeek 独立作答，再把四份答案摆在一起综合：价值不必靠「有用」证明，先攒说「不」的本钱，押注少而长的事，留一块不许算账的时间，定期检查谁在替你付账——还有四方分歧和今天就能做的四步。",
+        "en": "One Bilibili video put \"How should a person spend their life?\" to GPT-6.3 Astra; we asked Astra, Carbon, and DeepSeek to answer independently, then set the four answers side by side in a synthesis: worth does not need to be proven by being \"useful\"; first build up the means to say \"no\"; make few, long bets; keep time that is not allowed to be put on the ledger; and regularly check who is paying for your good days — plus where the four diverge and four steps you can take today."
+      },
+      "image": "assets/long/post-12.webp",
+      "image_alt": {
+        "zh": "天蓝色系孟菲斯贴纸风格的编辑插画：四个小机器人围坐在一张天蓝色长桌旁讨论，桌面上摆着一摞书、一盆小树苗、一个沙漏和一张带勾选项的纸；无文字、无品牌标志、非真人肖像。",
+        "en": "A sky-blue Memphis-style sticker editorial illustration: four little robots seated around a sky-blue long table in discussion, with a stack of books, a potted sapling, an hourglass, and a sheet of paper with checkboxes on the tabletop; no text, no brand logos, and no portrait of a real person."
+      }
+    },
+    {
       "id": "post-11",
       "published_at": "2026-12-18",
       "url": "posts/11/",
