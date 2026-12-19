@@ -887,6 +887,163 @@
         }
       },
       "published_at": "2026-12-17"
+    },
+    {
+      "id": "t06",
+      "code": "T06",
+      "status": "published",
+      "bilingual_ready": true,
+      "title": {
+        "zh": "给所有 AI 搭个共用大脑：5 个文件各设上限，越用越胖也不删关键细节",
+        "en": "Give all your AIs one shared brain: put a size cap on each of the 5 files, so it can grow plump without ever losing the key details"
+      },
+      "card_summary": {
+        "zh": "换电脑、换 AI 工具就要从头交代一遍？在电脑里搭一个所有 AI 共用的 My-OS 记忆底座：习惯、规矩、项目进度都记在一处，每个文件设体积上限，快满了只把旧流水搬进归档/，关键细节一个不删。",
+        "en": "Tired of explaining everything from scratch every time you change computer or AI tool? Build a My-OS memory base on your computer that all your AIs share: habits, rules and project progress all in one place, a size cap on every file, and when one gets nearly full only old running notes move into archive/ — not a single key detail deleted."
+      },
+      "scope_hint": {
+        "zh": "本篇只拆这一招：搭共用底座＋文件体积上限＋无损归档。多设备同步怎么选、两个 AI 互相检查、工程文件夹互通，留给以后另开一篇。",
+        "en": "This piece breaks down only one move: a shared base, a size cap on each file, and lossless archiving. How to pick a multi-device sync setup, having two AIs check each other, and sharing project folders are left for another piece."
+      },
+      "source": {
+        "author": "谜一样的剪辑师",
+        "original_title": "Ai共享记忆搭建方案：多设备、Agent无缝衔接，记忆永续。",
+        "date": "2026-12-16",
+        "url": "https://www.bilibili.com/video/BV12MU3zjEct",
+        "line_note": {
+          "zh": "本篇只拆这一招：搭共用底座＋文件体积上限＋无损归档",
+          "en": "This piece breaks down only one move: a shared base, a size cap on each file, and lossless archiving"
+        },
+        "origin_tag": "adapted_method",
+        "verify_status": "editorial_tested",
+        "footnote": {
+          "zh": "谜一样的剪辑师《Ai共享记忆搭建方案：多设备、Agent无缝衔接，记忆永续。》2026-12-16，https://www.bilibili.com/video/BV12MU3zjEct · 作者配套飞书文档《Ai共享记忆方案_文档&提示词》（公开可访问）：https://my.feishu.cn/docx/I7yodoCvBoBIe0x4fi1c5awvncs · 方案参考小红书博主「矮油不错（AI版）」，体积上限与归档分流出自作者配套文档与提示词 · 按原文方法整理 · 编辑实测（仅第一步，在合成材料上跑通；保存到磁盘、改原配置与跨机同步未实测）",
+          "en": "谜一样的剪辑师 (Mysterious Editor), \"Ai共享记忆搭建方案：多设备、Agent无缝衔接，记忆永续。\" 2026-12-16, https://www.bilibili.com/video/BV12MU3zjEct · The author's companion Feishu document \"Ai共享记忆方案_文档&提示词\" (publicly accessible): https://my.feishu.cn/docx/I7yodoCvBoBIe0x4fi1c5awvncs · Based on a Xiaohongshu blogger's approach, \"矮油不错（AI版）\"; the size caps and archiving rules come from the author's companion document and prompt · Put together from the original method · Editor's test (first step only, run on synthetic material; saving to disk, changing existing config and cross-machine sync not tested)"
+        }
+      },
+      "tldr": {
+        "zh": "同一件事，换台电脑、换个 AI 工具就得从头交代一遍，每次都像搬家。解法不是把记忆越写越长，而是给电脑里搭一个所有 AI 共用的底座：习惯、规矩、项目进度记在同一处，每个文件还有体积上限。快满了只把旧流水搬进归档/，关键坑细节一个不删。作者自己是靠 NAS 实现的，但他明说：没有 NAS、只有一台电脑也完全可以。",
+        "en": "Same job, new computer or a different AI tool, and you have to explain it all over again from scratch — every time feels like moving house. The fix isn't writing longer and longer memory notes; it's building a base on your computer that every AI shares: habits, rules and project progress in one place, with a size cap on every file. When a file gets close to full, only old running notes move into archive/ — none of the key gotcha details get deleted. The author runs his own on a NAS, but he says plainly: no NAS, just one computer, works perfectly well too."
+      },
+      "summary": {
+        "zh": [
+          {
+            "text": "旧办法不管用的地方：Windows 和 Mac 两台电脑，再同时开着多个 AI 工具，走到哪都要重新交代我是谁、我有哪些规矩、项目做到哪一步了。作者的原话是，每一次都像搬家。",
+            "ts": "〔00:00–00:25〕"
+          },
+          {
+            "text": "他的做法：参考一位博主的思路，再结合自己的习惯，给所有 AI、所有电脑搭一个共享的「大脑」。个人习惯、工作规矩、每个项目的进度，都记在同一个位置。",
+            "ts": "〔00:25–00:38〕"
+          },
+          {
+            "text": "作者描述的效果：以后不管谁来干活，哪怕是一个全新的 AI 工具，读一下过去的记忆就能接着干。这是他自己的使用感受，不是我们替你测出来的。",
+            "ts": "〔00:38–00:45〕"
+          },
+          {
+            "text": "门槛很低：作者自己是用 NAS 实现的，但他明确说没有 NAS、甚至只有一台电脑也完全可以。视频里那份给读者的文档和提示词也是公开的，可以按自己的方式增减。",
+            "ts": "〔00:45–01:05〕"
+          },
+          {
+            "text": "据作者配套文档与提示词，每个文件都有体积上限：总入口 AGENTS.md 不超过 6KB，手册/关于我.md 不超过 8KB，台账.md 不超过 16KB，收件箱.md 不超过 15KB，单本专项手册不超过 12～20KB。开工只读总入口，用到哪本再翻哪本；哪个快满了就提醒你。"
+          },
+          {
+            "text": "据作者配套文档与提示词，快满了只分流、不砍内容：收件箱里的旧流水搬进 归档/，单个项目的特例挪进项目自己的 AGENTS.md，规矩里写明不许为了省字数删掉关键细节。写入也管着：正式手册和台账要先提议、你点头才写；你说一句「收工」，它就在收件箱末尾记一笔。"
+          }
+        ],
+        "en": [
+          {
+            "text": "Where the old way falls short: a Windows PC and a Mac, plus several AI tools open at the same time, and wherever you go you have to explain again who I am, what rules I have, and how far the project has got. In the author's own words, every time feels like moving house.",
+            "ts": "〔00:00–00:25〕"
+          },
+          {
+            "text": "What he did: drawing on one blogger's idea and then fitting it to his own habits, he built a shared \"brain\" for all his AIs and all his computers. Personal habits, working rules and each project's progress all go in the same place.",
+            "ts": "〔00:25–00:38〕"
+          },
+          {
+            "text": "The effect the author describes: from then on, whoever does the work — even a brand-new AI tool — reads the memory from before and carries on. That's his own experience of using it, not something we tested for you.",
+            "ts": "〔00:38–00:45〕"
+          },
+          {
+            "text": "The bar is low: the author himself runs his on a NAS, but he says plainly that without a NAS — even with just one computer — it works perfectly well. The document and prompt he gives readers in the video are public too, so you can add or cut to suit yourself.",
+            "ts": "〔00:45–01:05〕"
+          },
+          {
+            "text": "According to the author's companion document and prompt, every file has a size cap: the main entry point AGENTS.md no more than 6KB, manual/about-me.md no more than 8KB, ledger.md no more than 16KB, inbox.md no more than 15KB, and any single specialist manual no more than 12–20KB. At the start of work it reads only the main entry point, and opens each manual only when a task needs it; if one is getting close to full, it reminds you."
+          },
+          {
+            "text": "According to the author's companion document and prompt, when a file gets full it only diverts, never cuts: old running notes in the inbox move into archive/, one-off exceptions for a single project move down into that project's own AGENTS.md, and the rules state plainly that key details must not be deleted to save words. Writes are governed too: formal manuals and the ledger have to be proposed first and written only once you nod; when you say \"wrap up\", it adds a line at the end of the inbox."
+          }
+        ]
+      },
+      "scenarios": {
+        "zh": [
+          "两台电脑加好几个 AI 工具来回切。今天在台式机上用一个工具，明天在笔记本上换个工具接着干，每次都要重新自我介绍、重新讲一遍规矩。底座就在你自己电脑里，谁干活都先读同一份。",
+          "一个对话开到很长，或者干脆换了新工具，之前的规矩和项目进度带不过去。这时候让它先读总入口和台账，进度照旧，不用你凭记忆从头复述。",
+          "共享记忆写着写着越来越长，开始占地方、吃上下文。这套做法就是为这一步准备的：每个文件都有上限，快满时提醒你，只搬旧流水、不删细节。",
+          "这几种情况先别搭：不愿意让 AI 读写你本机文件；只在网页版 AI 里用，又不愿意手动贴一段精简说明并在大改后同步；不方便备份或改动原有工具的配置；只是偶尔用一次、也不打算日常喊一句「收工」。这些时候，直接把需求讲清楚更省事。"
+        ],
+        "en": [
+          "Two computers and several AI tools, switching back and forth. Today you work in one tool on the desktop, tomorrow you switch to another tool on the laptop to carry on, and every time you have to introduce yourself again and restate the rules. The base sits on your own computer, and whoever does the work reads the same copy first.",
+          "A conversation has gone on very long, or you've simply switched to a new tool, and the old rules and project progress don't carry over. At that point have it read the main entry point and the ledger first — progress stays as it was, and you don't have to recite everything from memory.",
+          "Your shared memory gets longer and longer as you write, starts taking up space and eating context. This approach is built for exactly that point: every file has a cap, it reminds you when one is nearly full, and only old running notes get moved — no details get deleted.",
+          "These are the cases where you shouldn't build it yet: you're not willing to let AI read and write files on your own computer; you only use web-version AI and don't want to paste a slim summary by hand and keep it in sync after big changes; it's inconvenient to back up or change your existing tools' settings; or you only use AI once in a while and have no intention of calling out \"wrap up\" day to day. In those cases, just explain what you need clearly — it's less trouble."
+        ]
+      },
+      "try_now": {
+        "prompt_mode": "single",
+        "intro": {
+          "zh": "最小第一步不是让它把底座建好，而是让它先交两张纸、问你最多三个小题。动手前准备三样东西：想放底座的位置、你常用的两个 AI 工具、你自己的电脑和工具情况。",
+          "en": "The smallest first step isn't having it build the base — it's having it hand you two sheets of paper first and ask you at most three short questions. Before you start, get three things ready: where you want the base to live, the two AI tools you use most, and your own computer and tool setup."
+        },
+        "steps": {
+          "zh": [],
+          "en": []
+        },
+        "rounds": [
+          {
+            "round": 1,
+            "title": {
+              "zh": "第一步：让 AI 先摸家底，只交确认单不动手",
+              "en": "Step one: have the AI case the place first, handing over only a confirmation sheet, no hands-on work"
+            },
+            "bridge": {
+              "zh": "把下面整段提示词复制走，替换三处方括号，发给能读写本机文件的 AI（比如 Codex、Claude Code、Cursor、Antigravity 这类）。它会先报家底、问你最多 3 个小题、列一张要建的文件清单，停在动手前等你回「可以」。",
+              "en": "Copy the whole prompt below, replace the three bracketed spots, and send it to an AI that can read and write files on your machine (tools like Codex, Claude Code, Cursor or Antigravity). It will first report what it found, ask you at most 3 short questions, and list the files it plans to create — then stop before doing anything and wait for your \"go ahead\"."
+            },
+            "prompt": {
+              "zh": "我想让你帮我在电脑里搭一套「所有 AI 共用的记忆」：以后不管开新对话、换 AI 工具，还是换另一台电脑接着干，都不用从头交代我是谁、我有哪些规矩、项目做到哪了。\n\n动手前先守这几条：\n- 先自己看我电脑里装了什么 AI 工具、有没有现成的 AGENTS.md、CLAUDE.md、MEMORY.md 或规则文件，把我以前写过的习惯和雷区捞出来；查不到的再问我，一次最多问 3 个小题，做成选择题或一句话能答完的。\n- 只读不改：不要读、复制或上传任何 .env、API Key、Token、密码、Cookie、私钥或登录态文件；我原来的项目文件夹和笔记库都留在原地不搬家；要改哪个 AI 工具原来的配置文件，先完整备份一份，把我以前写的有效规矩合并进去。\n- 只用本地文件夹加 Markdown 纯文本，放在 [放底座的位置，比如 C:\\Users\\我\\My-OS]，不装插件、不建数据库。\n- 只按我现在真正在做的 1～2 件事建手册，没做过的别建空模板；我的偏好只写我确认过的，没提过的宁可留白。\n\n底座就这几样：AGENTS.md（所有 AI 进门的唯一入口）、台账.md（每个项目的路径、进展、下一步）、手册/关于我.md、收件箱.md、归档/。\n\n每个文件都有体积上限：AGENTS.md 不超过 6KB，关于我.md 不超过 8KB，台账.md 不超过 16KB，收件箱.md 不超过 15KB，单本手册不超过 12～20KB。开工只读总入口，用到哪本再翻哪本；哪个快满了就提醒我，并把收件箱里的旧流水搬进 归档/、把单个项目的特例挪进项目自己的 AGENTS.md，不许为了省字数删掉关键细节。\n\n平时我不用填表：开工你自己读规矩，我说「收工」你就在 收件箱.md 末尾记一笔；正式手册和台账要改，你先提议，我点头你再写。\n\n先别建文件。第一步用大白话给我一张《现状确认单》和一页《准备建哪些文件》的清单，等我回「可以」再动手。\n\n搭好以后告诉我三句话：明天怎么开工、什么时候喊收工、什么时候喊整理收件箱。再给我一句测试暗号写进底座，教我分别用 [两个你常用的 AI 工具，比如 Codex 和 ChatGPT 网页版] 各开一个新对话问它，看两边能不能答出同一句暗号。\n\n我的情况：[你的电脑和工具，比如 Windows 加 Mac、装了 Codex 和 Claude Code、没有 NAS]",
+              "en": "I'd like you to help me set up a \"memory shared by all my AIs\" on my computer: from now on, whether I open a new conversation, switch to another AI tool, or carry on from another computer, I won't have to explain again who I am, what rules I have, and how far each project has got.\n\nBefore doing anything, stick to these rules:\n- First look for yourself at what AI tools are installed on my computer and whether there are any existing AGENTS.md, CLAUDE.md, MEMORY.md or rules files, and pull out the habits and landmines I've written down before; only ask me about what you can't find, at most 3 short questions at a time, as multiple-choice or answerable in one sentence.\n- Read only, don't change: do not read, copy or upload any .env, API Key, Token, password, Cookie, private key or login-session files; my existing project folders and notes library stay where they are, nothing gets moved; for any AI tool whose existing config file needs changing, make a full backup first and merge in the rules I already wrote that still hold.\n- Use only a local folder plus plain-text Markdown, at [where the base goes, e.g. C:\\Users\\me\\My-OS]; no plugins, no database.\n- Only build manuals for the 1–2 things I'm actually working on right now; don't build empty templates for things I've never done; write only preferences I've confirmed — if I haven't mentioned it, better to leave it blank.\n\nThe base is just these: AGENTS.md (the single entry point every AI walks in through), ledger.md (each project's path, progress, next step), manual/about-me.md, inbox.md, archive/.\n\nEvery file has a size cap: AGENTS.md no more than 6KB, about-me.md no more than 8KB, ledger.md no more than 16KB, inbox.md no more than 15KB, any single manual no more than 12–20KB. At the start of work read only the main entry point, and open each manual as the task needs it; if one is getting close to full, tell me, move old running notes from the inbox into archive/, and move one-off exceptions for a single project down into that project's own AGENTS.md — never delete key details to save words.\n\nDay to day I don't fill in forms: when work starts you read the rules yourself, and when I say \"wrap up\" you add a line at the end of inbox.md; for changes to formal manuals and the ledger, propose first and write only after I nod.\n\nDon't create any files yet. For the first step, give me in plain language a Current-State Confirmation Sheet and one page listing Which Files You Plan to Create, and wait for my \"go ahead\" before doing anything.\n\nOnce the base is set up, tell me three sentences: how to start work tomorrow, when to call out wrap up, and when to call out tidy the inbox. Then write a test passphrase into the base, and teach me to open a new conversation in each of [two AI tools you use often, e.g. Codex and the ChatGPT web version] and ask it, to see whether both can answer with the same passphrase.\n\nMy setup: [your computers and tools, e.g. Windows plus Mac, Codex and Claude Code installed, no NAS]"
+            },
+            "vars": {
+              "zh": [
+                "[放底座的位置，比如 C:\\Users\\我\\My-OS]",
+                "[两个你常用的 AI 工具，比如 Codex 和 ChatGPT 网页版]",
+                "[你的电脑和工具，比如 Windows 加 Mac、装了 Codex 和 Claude Code、没有 NAS]"
+              ],
+              "en": [
+                "[where the base goes, e.g. C:\\Users\\me\\My-OS]",
+                "[two AI tools you use often, e.g. Codex and the ChatGPT web version]",
+                "[your computers and tools, e.g. Windows plus Mac, Codex and Claude Code installed, no NAS]"
+              ]
+            }
+          }
+        ],
+        "outro": {
+          "zh": [
+            "你会拿到什么：一张《现状确认单》，写清它从你电脑里翻出的旧规矩、设备、在做的活和几条红线；最多 3 个小题（选择题或一句话能答完的）；一页《准备建哪些文件》清单，逐个标好体积上限，还会注明改你原有 AI 配置前先备份。我们拿一份虚构的电脑情况把这第一步真跑过一遍：它读出了已有的两条习惯、问了 3 个题、把 7 个文件和 归档/ 目录列了出来，全程没动手建文件。换到你电脑上，内容会跟着你的实际情况变。",
+            "检查点一：它有没有先停下来。第一步不该动手建文件，应该等你回「可以」；问你的题不超过 3 个，而且要选择题或一句话能答完。",
+            "检查点二：底线和数字齐不齐。清单里该有这些：不碰 .env、API Key、Token、密码、Cookie、私钥、登录态；原项目和笔记库不搬家；改原配置前先完整备份；五个体积上限一个不少；只按你现在真正在做的 1～2 件事建手册，不建空模板、不替你编偏好。",
+            "卡住了怎么改：① 它一次抛来十来个问题，回它「先按你查到的写，剩下的最多问 3 个，做成选项」；② 它一上来就想建文件，回「先别建，先给我确认单和清单」；③ 它说两个工具都能自动读到暗号——注意纯网页版 AI 看不到你本机文件，得手动把总入口正文贴过去，两边各开新对话答出同一句才算数。"
+          ],
+          "en": [
+            "What you'll get: a Current-State Confirmation Sheet setting out the old rules, devices, work in progress and few red lines it found on your computer; at most 3 short questions (multiple-choice or answerable in one sentence); and a one-page list of Which Files It Plans to Create, each marked with its size cap, plus a note that your existing AI config gets a full backup before any change. We ran this first step for real on a made-up computer setup: it picked out two existing habits, asked 3 questions, and listed 7 files plus the archive/ folder — without touching a thing or creating a file. On your computer, the content will change with your actual situation.",
+            "Checkpoint one: did it stop first? The first step shouldn't create any files — it should wait for your \"go ahead\"; it should ask no more than 3 questions, and they should be multiple-choice or answerable in one sentence.",
+            "Checkpoint two: are the red lines and the numbers all there? The list should include: hands off .env, API Key, Token, passwords, Cookies, private keys, login sessions; existing projects and notes library stay put; full backup before changing existing config; all five size caps, not one missing; manuals only for the 1–2 things you're actually doing now, no empty templates, no preferences invented for you.",
+            "If you get stuck, change this: ① it fires a dozen questions at you at once — reply \"write it from what you found first; ask at most 3 more, as options\"; ② it wants to create files straight away — reply \"not yet, give me the confirmation sheet and the list first\"; ③ it says both tools can read the passphrase automatically — note that a plain web-version AI can't see files on your machine; you have to paste the main entry point's text over by hand, and it only counts when both, each in a new conversation, answer with the same passphrase."
+          ]
+        }
+      },
+      "published_at": "2026-12-19"
     }
   ]
 }
