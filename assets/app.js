@@ -726,14 +726,27 @@ function renderTipDetail(tipId){
   tipView.replaceChildren(frag);
 }
 
+var SITE_ORIGIN = "https://qdaily.yygdao.com";
+var BASE_CANONICAL = (function(){
+  var c = document.querySelector('link[rel="canonical"]');
+  return c ? (c.getAttribute("href") || SITE_ORIGIN + "/") : SITE_ORIGIN + "/";
+})();
+function setCanonical(href){
+  var c = document.querySelector('link[rel="canonical"]');
+  var o = document.querySelector('meta[property="og:url"]');
+  if (c) c.setAttribute("href", href);
+  if (o) o.setAttribute("content", href);
+}
 function renderRoute(){
   if (PAGE === "tips" && CURRENT_TIP_ID) {
     homeView.hidden = true;
     tipView.hidden = false;
+    setCanonical(SITE_ORIGIN + "/tips/?tip=" + encodeURIComponent(CURRENT_TIP_ID));
     renderTipDetail(CURRENT_TIP_ID);
   } else {
     if (tipView) tipView.hidden = true;
     if (homeView) homeView.hidden = false;
+    if (PAGE === "tips") setCanonical(BASE_CANONICAL);
     document.title = LANG === "en" ? document.body.dataset.titleEn : document.body.dataset.titleZh;
     renderTipsFeed();
   }
