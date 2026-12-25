@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-lang="zh">
+<head>
+<meta charset="UTF-8">
+<!-- Bilingual build (Plan A): the article body is chunked into paired blocks — class "lz" (Chinese, verbatim original) and class "le" (English translation). CSS keyed on <html data-lang="zh|en"> hides the inactive language; the toggle flips data-lang, persists the choice in localStorage (key "qdaily-lang") and defaults to Chinese. Fonts are self-hosted (../../assets/fonts/). --><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>以中国今天的生产力，我们本可以过上怎样的生活？｜每日观察 · 深度思考</title>
+<link rel="stylesheet" href="../../assets/fonts/fonts.css"><style>
+:root{
+--coral:#ff5a4e; --teal:#0e9594; --sun:#ffc531; --pink:#ff8fb2;
+--bg:#fff6e9; --surface:#fffdf7; --ink:#1d1a16; --muted:#6f675c;
+--border:#1d1a16; --dot:rgba(29,26,22,.10);
+--shadow:6px 6px 0 rgba(29,26,22,.9);
+}
+@media (prefers-color-scheme: dark){
+:root{ --bg:#171512; --surface:#221f1b; --ink:#f5ecdd; --muted:#b8ab98;
+--border:#f5ecdd; --dot:rgba(245,236,221,.10); --shadow:6px 6px 0 rgba(0,0,0,.85);}
+}
+*{box-sizing:border-box}
+body{margin:0; color:var(--ink); background-color:var(--bg);
+background-image:radial-gradient(var(--dot) 1.6px, transparent 1.7px);
+background-size:22px 22px;
+font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,sans-serif;
+line-height:1.85; font-size:16.5px}
+main{max-width:780px; margin:0 auto; padding:34px 20px 70px}
+a{color:var(--teal); font-weight:700}
+.back{display:inline-block; margin-bottom:22px; text-decoration:none;
+border:2.5px solid var(--border); border-radius:999px; padding:2px 14px;
+background:var(--surface); color:var(--ink); font-weight:800; font-size:14px;
+box-shadow:3px 3px 0 rgba(29,26,22,.8)}
+.tag{display:inline-block; font-size:12.5px; font-weight:800; padding:1px 10px;
+border:2.5px solid var(--border); border-radius:999px; background:var(--coral);
+color:#fff; transform:rotate(-1.5deg); margin-bottom:12px}
+h1{font-size:clamp(25px,4.6vw,36px); line-height:1.35; margin:0 0 14px}
+.meta{color:var(--muted); font-size:14px; margin:0 0 20px; overflow-wrap:anywhere; word-break:break-word}
+.lede{font-size:18px; font-weight:600; border-left:6px solid var(--sun);
+padding:4px 0 4px 16px; margin:0 0 26px}
+h2{font-size:21px; margin:34px 0 10px; text-decoration:underline wavy var(--sun) 3px;
+text-underline-offset:6px}
+p{margin:10px 0}
+ul{margin:8px 0; padding-left:22px}
+li{margin:6px 0; overflow-wrap:anywhere; word-break:break-word}
+.src-list{font-size:14.5px}
+.src-list li{margin:8px 0; overflow-wrap:anywhere}
+.note{color:var(--muted); font-size:14px}
+footer{margin-top:44px; color:var(--muted); font-size:13.5px}
+
+/* ============================================================
+   Bilingual layer (full rollout, Plan A): paired .lz (Chinese,
+   verbatim) / .le (English) blocks; CSS keyed on <html data-lang>
+   hides the inactive language. Fonts are self-hosted — see
+   ../../assets/fonts/fonts.css. Three font layers (Gunson
+   2026-12-05): display = playful, body = readable, UI = neutral.
+   ============================================================ */
+html[data-lang="zh"] .le{display:none!important}
+html[data-lang="en"] .lz{display:none!important}
+.lang-toggle{display:flex; justify-content:flex-end; gap:0; margin:0 0 14px}
+.lang-toggle button{font:inherit; font-weight:800; cursor:pointer; min-height:44px; min-width:44px; padding:4px 18px;
+border:2.5px solid var(--border); background:var(--surface); color:var(--ink)}
+.lang-toggle button:first-child{border-radius:999px 0 0 999px}
+.lang-toggle button:last-child{border-radius:0 999px 999px 0; border-left:none}
+.lang-toggle button[aria-pressed="true"]{background:var(--sun); box-shadow:2px 2px 0 rgba(29,26,22,.8)}
+:root{
+--fd-zh:"Chill Round Gothic","Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;
+--fd-en:"Fredoka","Nunito",system-ui,sans-serif;
+--fb-zh:"Noto Serif SC","Songti SC","SimSun",serif;
+--fb-en:"Newsreader",Georgia,serif;
+--fu-zh:"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;
+--fu-en:"Inter",system-ui,sans-serif;
+}
+/* body layer is the default inside the paired article chunks */
+.lz{font-family:var(--fb-zh)}
+.le{font-family:var(--fb-en)}
+.lz p,.lz li{font-size:18px;line-height:1.9}
+.le p,.le li{font-size:18px;line-height:1.9}
+/* display layer */
+.lz h1,.lz h2,.lz .tag,.lz .back{font-family:var(--fd-zh)}
+.le h1,.le h2,.le .tag,.le .back{font-family:var(--fd-en)}
+html[data-lang="zh"] .lang-toggle button{font-family:var(--fd-zh)}
+html[data-lang="en"] .lang-toggle button{font-family:var(--fd-en)}
+/* UI / meta layer (small text keeps its original sizes) */
+.lz .meta,.lz .src-list,.lz .note,.lz figcaption,.lz footer{font-family:var(--fu-zh)}
+.le .meta,.le .src-list,.le .note,.le figcaption,.le footer{font-family:var(--fu-en)}
+.lz .meta,.le .meta{font-size:14px;line-height:1.65}
+.lz .src-list,.le .src-list{font-size:14.5px;line-height:1.65}
+.lz .src-list li,.le .src-list li{font-size:14.5px;line-height:1.65}
+.lz .note,.le .note{font-size:14px;line-height:1.65}
+.lz figcaption,.le figcaption{font-size:14px;line-height:1.65}
+.lz footer,.le footer{font-size:13.5px;line-height:1.65}
+</style>
+<link rel="stylesheet" href="../../assets/article-nav.css"><link rel="canonical" href="https://qdaily.yygdao.com/posts/13/"><meta property="og:url" content="https://qdaily.yygdao.com/posts/13/"></head>
+<body>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="../../"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 64 64" width="28" height="28"><circle cx="32" cy="32" r="20" fill="#fffdf7" stroke="#1d1a16" stroke-width="5"/><circle cx="32" cy="32" r="8" fill="#ff5a4e" stroke="#1d1a16" stroke-width="4"/></svg></span><span class="brand-name"><span class="lz">每日观察</span><span class="le">Daily Observation</span></span></a>
+    <nav class="desktop-nav" aria-label="主导航">
+      <a class="nav-link" href="../../"><span class="lz">首页</span><span class="le">Home</span></a>
+      <a class="nav-link" href="../../tips/"><span class="lz">技巧</span><span class="le">Tips</span></a>
+      <a class="nav-link" href="../../long/" aria-current="page"><span class="lz">长文</span><span class="le">Long reads</span></a>
+    </nav>
+    <div class="header-tools"><div class="lang-toggle" role="group" aria-label="Language / 语言"><button type="button" id="btn-zh" aria-pressed="true">中文</button><button type="button" id="btn-en" aria-pressed="false">EN</button></div>
+    <button type="button" class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="mobileDrawer"><span class="lz">菜单</span><span class="le">Menu</span></button></div>
+  </div>
+  <nav class="mobile-drawer" id="mobileDrawer" hidden aria-label="移动端导航">
+      <a href="../../"><span class="lz">首页</span><span class="le">Home</span></a>
+      <a href="../../tips/"><span class="lz">技巧</span><span class="le">Tips</span></a>
+      <a href="../../long/" aria-current="page"><span class="lz">长文</span><span class="le">Long reads</span></a>
+  </nav>
+</header>
+<main><div class="lz"><a class="back" href="../../long/">← 返回长文</a><br>
+<span class="tag">深度思考</span>
+<h1>以中国今天的生产力，我们本可以过上怎样的生活？</h1>
+</div>
+<div class="le"><a class="back" href="../../long/">← Back to long reads</a><br>
+<span class="tag">Deep Thinking</span>
+<h1>With China's Productivity Today, What Kind of Life Could We Be Living?</h1>
+</div>
+<div class="lz">
+<p class="lede">算清东西、钱和时间三笔账，再看看今晚能动手的几件小事</p>
+<p>家里那台老冰箱最近又开始嗡嗡响，你在购物软件里翻了好几回，最后还是把页面关了。天都黑了，两口子在微信上互相问谁去接娃，谁都卡在工位上走不开。月底发了工资，交完房租、还完房贷、留点看病备用的钱，卡里剩下的数让人心里发紧。</p>
+<p>前阵子网上有个视频挺火，把 2025 年全国造出来的东西按人头平分，算出一幅很宽裕的日子。咱们今天不跟着叹气，也不喊口号。我拿国家公开的 2025 年数据，像朋友聊天一样，跟你算清东西、钱和时间三笔账。读完你心里会有个底，知道日子卡在哪个节骨眼上，最后再带走三件今晚就能动手的小事。</p></div>
+<div class="le">
+<p class="lede">Settle three accounts — stuff, money and time — then look at a few small things you can start tonight</p>
+<p>The old fridge at home has started buzzing again. You scroll through the shopping app several times, and in the end you close the page. It's dark already, and you and your partner are messaging back and forth about who's going to pick up the kid; neither of you can get away from your desk. Payday comes at the end of the month, and after the rent, the mortgage and a bit set aside for doctor's bills, what's left in the account is a number that makes your chest tighten.</p>
+<p>A video went around online a while back: it took everything China made in 2025, split it evenly by population, and came out with a pretty comfortable life. Today we're not going to heave a sigh along with it, and we're not going to shout slogans either. I'm going to take the public 2025 figures from the national statistics and, like a friend talking things over, settle three accounts with you: stuff, money and time. By the end you'll have a clearer sense of where daily life gets stuck — and you'll walk away with three small things you can start tonight.</p></div>
+<div class="lz">
+<h2>东西到底够不够用</h2>
+<p>先看每天最离不了的饭桌。2025 年底全国有 140,489 万人，这一年猪牛羊禽肉产了 10,072 万吨，水产品 7,657 万吨，禽蛋 3,498 万吨，粮食 71,488 万吨（国家统计局《2025年统计公报》，2026）。落在你家餐桌上，意思很简单：菜市场里肉蛋鱼管够，普通人家顿顿见荤腥、隔三岔五炖条鱼，家底早就撑得住。</p>
+<p>粮食这块得留个心眼，地里打出来的粮食一大块要喂猪喂鸡，不能一边算米面、一边又算肉。吃喝里真正的短板是奶，一年 4,091 万吨，摊到每个人头上不多，怪不得超市里的鲜奶总觉得不便宜（国家统计局《2025年统计公报》，2026）。炒菜用的油也得靠外面补一截，这一年进口了 11,183 万吨大豆，油瓶子有一大部分系在海运船上（国家统计局《2025年统计公报》，2026）。</p>
+<p>再看手机、家电和电。2025 年全国产了 154,123.9 万台手机，发电 105,752.5 亿千瓦时（国家统计局《2025年统计公报》，2026）。按视频的假设算的，不是统计：扣掉出口的 7.5 亿多部、国内每人四年换一部新手机，还能多出 4 亿多部（02:45–02:55）。电也一样，留足工厂和商铺用的，三口之家一个月还能分到约 283 度（05:58–06:02）。夏天开空调、家里换新冰箱新手机，卡住你的不是货架空了。</p>
+<p>车和房就没那么宽裕了。2025 年全国产了 3,477.8 万辆汽车，私人汽车保有量已经到了 32,336 万辆（国家统计局《2025年统计公报》，2026）。听着挺多，可按视频的假设算的，不是统计：就算把一年产的 3,027 万辆乘用车全留给国内家庭、每辆开 15 年再换，长期算下来每百户也只够 81 辆（05:05–05:11）。也就是说，指望家家户户随便买辆车停在楼下并不现实，平时上下班，咱们大多数人还是得靠地铁和公交。</p>
+<p>房子也是这个道理。2020 年普查的时候，全国家庭户人均住房建筑面积已经有 41.76 平方米（《中国人口普查年鉴-2020》，2022）。到了 2025 年底，全国还没卖出去的现房有 76,632 万平方米，其中住宅占了 40,236 万平方米（国家统计局《2025年全国房地产市场基本情况》，2026）。数字摆在那儿，可你租房、买房照样发愁。因为空着的房子未必在你上班的地铁口，离单位近、房租扛得住、能顺路接娃的房子才真正算数。</p></div>
+<div class="le">
+<h2>Is There Enough Stuff to Go Around?</h2>
+<p>Start with the dinner table, the one thing nobody can skip. At the end of 2025 China had 1,404.89 million people. Over the year it produced 100.72 million tonnes of pork, beef, mutton and poultry, 76.57 million tonnes of aquatic products, 34.98 million tonnes of eggs, and 714.88 million tonnes of grain (National Bureau of Statistics, 2025 Statistical Communiqué, 2026). On your own dinner table, that means something simple: the market has plenty of meat, eggs and fish, an ordinary family can have meat at every meal and a fish every few days, and the country's means have long been enough to back that.</p>
+<p>Grain deserves a closer look. A large part of what comes off the fields goes to feed pigs and chickens, so you can't count the same grain once as rice and noodles and again as meat. The real weak spot in food and drink is milk: 40.91 million tonnes a year, which doesn't come to much per person — no wonder fresh milk in the supermarket always feels pricey (National Bureau of Statistics, 2025 Statistical Communiqué, 2026). Cooking oil also has to be topped up from abroad: China imported 111.83 million tonnes of soybeans that year, and much of the oil bottle is tied to ships at sea (National Bureau of Statistics, 2025 Statistical Communiqué, 2026).</p>
+<p>Now look at phones, appliances and electricity. In 2025 China produced 1,541.239 million mobile phones and generated 10,575.25 billion kWh of electricity (National Bureau of Statistics, 2025 Statistical Communiqué, 2026). This next part is what the video assumed, not a statistic: after subtracting the 750-odd million phones exported and assuming everyone at home replaces a phone every four years, there would still be 400-odd million left over (02:45–02:55). Electricity is the same: once factories and shops get what they need, a family of three could still get about 283 kWh a month (05:58–06:02). Running the air conditioner in summer, replacing the fridge or the phone — what stops you isn't an empty shelf.</p>
+<p>Cars and homes are less roomy. In 2025 China made 34.778 million vehicles, and private car ownership had reached 323.36 million (National Bureau of Statistics, 2025 Statistical Communiqué, 2026). Sounds like a lot — but here is the video's assumption again, not a statistic: even if all 30.27 million passenger cars made in a year were kept for households at home, with each car driven for 15 years before replacement, over the long run that comes to only 81 cars per 100 households (05:05–05:11). In other words, expecting every family to have a car parked downstairs isn't realistic; for the daily commute, most of us will still be on the subway and the bus.</p>
+<p>Housing works the same way. At the 2020 census, households nationwide already had 41.76 square meters of residential floor space per person (China Population Census Yearbook 2020, 2022). By the end of 2025, there were 766.32 million square meters of completed floor space for sale, 402.36 million of them residential (National Bureau of Statistics, 2025 National Real Estate Market in Brief, 2026). The numbers are sitting right there, and yet renting or buying still gives you a headache — because a vacant flat isn't necessarily near the subway stop you commute from. What really counts is a home close to work, with rent you can bear, where you can pick up the kid on the way.</p></div>
+<div class="lz">
+<h2>东西造了不少，钱去哪了</h2>
+<p>既然肉蛋、家电、手机都不算缺，为什么发完工资还是觉得紧巴巴？这事得先把两把尺子分清楚。</p>
+<p>第一把尺子叫人均 GDP，2025 年是 99,665 元（国家统计局《2025年统计公报》，2026）。它量的是这片地方一年新造出来的东西和服务一共值多少钱，再按全国人头平摊。这一年每个干活的人平均造出的价值是 184,413 元，比上一年涨了 6.1%，说明大家干活确实越来越出活（国家统计局《2025年统计公报》，2026）。</p>
+<p>第二把尺子，是挨家挨户问出来的一家人一年真正到手、能自己支配的钱。2025 年全国平均每人是 43,377 元（国家统计局《2025年居民收入和消费支出情况》，2026）。</p>
+<p>这两把尺子量的根本不是一回事，千万别拿 99,665 元去减 43,377 元，以为中间那一大截是被谁白白扣走了。盖厂房、修公路、机器更新、公司留存、公共开支全在第一把尺子里头。至于中间每一笔具体流向了哪儿，手头这些公开材料里没有一本账能一笔笔算清，咱们就老实说算不清。</p>
+<p>能看清的事实同样扎眼。43,377 元是全国平均数，很容易被挣得多的人拉高。如果把全国人按收入从低到高排成一队，站在正中间那个人的收入，2025 年一年是 36,231 元（国家统计局《2025年居民收入和消费支出情况》，2026）。这个数只是给你当个参照，好让你心里有底：对很多普通家庭来说，一年到手就这么个量级，交完房租水电、付完孩子学费，手头自然紧巴。</p>
+<p>再看花出去的钱。2025 年全国每人平均消费支出是 29,476 元（国家统计局《2025年居民收入和消费支出情况》，2026）。把全国一年造出来的东西和服务算成总价，老百姓自己花钱买掉的占了 40.03%；而 2024 年世界整体水平是 56.64%（世界银行 WDI，2026）。这中间差了一大截，落在你的生活里，就是厂里东西造得飞快，普通家庭的购物车却没装那么满。</p>
+<p>有人会问，到手 43,377 元、花掉 29,476 元，中间那笔没花掉的钱，是不是因为大家不敢花？这事不能一棍子打死。一家人没花掉的钱里，可能混着还房贷本金、给孩子攒钱或者攒买房首付，不能全算成胆子小不敢消费。</p>
+<p>说到养老，2025 年底交城镇职工养老的有 54,680 万人，交城乡居民养老的有 52,919 万人（国家统计局《2025年统计公报》，2026）。差不多一半的人在居民养老那一档。有人猜，正是因为这一档让人心里没底，大家才拼命存钱不敢花。这个说法听着顺理成章，但目前只是一个说得通的猜想，还缺直接证据，咱们不能拿参保人数去证明两档待遇差多少。</p>
+<p>好在也有现成能落到口袋里的账。2025 年中央下达了 903.6 亿元育儿补助，基础标准是每个孩子一年 3,600 元（财政部《2025年中国财政政策执行情况报告》，2026）。家里有 3 岁以下娃的，这笔钱实打实能顶好几个月的奶粉和尿不湿。</p></div>
+<div class="le">
+<h2>Plenty Has Been Made — So Where Did the Money Go?</h2>
+<p>If meat, eggs, appliances and phones aren't in short supply, why does money still feel tight after payday? You have to keep two rulers apart.</p>
+<p>The first ruler is GDP per person: 99,665 yuan in 2025 (National Bureau of Statistics, 2025 Statistical Communiqué, 2026). It measures how much all the new goods and services produced in this place in a year are worth, shared out per head across the country. That year the value produced per person working was 184,413 yuan, up 6.1% on the year before, which says people really are getting more done at work (National Bureau of Statistics, 2025 Statistical Communiqué, 2026).</p>
+<p>The second ruler is what a household actually receives and can decide on for itself over a year, asked door to door. In 2025 the national average was 43,377 yuan per person (National Bureau of Statistics, 2025 Household Income and Consumption Expenditure, 2026).</p>
+<p>These two rulers don't measure the same thing at all. Whatever you do, don't subtract 43,377 from 99,665 and assume someone quietly took off with the big chunk in between. Factory buildings, highways, new machinery, retained corporate earnings, public spending — all of that sits inside the first ruler. As for exactly where each sum in between went, there's no ledger in the public material at hand that works it out line by line, so let's be honest: we can't work it out either.</p>
+<p>What can be seen is just as striking. 43,377 yuan is a national average, and it's easily pulled up by high earners. If you line everyone up by income from lowest to highest, the person standing in the middle had 36,231 yuan for the year in 2025 (National Bureau of Statistics, 2025 Household Income and Consumption Expenditure, 2026). That number is only a reference point to give you a sense of scale: for many ordinary families, a year's take-home is around that level; after rent, utilities and the kid's school fees, money is naturally tight.</p>
+<p>Now look at spending. In 2025 average per-person consumer spending was 29,476 yuan (National Bureau of Statistics, 2025 Household Income and Consumption Expenditure, 2026). Of the total value of everything produced and services provided in a year, what households bought themselves accounted for 40.03%; the global figure in 2024 was 56.64% (World Bank WDI, 2026). That's a wide gap, and in your own life it shows up like this: the factory floor turns out goods at speed, but the ordinary family's shopping cart isn't that full.</p>
+<p>Some will ask: if you take home 43,377 yuan and spend 29,476, isn't the money left unspent sitting there because people are afraid to spend? Don't lump it all together. The part a household doesn't spend may include mortgage principal repayments, saving for the kids, or a down payment on a home — none of that can simply be written off as timid spending.</p>
+<p>On pensions: at the end of 2025, 546.8 million people were enrolled in urban employee basic pension insurance and 529.19 million in urban and rural residents' basic pension insurance (National Bureau of Statistics, 2025 Statistical Communiqué, 2026). Roughly half of the insured are in the residents' scheme. Some people guess that it's this tier, which leaves people unsure of their footing, that makes everyone squirrel money away. It sounds plausible, but for now it's only a reasonable conjecture lacking direct evidence; we can't use enrollment numbers to prove how big the gap in benefits between the two tiers is.</p>
+<p>Fortunately, there is an account that already reaches your pocket. In 2025 the central government allocated 90.36 billion yuan in childcare subsidies, with a basic standard of 3,600 yuan per child per year (Ministry of Finance, 2025 Report on Implementation of China's Fiscal Policy, 2026). If there's a child under 3 at home, that money genuinely covers several months of formula and diapers.</p></div>
+<div class="lz">
+<h2>钱之外，时间去哪了</h2>
+<p>就算工资条上的数再好看一点，每天下班天都黑了，日子照样没法好好过。2025 年，企业里干活的人在调查参考周里，平均每周要上 48.6 小时班（国家统计局《2025年国民经济运行情况》，2026）。比起咱们常说的每周 40 小时，整整多出一大截。再加上早晚挤地铁、堵在路上的时间，回到家连跟娃多说几句话的劲儿都没了。</p>
+<p>既然大家都嫌累，为什么不能明天一早全改成每周 40 小时？先得算算人手够不够。</p>
+<p>2025 年城镇调查失业率平均是 5.2%（国家统计局《2025年国民经济运行情况》，2026）。这里算的是 16 岁以上、调查这一周没活干、前三个月找过工作、两周内能上班的人。按视频的假设算的，不是统计：假设所有人都按每周 40 小时算，现在不到 40 小时的人也算做满，新上岗的人和原来的人一样能干、岗位也能对上，那么 2024 年每周干超 40 小时的人约有 3.47 亿，全改成 40 小时要新增约 1.02 亿个岗位，把失业的人全顶上去也只补得了约四分之一（07:25–07:55）。在同一套假设下，剩下的缺口得靠大家每小时多干出 15.3% 的活才能填平（08:10–08:16）。</p>
+<p>同一套假设里，如果双职工父母每人每周少上 8.6 小时，两口子一周合计能多出 17.2 小时（09:30–09:35）。每周多出这十几个小时，接娃、做顿热乎饭都能从容不少。可现实里护士和货车司机没法互换，人手不是纸上挪个数字就能顶上的。</p>
+<p>尤其是那些不能停的岗位，比如医院夜班、工厂流水线、小区保安。拿三班倒来说，一周 21 个班，四个人各上五天怎么排都排不满，得五个人轮着来。如果从每周 48 小时改成 40 小时，个人周薪不变，这些岗位的工资总额就得多出两成。2025 年规模以上工业企业的行业汇总利润率只有 5.31%（国家统计局《2025年全国规模以上工业企业利润增长0.6%》，2026）。这个行业汇总数不能给每家企业定生死，但能帮你看明白一件事：在薄利行当里，让厂子凭空多掏两成工资，要么涨价，要么老板扛不住。</p>
+<p>办公室里的加班不太一样。有一种加班不是手头的活真有那么多，而是在等别人，等上游给数据、等临时改方案。你平时晚走，到底是活干不完，还是总在干等，外人说不准，得靠你自己记几天账才知道。</p>
+<p>时间紧还卡在老人和孩子的照护上。2025 年底，全国执业（助理）医师 529 万人、注册护士 603 万人（国家统计局《2025年统计公报》，2026）。每千人口 3 岁以下托位只有 4.73 个（国家卫健委，2025）。按全国人头平摊的尺度，让你心里有个数：一个一万人的社区，大概对应 38 名医师、43 名护士；社区里要是有三百多名小学生，按平均师生比算，大约对应 20 名小学教师。当然这只是参考，不是哪个社区真这么配（06:14–06:18）。</p>
+<p>你看病排队、抢不到家门口的托位，根子之一就在人手紧。你想让晚托班开到天黑好方便自己下班去接，可托育员也是打工人，她也要准点下班接自己的娃。家长和托育员，手里攥着的是两张互相咬合的排班表。</p></div>
+<div class="le">
+<h2>Beyond Money, Where Did the Time Go?</h2>
+<p>Even if the number on the payslip looks better, the sky is dark by the time you get off work and the day still can't be lived properly. In 2025, employees in enterprises worked an average of 48.6 hours in the survey reference week (National Bureau of Statistics, 2025 National Economic Performance, 2026). Against the 40 hours a week we usually talk about, that's a big extra chunk. Add the morning and evening commute and the time stuck in traffic, and by the time you get home you don't even have the energy for a few more words with your kid.</p>
+<p>If everyone is sick of it, why can't we just switch to 40 hours a week tomorrow morning? First we have to see whether there are enough people.</p>
+<p>In 2025 the surveyed urban unemployment rate averaged 5.2% (National Bureau of Statistics, 2025 National Economic Performance, 2026). This counts people aged 16 and older who had no work in the survey week, had looked for a job in the previous three months, and could start within two weeks. This next part is the video's assumption, not a statistic: suppose everyone is counted at 40 hours a week, those now working under 40 are counted as full, and new hires are just as productive as the people already there and the jobs line up. Then about 347 million people worked more than 40 hours a week in 2024; switching everyone to 40 hours would require about 102 million new full-time positions, and putting every unemployed person into them would cover only about a quarter (07:25–07:55). Under the same assumptions, the remaining gap would have to be closed by each person producing 15.3% more per hour (08:10–08:16).</p>
+<p>Under the same assumptions, if both working parents each cut 8.6 hours a week, together they'd free up 17.2 hours a week (09:30–09:35). With those extra hours each week, picking up the kid and cooking a hot meal get a lot less rushed. But in real life nurses and truck drivers can't swap jobs, and staffing isn't a number you can just move around on paper.</p>
+<p>Especially for posts that can't stop — hospital night shifts, factory assembly lines, the security guard at the gate. Take three-shift work: 21 shifts a week; with four people working five days each you can't cover it however you arrange it, so you need five people rotating. If you go from 48 to 40 hours a week with weekly pay unchanged, the wage bill for those posts rises by a fifth. In 2025 the aggregate profit margin across industrial enterprises above designated size was only 5.31% (National Bureau of Statistics, 2025 Profits of Industrial Enterprises Above Designated Size Grew 0.6%, 2026). That industry-wide figure can't decide life or death for any single firm, but it makes one thing plain: in a thin-margin trade, suddenly adding a fifth to the wage bill means either raising prices or the boss can't hold on.</p>
+<p>Overtime in the office is a bit different. Some overtime isn't because there's really that much work — it's waiting on other people: waiting for data from upstream, waiting for a plan to be changed at the last minute. Whether you stay late because the work doesn't end or because you're always waiting, an outsider can't tell; you'll only know by keeping a log for a few days yourself.</p>
+<p>Tight time also gets stuck on care for the old and the young. At the end of 2025 there were 5.29 million licensed physicians and assistant physicians, and 6.03 million registered nurses (National Bureau of Statistics, 2025 Statistical Communiqué, 2026). There were only 4.73 nursery slots for children under 3 per 1,000 people (National Health Commission, 2025). On a per-capita national scale, just to give you a sense of the size: a community of 10,000 people would roughly correspond to 38 physicians and 43 nurses; if it has 300-odd primary-school pupils, at the average pupil-teacher ratio that comes to about 20 primary-school teachers. Of course this is only a reference, not how any real community is staffed (06:14–06:18).</p>
+<p>The queue at the clinic, the nursery slot you can't get near your home — one root of it is that hands are short. You want after-school care to run until dark so you can pick up your kid after work; but the childcare worker is a worker too, and she also wants to get off on time to pick up her own child. Parents and childcare workers are holding two schedules that interlock.</p></div>
+<div class="lz">
+<h2>AI 帮着干活，省下的时间归谁</h2>
+<p>既然人手紧、工时又长，不少人把希望寄托在 AI 上，指望它把活干快点，咱们好早点回家。</p>
+<p>先看一个真在职场里测过的例子。发表在《经济学季刊》上的一项研究，跟踪了一家美国财富 500 强软件公司的 5,172 名线上技术支持客服——他们大多在菲律宾的办公室上班，有的是公司直招，有的是外包公司派来的。用上生成式 AI 之后，平均每工作小时解决的工单数量多了 15%（Brynjolfsson 等，2025）。落在干活的人身上，就是以前一小时能处理完的咨询，现在能多处理一小截。</p>
+<p>可这篇论文里，并没有测出客服因此早下班。这就是最关键的卡点：活干快了，省下来的时间到底归谁？</p>
+<p>工具自己不会把时间还给你，这事要过三道关。</p>
+<p>第一道关是定额。如果你一小时能多干 15% 的活，公司顺手把每天的工作指标也涨了 15%，那你还是得耗到天黑才能收工，只是每天经手的事变多了。</p>
+<p>第二道关是谁付钱。先把话说在前头：下面说的是推演，不是已经定下来的安排。未来一两年，多半还是企业自己掏钱买 AI 工具，目的是降本增效；往后三到五年，AI 才有可能大规模进到医院、学校这些公共服务里，由公共资金来买单。2025 年全国医保基金总收入有 35,921.32 亿元（国家医保局《2025年全国医疗保障事业发展统计公报》，2026）。同年全国财政卫生健康支出也有 21,446 亿元（财政部《2025年财政收支情况》，2026）。摆这两个数，不是说钱已经划好了，而是说明钱不是没地方出，只是基层用上 AI 到底能不能回本，眼下还没验过。</p>
+<p>第三道关是怎么验收。你用 AI 写总结、理表格，表面看几秒钟就出稿了，可要是里头编了假数，你得一行行核对返工，算总账未必省时间。工具再顺手，核对把关、担责任、下班回家过日子的，永远是人。</p></div>
+<div class="le">
+<h2>AI Helps with the Work — Who Gets the Time It Saves?</h2>
+<p>With hands short and hours long, many people are pinning their hopes on AI: let it get the work done faster, so we can get home earlier.</p>
+<p>Here's one example actually tested in the workplace. A study published in the Quarterly Journal of Economics followed 5,172 online technical-support agents at a Fortune 500 US software company — most of them working from offices in the Philippines, some hired directly and some sent by outsourcing firms. After generative AI came in, the number of issues resolved per hour worked rose by 15% on average (Brynjolfsson et al., 2025). For the person doing the job, that means in the hour it used to take to clear your enquiries, you can now get through a few more.</p>
+<p>But the paper did not find that agents got to leave work earlier because of it. That is the key sticking point: when the work goes faster, who gets the time saved?</p>
+<p>The tool won't hand the time back to you on its own. Three gates stand in the way.</p>
+<p>The first gate is quotas. If you can do 15% more an hour and the company promptly raises your daily target by 15%, you still have to stay until dark to finish — you're just handling more things each day.</p>
+<p>The second gate is who pays. Let's say this up front: what follows is a projection, not an arrangement that has already been decided. For the next year or two, it will most likely still be companies buying AI tools out of their own pockets, to cut costs and raise efficiency; three to five years out, AI may only then enter public services like hospitals and schools at scale, paid for out of public funds. In 2025 China's medical insurance funds took in 3,592.132 billion yuan in total (National Healthcare Security Administration, 2025 Statistical Communiqué on the Development of National Medical Security Undertakings, 2026). That same year, fiscal spending on health was 2,144.6 billion yuan (Ministry of Finance, 2025 Fiscal Revenue and Expenditure, 2026). Laying out these two numbers is not to say the money is already earmarked, but that it isn't as if there's nowhere for the money to come from — only that whether AI at the grassroots earns back its cost is still untested.</p>
+<p>The third gate is how you check the work. You use AI to write a summary or tidy a spreadsheet and it looks like a draft in seconds — but if it has made up numbers, you have to check line by line and redo it, and the total may not save you time. However handy the tool is, checking, taking responsibility, and going home to live your life are always done by a person.</p></div>
+<div class="lz">
+<h2>还有几件事，目前没定下来</h2>
+<p>算完东西、钱和时间这三笔账，有几条卡点现在还没定论，咱们得把话说透。</p>
+<p>2025 年咱们货物贸易顺差有 85,094 亿元（国家统计局《2025年统计公报》，2026）。东西卖到全世界当然是好事，但顺差只是出口减进口的差额，那是已经发生的买卖，变不出家门口的晚托班，也没法直接变成现钱分到各家卡里。</p>
+<p>想让大家少加班，到底该靠统一严管工时，还是先让有条件的公司和工厂试点，现在也没定下来。管松了大家容易继续熬时间，一刀切又怕薄利的小厂扛不住。</p>
+<p>基层医院和学校铺开 AI 之后，到底能不能靠减少重复检查、减少文书把投入赚回来，目前也缺实地验证，只能先留个问号。</p>
+<p>还要再念叨一句，前面引用视频里那些分手机、分汽车、补岗位的数字，全都是按假设算的，不是统计。按咱们今天的家底，大家「本可以」过得松快不少，但「本可以」不等于明天早上醒来就能过上。</p></div>
+<div class="le">
+<h2>A Few Things That Aren't Settled Yet</h2>
+<p>Once the three accounts — stuff, money and time — are done, a few sticking points still have no answer, and we should say so plainly.</p>
+<p>In 2025 China's goods trade surplus was 8,509.4 billion yuan (National Bureau of Statistics, 2025 Statistical Communiqué, 2026). Selling things to the whole world is certainly a good thing, but a surplus is just exports minus imports — trade that has already happened. It can't conjure up an after-school care slot near your home, and it can't turn straight into cash in each family's account.</p>
+<p>Whether getting people to work less overtime should come from uniformly strict enforcement of working hours, or from first letting companies and factories in a position to do so pilot it, is also undecided. Loose enforcement and people keep grinding out hours; a one-size-fits-all rule and thin-margin small factories may not survive.</p>
+<p>Whether AI rolled out in grassroots hospitals and schools can earn back its cost through fewer repeat tests and less paperwork also lacks field evidence — for now it stays a question mark.</p>
+<p>And one more reminder: the numbers in the video above about phones, cars and backfilling jobs are all worked out from assumptions, not statistics. With the means we have today, we "could" be living a good deal more at ease — but "could" doesn't mean waking up tomorrow morning and having it.</p></div>
+<div class="lz">
+<h2>今晚就能动手的三件事</h2>
+<p>大盘子的事咱们一个人拧不过来，但自己的排班表和家里的账本，今晚就能开始理。给你三件不花钱、马上能试的小事。</p>
+<p>第一件，连记五个工作日下班前最后一小时。不花钱，今晚拿手机备忘录就能开记，每天下班前花两分钟写一句：这最后一个小时你在干嘛，是在埋头写东西，还是在等谁回消息、等谁签字。记满五天，挑出最常卡住你的那一个等待点，下周试着提前半天跟对方确认。如果能连着三天准点收拾包走人，这事就算做成了。要是你的工作本来就是按点交接班、一刻离不开人的流水线或值守岗，那就别试这个，它帮不上忙。</p>
+<p>第二件，挑一件每周都干的重复活，拿现成的 AI 工具测一次。不花钱，选免费工具就行，就用你本来干这活的时间。比如整理周报或核对清单，这周手工做一遍记下总耗时，下周用 AI 工具做一遍，记得把你检查、改错、返工的时间全算进去。只有当算上改错后的总耗时降了一成多、而且没出岔子，才算真的省了时间——这一成多是咱们自己定的验收线，跟前面客服论文里的 15% 不是一回事。真省出时间了，攒几周的记录，再去跟团队或主管商量能不能换个轮休或早走半天。如果手头的活涉及公司机密、或者出错后果很重，别拿去喂外部工具。</p>
+<p>第三件，花半小时查清家里的三张兜底单，再算一次真实时薪。不花钱，今晚饭后就能动手。你可以问清自己和爸妈交的是职工养老还是居民养老，心里有个数；也可以上医保小程序查一查，你和爸妈要是异地看病，适不适用备案、缺什么材料；家里有 3 岁以下娃的，去当地政务小程序搜一搜育儿补贴一年 3,600 元怎么申领。查完这三张单子，拿上个月实际到手的工资，除以你真正为工作花掉的总时间——把下班后回工作消息的时间也算进去，算出你的真实时薪。以后遇到熬夜加班，或者纠结要不要花钱买省心服务，你心里就有一把实在的尺子。家里暂时没老人异地看病、也没小娃的，跳过对应那两条，只算真实时薪就行。</p></div>
+<div class="le">
+<h2>Three Things You Can Start Tonight</h2>
+<p>You can't turn the big picture around by yourself, but your own shift schedule and your household ledger can start tonight. Here are three small things that cost nothing and you can try right away.</p>
+<p>First: log the last hour before you clock off for five working days. It costs nothing; tonight you can start in the notes app on your phone. Take two minutes before leaving each day and write one line: what were you doing in that last hour — buried in writing, or waiting for someone to reply, waiting for someone to sign? After five days, pick out the waiting point that holds you up most, and next week try confirming with the other side half a day earlier. If you can pack up and walk out on time three days in a row, that counts as done. But if your job is a handover at fixed times, a production line or a watch post that can't be left for a moment, skip this one; it won't help.</p>
+<p>Second: take one repetitive task you do every week and try it once with an off-the-shelf AI tool. Costs nothing; a free tool is fine, and use the time you'd have spent on the task anyway. For example, putting together the weekly report or checking a checklist: this week do it by hand and note the total time; next week do it with the AI tool, remembering to count all the time you spend checking, correcting and redoing. Only when the total time, corrections included, drops by more than a tenth and nothing went wrong has time really been saved — that tenth is a pass line we set ourselves, not the same thing as the 15% in the customer-support paper. If you really do save time, keep a few weeks of records, then talk with your team or supervisor about whether you could trade it for comp time or leave half a day early. If the work involves company secrets or mistakes carry heavy consequences, don't feed it to an outside tool.</p>
+<p>Third: spend half an hour checking your family's three safety-net slips, then work out your real hourly wage. Costs nothing; you can do it after dinner tonight. You can ask and find out whether you and your parents are in employee pension insurance or residents' pension insurance, so you know where you stand; you can also open the medical insurance mini-program to check whether, if you and your parents see a doctor in another city, you need to register in advance and what documents are missing; if there is a child under 3 at home, search your local government services mini-program for how to apply for the 3,600 yuan a year childcare subsidy. With those three slips checked, take last month's actual take-home pay and divide it by the total time you really spend on work — including the time you answer work messages after hours — to get your real hourly wage. Next time you're working late into the night, or wondering whether to pay for a service that saves you hassle, you'll have a real ruler in your head. If you have no elderly relatives seeing doctors out of town and no small child at home, skip those two items and just work out your real hourly wage.</p></div>
+<div class="lz">
+<h2>来源</h2>
+<ul class="src-list">
+<li>国家统计局《中华人民共和国2025年国民经济和社会发展统计公报》，2026，<a href="https://www.stats.gov.cn/sj/zxfb/202602/t20260228_1962662.html" target="_blank" rel="noopener">https://www.stats.gov.cn/sj/zxfb/202602/t20260228_1962662.html</a></li>
+<li>国家统计局《2025年国民经济运行情况》，2026，<a href="https://www.stats.gov.cn/xxgk/sjfb/zxfb2020/202601/t20260119_1962330.html" target="_blank" rel="noopener">https://www.stats.gov.cn/xxgk/sjfb/zxfb2020/202601/t20260119_1962330.html</a></li>
+<li>国家统计局《2025年居民收入和消费支出情况》，2026，<a href="https://www.stats.gov.cn/sj/zxfb/202601/t20260119_1962321.html" target="_blank" rel="noopener">https://www.stats.gov.cn/sj/zxfb/202601/t20260119_1962321.html</a></li>
+<li>国家统计局《2025年全国房地产市场基本情况》，2026</li>
+<li>国家统计局《2025年全国规模以上工业企业利润增长0.6%》，2026</li>
+<li>国务院第七次全国人口普查领导小组办公室《中国人口普查年鉴-2020》，2022</li>
+<li>世界银行 WDI 数据库（指标 NE.CON.PRVT.ZS），2026 更新</li>
+<li>国家卫生健康委员会在第五届中国人口与发展论坛上的介绍（新华社，2025-11-14）</li>
+<li>财政部《2025年财政收支情况》，2026</li>
+<li>财政部《2025年中国财政政策执行情况报告》，2026</li>
+<li>国家医疗保障局《2025年全国医疗保障事业发展统计公报》，2026</li>
+<li>Brynjolfsson, Li &amp; Raymond，《Generative AI at Work》，<em>Quarterly Journal of Economics</em> 140(2)，2025</li>
+<li>B 站视频 BV1NRUszpEqn（情景推演来源），2026，<a href="https://www.bilibili.com/video/BV1NRUszpEqn/" target="_blank" rel="noopener">https://www.bilibili.com/video/BV1NRUszpEqn/</a></li>
+</ul>
+<footer>每日观察 · 深度思考 ｜ <a href="https://qdaily.yygdao.com/">yygdao.com</a></footer></div>
+<div class="le">
+<h2>Sources</h2>
+<ul class="src-list">
+<li>National Bureau of Statistics, Statistical Communiqué on the National Economic and Social Development of the People's Republic of China 2025, 2026, <a href="https://www.stats.gov.cn/sj/zxfb/202602/t20260228_1962662.html" target="_blank" rel="noopener">https://www.stats.gov.cn/sj/zxfb/202602/t20260228_1962662.html</a></li>
+<li>National Bureau of Statistics, 2025 National Economic Performance, 2026, <a href="https://www.stats.gov.cn/xxgk/sjfb/zxfb2020/202601/t20260119_1962330.html" target="_blank" rel="noopener">https://www.stats.gov.cn/xxgk/sjfb/zxfb2020/202601/t20260119_1962330.html</a></li>
+<li>National Bureau of Statistics, 2025 Household Income and Consumption Expenditure, 2026, <a href="https://www.stats.gov.cn/sj/zxfb/202601/t20260119_1962321.html" target="_blank" rel="noopener">https://www.stats.gov.cn/sj/zxfb/202601/t20260119_1962321.html</a></li>
+<li>National Bureau of Statistics, 2025 National Real Estate Market in Brief, 2026</li>
+<li>National Bureau of Statistics, Profits of Industrial Enterprises Above Designated Size Grew 0.6% in 2025, 2026</li>
+<li>Office of the Leading Group of the Seventh National Population Census of the State Council, China Population Census Yearbook 2020, 2022</li>
+<li>World Bank WDI database (indicator NE.CON.PRVT.ZS), updated 2026</li>
+<li>National Health Commission, remarks at the 5th China Population and Development Forum (Xinhua, 14 November 2025)</li>
+<li>Ministry of Finance, 2025 Fiscal Revenue and Expenditure, 2026</li>
+<li>Ministry of Finance, 2025 Report on Implementation of China's Fiscal Policy, 2026</li>
+<li>National Healthcare Security Administration, 2025 Statistical Communiqué on the Development of National Medical Security Undertakings, 2026</li>
+<li>Brynjolfsson, Li &amp; Raymond, "Generative AI at Work", <em>Quarterly Journal of Economics</em> 140(2), 2025</li>
+<li>Bilibili video BV1NRUszpEqn (source of the scenario projections), 2026, <a href="https://www.bilibili.com/video/BV1NRUszpEqn/" target="_blank" rel="noopener">https://www.bilibili.com/video/BV1NRUszpEqn/</a></li>
+</ul>
+<footer>Daily Observation · Deep Thinking | <a href="https://qdaily.yygdao.com/">yygdao.com</a></footer></div></main>
+<script>window.__QD_TITLES = { zh: "以中国今天的生产力，我们本可以过上怎样的生活？｜每日观察 · 深度思考", en: "With China's Productivity Today, What Kind of Life Could We Be Living?｜Daily Observation · Deep Thinking" };</script><script>(function(){
+  "use strict";
+  /* Bilingual toggle (Plan A pattern, as approved in the sample):
+     paired .lz (Chinese, verbatim) / .le (English) blocks; CSS keyed on
+     <html data-lang> hides the inactive language; the choice persists in
+     localStorage under "qdaily-lang" and defaults to Chinese.
+     A "qdaily-lang" event is dispatched so dynamic UI can re-render. */
+  var KEY = "qdaily-lang";
+  var PH = {
+    srcUrl: { zh: ["粘贴一条外部信源链接（http/https）", "信源链接"],
+              en: ["Paste a link to an external source (http/https)", "Source link"] },
+    srcTitle: { zh: ["标题（可选，不填用域名）", "标题（可选）"],
+                en: ["Title (optional — the domain is used if left blank)", "Title (optional)"] },
+    codeInput: { zh: ["邀请码", "邀请码"],
+                 en: ["Invite code", "Invite code"] }
+  };
+  function setLang(l, persist){
+    document.documentElement.setAttribute("data-lang", l);
+    document.documentElement.setAttribute("lang", l === "en" ? "en" : "zh-CN");
+    if (persist !== false) {
+      try { localStorage.setItem(KEY, l); } catch (e) {}
+    }
+    var bz = document.getElementById("btn-zh"), be = document.getElementById("btn-en");
+    if (bz) bz.setAttribute("aria-pressed", l === "zh" ? "true" : "false");
+    if (be) be.setAttribute("aria-pressed", l === "en" ? "true" : "false");
+    Object.keys(PH).forEach(function(id){
+      var el = document.getElementById(id);
+      if (el) { el.placeholder = PH[id][l][0]; el.setAttribute("aria-label", PH[id][l][1]); }
+    });
+    if (window.__QD_TITLES) document.title = window.__QD_TITLES[l];
+    document.dispatchEvent(new CustomEvent("qdaily-lang", { detail: l }));
+  }
+  var qLang = null;
+  try { qLang = new URLSearchParams(window.location.search).get("lang"); } catch (e) {}
+  var saved = "zh";
+  if (qLang === "zh" || qLang === "en") {
+    saved = qLang;
+  } else {
+    try { saved = localStorage.getItem(KEY) || "zh"; } catch (e) {}
+  }
+  if (saved !== "en") saved = "zh";
+  var bz = document.getElementById("btn-zh"), be = document.getElementById("btn-en");
+  if (bz) bz.addEventListener("click", function(){ setLang("zh", true); });
+  if (be) be.addEventListener("click", function(){ setLang("en", true); });
+  /* every close button inside a dialog (both languages) closes its dialog */
+  document.querySelectorAll("dialog [data-close]").forEach(function(b){
+    b.addEventListener("click", function(){ var d = b.closest("dialog"); if (d) d.close(); });
+  });
+  setLang(saved, false);
+})();
+</script><script>(function(){var b=document.getElementById("menuToggle"),d=document.getElementById("mobileDrawer");if(!b||!d)return;b.addEventListener("click",function(){var o=b.getAttribute("aria-expanded")==="true";b.setAttribute("aria-expanded",o?"false":"true");d.hidden=o;});})();</script></body>
+</html>

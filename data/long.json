@@ -2,6 +2,24 @@
   "schema_version": "1.0",
   "items": [
     {
+      "id": "post-13",
+      "published_at": "2026-12-26",
+      "url": "posts/13/",
+      "title": {
+        "zh": "以中国今天的生产力，我们本可以过上怎样的生活？",
+        "en": "With China's Productivity Today, What Kind of Life Could We Be Living?"
+      },
+      "summary": {
+        "zh": "用国家公开的 2025 年数据算三笔账：东西到底够不够、钱去了哪里、时间又被谁拿走了；AI 省下的时间归谁，要过定额、谁付钱、怎么验收三道关。最后给三件今晚就能动手的小事：连记五个工作日的「尾班一小时」、用 AI 测一件每周重复的活、半小时查清家里三张兜底单并算出真实时薪。",
+        "en": "Three accounts settled with public 2025 data: is there enough stuff to go around, where the money went, and who took the time — plus the three gates that decide who gets the time AI saves. Then three small things you can start tonight: log your last hour for five working days, test one weekly repetitive task with AI, and spend half an hour checking your family's three safety-net slips and working out your real hourly wage."
+      },
+      "image": "assets/long/post-13.webp",
+      "image_alt": {
+        "zh": "米色孟菲斯贴纸风格的编辑插画：三枚圆形徽章一字排开——左边青色徽章里是一只盛着米饭和一条鱼的碗与一双筷子，中间黄色徽章里是一只红色钱包和几枚硬币，右边珊瑚色徽章里是一只闹钟；右上角一个粉色小机器人举着手机；无文字、无品牌标志、非真人肖像。",
+        "en": "A cream Memphis-style sticker editorial illustration: three round badges in a row — the teal badge on the left holds a bowl of rice with a fish on top and a pair of chopsticks, the yellow badge in the middle a coral wallet and a few coins, the coral badge on the right an alarm clock; at top right a small pink robot holds up a phone; no text, no brand logos, no portrait of a real person."
+      }
+    },
+    {
       "id": "post-12",
       "published_at": "2026-12-19",
       "url": "posts/12/",
