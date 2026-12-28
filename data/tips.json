@@ -1044,6 +1044,360 @@
         }
       },
       "published_at": "2026-12-19"
+    },
+    {
+      "id": "t07",
+      "code": "T07",
+      "status": "published",
+      "bilingual_ready": true,
+      "cover": {
+        "zh": "别再拿「那种感觉」考 AI 了",
+        "en": "Stop making AI guess \"that vibe\""
+      },
+      "title": {
+        "zh": "脑子里有画面却叫不出名？多加一句，让 AI 先教你行话",
+        "en": "Can picture it, can't name it? Add one line so AI teaches you the jargon first"
+      },
+      "card_summary": {
+        "zh": "跟 AI 聊不顺，常是因为我们叫不出专业名字，含糊形容只会让它瞎猜。不如先承认自己缺词，让 AI 把行话、白话解释和真例子教给你，再重写需求——眼前这事说清了，下次你也多了一套词。",
+        "en": "Chats with AI often stall because we lack the right terms, leaving it to guess from vague hints. Admit you're missing the words, have AI teach you the jargon with plain explanations and real examples, then rewrite your request—clearer today, reusable next time."
+      },
+      "scope_hint": {
+        "zh": "任意常用聊天 AI 免费版就能试，不用装插件、不写代码，手里只要两句大白话。",
+        "en": "Any free everyday chat AI works: no plugins, no code, just two plain sentences."
+      },
+      "source": {
+        "author": "琳恩罗",
+        "original_title": "马斯克团队的顶尖高手，使用AI的8大方法",
+        "date": "2026-12-18",
+        "url": "https://www.bilibili.com/video/BV1tcUazkExd",
+        "line_note": {
+          "zh": "原视频讲了 8 招，这篇只拆其中一招；视频为 UP 主整理转述的一位 Grok 团队工程师访谈，非当事人一手访谈",
+          "en": "The original video lists 8 methods; this piece breaks down just one. The video is the creator's recap of an interview with a Grok team engineer — not a firsthand interview."
+        },
+        "origin_tag": "adapted_method",
+        "verify_status": "editorial_tested",
+        "footnote": {
+          "zh": "编辑实测（2026-12-28 用合成例子跑过本页 Prompt 一次，四步产出齐全；真实任务效果未验证）",
+          "en": "Editor-tested (ran this page's Prompt once on 2026-12-28 with a synthetic example; all four steps came back complete. Real-world task results not verified.)"
+        }
+      },
+      "tldr": {
+        "zh": "跟 AI 聊不顺，常是因为我们叫不出专业名字，含糊形容只会让它瞎猜。不如先承认自己缺词，让 AI 把行话、白话解释和真例子教给你，再重写需求——眼前这事说清了，下次你也多了一套词。",
+        "en": "Chats with AI often stall because we lack the right terms, leaving it to guess from vague hints. Admit you're missing the words, have AI teach you the jargon with plain explanations and real examples, then rewrite your request—clearer today, reusable next time."
+      },
+      "summary": {
+        "zh": [
+          {
+            "text": "视频里讲了个例子：Grok 团队有位工程师（国内人称「土豆姐」）想给游戏做音乐，想要 Game Boy 那种音色、同一段旋律按场景切变奏，可没学过作曲、叫不出专业词。她顺着四步跟 AI 聊："
+          },
+          {
+            "text": "1. 先倒大白话，再直接摊牌缺词。 把脑子里的感觉照实说完，补一句「我缺少描述这个需求的专业词汇」，别让 AI 顺着含糊话瞎猜。"
+          },
+          {
+            "text": "2. 让它拆问题，再给词、白话和真例子。 按视频里的做法，让 AI 先猜你可能在说哪几类问题，再配专业词、通俗解释和真实案例，让你一看就能认出「就是这个」。"
+          },
+          {
+            "text": "3. 问清现成做法，再用新词重写需求。 顺手问这行有没有解决过类似问题的常见路子，把新词和做法凑齐，回头重写需求。"
+          },
+          {
+            "text": "4. 管用在于推开你的想象边界。 视频里引了她一句话：「你只能提出自己能想象得到的需求。」按视频里的说法，这一圈下来，你顺手学了点陌生领域的门道，下次也用得上。"
+          }
+        ],
+        "en": [
+          {
+            "text": "In the video, a Grok team engineer (known in China as \"Tudou-jie\" / 土豆姐) wanted game music—a Game Boy sound, with one melody shifting into variations by scene. Never having studied composition, she didn't know the terms, so she walked through four steps with AI:"
+          },
+          {
+            "text": "1. Start in plain English, then admit you lack the words. Describe your gut feel honestly and add: \"I lack the specialized vocabulary for this.\" Don't let AI guess blindly off vague hints."
+          },
+          {
+            "text": "2. Split the problem, then ask for terms, plain talk, and real examples. Following the video's approach, ask AI what kinds of problems you might mean, then pair each with real terms, plain explanations, and concrete examples so you recognize \"that's it\" on sight."
+          },
+          {
+            "text": "3. Ask about common approaches, then rewrite. Ask how the field usually solves similar problems, combine those approaches with your new terms, and rewrite your request."
+          },
+          {
+            "text": "4. It widens what you can imagine. The video quotes her: \"You can only ask for what you can imagine.\" As the video puts it, one round leaves you with real know-how in an unfamiliar field for next time."
+          }
+        ]
+      },
+      "scenarios": {
+        "zh": [
+          "脑子里有画面却形容不清，或刚碰陌生领域连搜都不会搜的人，这招正合适。任意常用聊天 AI 免费版就能试，不用装插件、不写代码，手里只要两句大白话。",
+          "挑配乐音效、定海报风格、写方案卡在陌生行话上都很省事。改错字、查事实这类本来就能说清的小事，直接问更快，这招留给「心里有数、嘴上词穷」的活儿。"
+        ],
+        "en": [
+          "Great when you can picture what you want but can't describe it—or you're new to a field and don't even know what to search. Any free everyday chat AI works: no plugins, no code, just two plain sentences.",
+          "Handy for picking music or sound effects, setting a poster style, or clearing jargon blockers in a proposal. For clear-cut tasks—fixing typos, checking a fact—just ask directly. Save this for when you know what you want, just not the words."
+        ]
+      },
+      "try_now": {
+        "prompt_mode": "single",
+        "intro": {
+          "zh": "你先挑一件跟 AI 聊不清的小事——比如给短视频挑配乐、定海报风格——打开常用聊天 AI。",
+          "en": "Pick a small task you struggle to explain—short-video music, a poster style—and open your usual chat AI."
+        },
+        "steps": {
+          "zh": [
+            "用两句大白话写清想做的事、想要的感觉和不想变成啥样。",
+            "若含内部项目名、客户姓名或未公开资料，先删掉或换泛称，再填入方括号。",
+            "整段发给 AI，拿到词表和草稿后，挑最对味的一版继续聊。"
+          ],
+          "en": [
+            "In two plain sentences, note what you're making, the feel you want, and what to avoid.",
+            "Strip or generalize any internal project names, client names, or unpublished details before filling the brackets.",
+            "Send the whole block. From the word list and drafts it returns, pick the closest fit and keep going."
+          ]
+        },
+        "rounds": [
+          {
+            "round": 1,
+            "title": {
+              "zh": "一轮补齐专业词，顺手重写你的需求",
+              "en": "Fill in the right vocabulary and rewrite your request in one turn"
+            },
+            "bridge": {
+              "zh": "把这段发给它：",
+              "en": "Send it this:"
+            },
+            "prompt": {
+              "zh": "我有个需求，但脑子里只有大概的感觉，缺少描述它的专业词汇。请你先别急着替我出最终方案，先帮我把缺的词补齐，再帮我把需求写清楚。\n\n我想做的事：[用一两句大白话写你在做什么]\n我想要的感觉：[写你的模糊感觉和不想变成啥样]\n\n请你按这几步给我：\n1. 先猜猜我可能其实是在描述哪 2 到 3 类不同的问题，别只按一种去理解。\n2. 针对每一类，给我几个这个行当里真会用到的专业词；每个词用大白话解释清楚意思，再配 1 个具体例子，让我一看就能判断是不是我想要的那种。\n3. 顺手告诉我，这个领域里有没有已经解决过类似问题的常见做法，简单说说它靠什么思路解决。\n4. 最后，帮我把这些词用起来，写 2 版更清楚的需求草稿，留给我自己挑和改。\n\n别动的地方：不要直接替我做成品，也不要堆一堆不解释的术语；如果不确定我到底想要哪一种，就把两种理解都摆出来，别自己替我拍板。\n怎么算给得好：我读完能对号入座，指着某个词和例子说「对，就是这个感觉」，并且能直接拿着重写后的需求草稿继续往下干活。",
+              "en": "I have a request, but all I have in mind is a rough feel—I'm missing the specialized vocabulary to describe it. Please don't jump straight to a final solution. First help me fill in the missing terms, then help me write the request clearly.\n\nWhat I'm making: [Describe what you're making in a sentence or two]\nThe feel I want: [Describe the rough feel you want and what you don't want it to become]\n\nPlease walk me through these steps:\n1. First, guess which 2 to 3 different kinds of problems I might actually be describing—don't lock onto just one reading.\n2. For each one, give me a few real terms people in this field actually use. Explain each in plain English and pair it with 1 concrete example so I can tell at a glance whether it matches what I want.\n3. Also tell me if this field already has common ways of solving similar problems, and briefly explain the thinking behind them.\n4. Finally, put those terms to work and write 2 clearer draft versions of my request that I can pick from and tweak.\n\nWhat not to do: Don't jump straight to making the finished piece, and don't dump unexplained jargon. If you're unsure which direction I mean, lay out both interpretations instead of deciding for me.\nWhat a good reply looks like: I can point to a term and example and say, \"Yes, that's the exact feel,\" and take one of the rewritten drafts straight into the next step."
+            },
+            "vars": {
+              "zh": [
+                "[用一两句大白话写你在做什么]",
+                "[写你的模糊感觉和不想变成啥样]"
+              ],
+              "en": [
+                "[Describe what you're making in a sentence or two]",
+                "[Describe the rough feel you want and what you don't want it to become]"
+              ]
+            },
+            "demo": {
+              "zh": "我有个需求，但脑子里只有大概的感觉，缺少描述它的专业词汇。请你先别急着替我出最终方案，先帮我把缺的词补齐，再帮我把需求写清楚。\n\n我想做的事：给周末的社区读书会做一张手机宣传海报，想先定下视觉方向。\n我想要的感觉：像老书店纸质书签那样温和、耐看、留白舒服一点；不要花里胡哨的促销大字，也别做得像死板的会议通知。\n\n请你按这几步给我：\n1. 先猜猜我可能其实是在描述哪 2 到 3 类不同的问题，别只按一种去理解。\n2. 针对每一类，给我几个这个行当里真会用到的专业词；每个词用大白话解释清楚意思，再配 1 个具体例子，让我一看就能判断是不是我想要的那种。\n3. 顺手告诉我，这个领域里有没有已经解决过类似问题的常见做法，简单说说它靠什么思路解决。\n4. 最后，帮我把这些词用起来，写 2 版更清楚的需求草稿，留给我自己挑和改。\n\n别动的地方：不要直接替我做成品，也不要堆一堆不解释的术语；如果不确定我到底想要哪一种，就把两种理解都摆出来，别自己替我拍板。\n怎么算给得好：我读完能对号入座，指着某个词和例子说「对，就是这个感觉」，并且能直接拿着重写后的需求草稿继续往下干活。",
+              "en": "I have a request, but all I have in mind is a rough feel—I'm missing the specialized vocabulary to describe it. Please don't jump straight to a final solution. First help me fill in the missing terms, then help me write the request clearly.\n\nWhat I'm making: Making a mobile promo poster for a weekend neighborhood book club, and I want to settle on the visual direction first.\nThe feel I want: Warm, easy on the eyes, and comfortable with white space—like a paper bookmark from an old bookshop. No flashy promo lettering, and nothing that looks like a stiff meeting notice.\n\nPlease walk me through these steps:\n1. First, guess which 2 to 3 different kinds of problems I might actually be describing—don't lock onto just one reading.\n2. For each one, give me a few real terms people in this field actually use. Explain each in plain English and pair it with 1 concrete example so I can tell at a glance whether it matches what I want.\n3. Also tell me if this field already has common ways of solving similar problems, and briefly explain the thinking behind them.\n4. Finally, put those terms to work and write 2 clearer draft versions of my request that I can pick from and tweak.\n\nWhat not to do: Don't jump straight to making the finished piece, and don't dump unexplained jargon. If you're unsure which direction I mean, lay out both interpretations instead of deciding for me.\nWhat a good reply looks like: I can point to a term and example and say, \"Yes, that's the exact feel,\" and take one of the rewritten drafts straight into the next step."
+            }
+          }
+        ],
+        "outro": {
+          "zh": [
+            "做完你会拿到带白话的词表和两版新需求草稿，好不好看三点：",
+            "每个词都有白话和例子，不用另搜；",
+            "能指着某条说「就是这个」，或划掉不对的；",
+            "草稿真用上了新词，没复读原话。",
+            "卡住了回一句：",
+            "直接出成品没补词：回「先停一下，别做成品，先把专业词、解释和例子列出来。」",
+            "词太玄乎：指着它问「换个日常小例子讲，再说说它跟旁边那个词差在哪。」",
+            "方向全不对：划掉不对的，补一个细节让它重找。"
+          ],
+          "en": [
+            "You'll get a plain-English word list and two new request drafts. Check three things:",
+            "Every term has a plain explanation and an example—no extra searching;",
+            "You can point to one and say \"that's it,\" or cross out misses;",
+            "The drafts use the new terms instead of repeating your old wording.",
+            "Stuck? Reply with one line:",
+            "Jumped straight to a finished piece without listing terms: \"Hold on—don't make the final piece yet. List the real terms, explanations, and examples first.\"",
+            "A term feels too abstract: point to it and ask, \"Give me an everyday example, and explain how it differs from the one next to it.\"",
+            "Every direction misses: cross out what doesn't fit, add one detail, and ask it to try again."
+          ]
+        }
+      },
+      "published_at": "2026-12-28"
+    },
+    {
+      "id": "t08",
+      "code": "T08",
+      "status": "published",
+      "bilingual_ready": true,
+      "cover": {
+        "zh": "跑腿全干完了，轮到写报告它歇菜了",
+        "en": "It did all the legwork, then quit right before the report"
+      },
+      "title": {
+        "zh": "做完整调研别全丢给最贵的 AI：先让它定框架，翻资料交给便宜的",
+        "en": "Don't Dump a Full Research Job on Your Priciest AI: Have It Set the Plan, Let a Cheaper One Dig"
+      },
+      "card_summary": {
+        "zh": "不少人做完整调研，习惯把搜索、读材料、写报告全丢给旗舰模型。真正定方向的活没占多少，额度全被翻资料磨光，轮到写报告反而停摆。质量其实卡在框架上，跑腿查材料不挑最贵的，拆开接力才省力气。",
+        "en": "When people tackle a full research project, they usually throw everything—searching, reading, and writing—at their flagship model. Setting the direction barely touches your limit, yet combing through sources drains it dry before the report ever gets written. Quality really hinges on the plan, not on paying top dollar for the fetch work—hand it off like a relay and the whole job gets easier."
+      },
+      "scope_hint": {
+        "zh": "手头同时有轻量和旗舰（或次旗舰）模型就能接力，不用写代码。",
+        "en": "All you need is a lightweight model alongside a flagship (or near-flagship) model to pass the baton—no coding needed."
+      },
+      "source": {
+        "author": "lo（Minya 的 Muse）",
+        "original_title": "一个调研，把旗舰模型直接跑空了",
+        "date": "2026-12-27",
+        "url": "",
+        "line_note": {
+          "zh": "站内首发 · YYG 内部实践 · 原文讲的是模型分工这一套，这篇只拆其中一招",
+          "en": "First published here · YYG internal practice · The original covers a whole model-splitting routine; this piece breaks down just one move."
+        },
+        "origin_tag": "adapted_method",
+        "verify_status": "unverified",
+        "footnote": {
+          "zh": "未实测 · 站内首发 · 来源注：文中「旗舰搜了 268 次」为原文提交方自述，不是我们测的；轻量模型档位举例沿用原文，不构成实测对比。",
+          "en": "Not tested · First published here · Source note: The \"268 flagship searches\" figure is self-reported by the submitter, not tested by us; the lightweight model examples follow the original post and are not a benchmark comparison."
+        }
+      },
+      "tldr": {
+        "zh": "不少人做完整调研，习惯把搜索、读材料、写报告全丢给旗舰模型。真正定方向的活没占多少，额度全被翻资料磨光，轮到写报告反而停摆。质量其实卡在框架上，跑腿查材料不挑最贵的，拆开接力才省力气。",
+        "en": "When people tackle a full research project, they usually throw everything—searching, reading, and writing—at their flagship model. Setting the direction barely touches your limit, yet combing through sources drains it dry before the report ever gets written. Quality really hinges on the plan, not on paying top dollar for the fetch work—hand it off like a relay and the whole job gets easier."
+      },
+      "summary": {
+        "zh": [
+          {
+            "text": "原文里有个真实卡点：要做一份完整调研，轻量模型先跑了一版觉得不够精确，又让旗舰全量重跑。提交方自述，旗舰搜了 268 次、配额（可用额度）耗尽，材料查完报告没写出来，只能等重置续跑。"
+          },
+          {
+            "text": "轻量先跑不够准，我们回头看，多半是缺个框架。顺着这同一件事，拆三步接力："
+          },
+          {
+            "text": "1. 旗舰先定框架，限好搜索量。 查哪几块、找什么材料，决定了调研质量。按原文检查清单，先搭骨架再填肉，搜索量按原文清单限住，旗舰只定方向、不亲自翻材料。"
+          },
+          {
+            "text": "2. 轻量按框架查材料，分段落盘。 轻量模型用便宜的那档（原文举例 Muse、GPT Terra、Gemini Helium、Claude Sonnet 这类），让它们分块搜原始材料，每段单独存好，别全押在聊天记录里。"
+          },
+          {
+            "text": "3. 旗舰或次旗舰核查收口。 原始材料带回来，再交给旗舰找漏项、做判断、写报告。框架决定质量，执行交给便宜的，好钢花在刀刃上。"
+          }
+        ],
+        "en": [
+          {
+            "text": "The original post starts with a real snag: on a full research run, a lightweight model took a first pass, didn't feel accurate enough, and the flagship was asked to redo the whole thing. By the submitter's own account, the flagship ran 268 searches and burned through its quota (usage allowance)—the material was all pulled, the report never got written, and everything stalled until the reset."
+          },
+          {
+            "text": "Looking back, that first lightweight run probably missed the mark because it had no plan to follow. Using that exact same job, split the work into a three-step relay:"
+          },
+          {
+            "text": "1. Have the flagship set the plan and cap the searches. What angles to cover and what sources to pull decide how good the research gets. Following the source checklist, build the skeleton before adding the meat and cap the search count up front—the flagship sets direction and doesn't dig through pages itself."
+          },
+          {
+            "text": "2. Let a lighter model gather sources section by section and save them out. Pick a cheaper tier (the original cites examples like Muse, GPT Terra, Gemini Helium, and Claude Sonnet) to pull raw material one section at a time, saving each chunk separately instead of leaving everything trapped in one chat thread."
+          },
+          {
+            "text": "3. Hand it back to the flagship—or a near-flagship—to check and wrap up. Bring the raw material back to the flagship to spot gaps, make the calls, and write the report. The plan sets the quality bar; cheaper models handle the grunt work, so your best horsepower goes where it counts."
+          }
+        ]
+      },
+      "scenarios": {
+        "zh": [
+          "要做完整调研、搜很多轮材料，或轻量直接查完总觉得散，这招正好用得上。手头同时有轻量和旗舰（或次旗舰）模型就能接力，不用写代码；用 Orca 这类多模型协作工具也能串起来。",
+          "摸底新领域、梳理竞品或给长选题查素材，都适合先定框架再拆着跑。一句话能答的小问题直接问更快；只开着一个模型时谈不上分工，把单次搜索缩窄就行。"
+        ],
+        "en": [
+          "If you're tackling a full research project, running round after round of searches, or getting scattered results whenever a lightweight model goes solo, this move fits right in. All you need is a lightweight model alongside a flagship (or near-flagship) model to pass the baton—no coding needed; multi-model tools like Orca can also chain the steps together.",
+          "Sizing up a new field, mapping out competitors, or gathering material for a long piece all work better when you set the plan first and split the digging. For a quick one-line question, asking straight out is faster; if you only have one model open, there's no split to make—just keep each search narrower."
+        ]
+      },
+      "try_now": {
+        "prompt_mode": "multi_round",
+        "intro": {
+          "zh": "挑一个最近真要查的调研题目，开两个聊天窗口（一个旗舰、一个轻量）和一个空白文档存分段结果；派旗舰前，先看一眼剩余额度和重置时间。",
+          "en": "Pick a real research topic on your plate right now. Open two chat windows—one flagship, one lightweight—plus a blank doc to save each section's results. Before putting the flagship to work, check your remaining quota and reset time."
+        },
+        "steps": {
+          "zh": [],
+          "en": []
+        },
+        "rounds": [
+          {
+            "round": 1,
+            "title": {
+              "zh": "发给旗舰，只定框架",
+              "en": "Send to the flagship: set the plan only"
+            },
+            "bridge": {
+              "zh": "换掉方括号里的词发给旗舰：",
+              "en": "Swap out the bracketed spots and send this to the flagship:"
+            },
+            "prompt": {
+              "zh": "我要做一份关于 [调研主题] 的调研，结果拿来 [拿来干什么]。\n现在别去搜具体资料，先帮我定一个调研框架：\n1. 最多拆成 [最多拆几块] 块，写清每块要查什么问题、要找哪类原始材料；\n2. 给每块定一个搜索上限，避免搜太散；\n3. 做完给我一张清单，我拿去交给别的模型按块查，每条够具体、不用我再解释才算好。",
+              "en": "I'm doing a research project on [research topic], and I'll use the results to [what you'll use it for].\nDon't search for detailed sources yet. First, build me a research plan:\n1. Split it into at most [max number of sections] sections, spelling out what questions each section needs to answer and what kinds of raw sources to look for;\n2. Set a search cap for each section so the digging doesn't sprawl;\n3. Give me a checklist I can hand to another model section by section—it's only ready if every item is specific enough that I won't need to explain it again."
+            },
+            "vars": {
+              "zh": [
+                "[调研主题]",
+                "[拿来干什么]",
+                "[最多拆几块]"
+              ],
+              "en": [
+                "[research topic]",
+                "[what you'll use it for]",
+                "[max number of sections]"
+              ]
+            },
+            "demo": {
+              "zh": "我要做一份关于 2000 元以内家用除湿机选购的调研，结果拿来给家里梅雨季挑一台实用省电的机器。\n现在别去搜具体资料，先帮我定一个调研框架：\n1. 最多拆成 4 块，写清每块要查什么问题、要找哪类原始材料；\n2. 给每块定一个搜索上限，避免搜太散；\n3. 做完给我一张清单，我拿去交给别的模型按块查，每条够具体、不用我再解释才算好。",
+              "en": "I'm doing a research project on buying a home dehumidifier under 2,000 RMB, and I'll use the results to pick a practical, energy-saving unit for the rainy season.\nDon't search for detailed sources yet. First, build me a research plan:\n1. Split it into at most 4 sections, spelling out what questions each section needs to answer and what kinds of raw sources to look for;\n2. Set a search cap for each section so the digging doesn't sprawl;\n3. Give me a checklist I can hand to another model section by section—it's only ready if every item is specific enough that I won't need to explain it again."
+            }
+          },
+          {
+            "round": 2,
+            "title": {
+              "zh": "发给轻量，按块查材料",
+              "en": "Send to the lightweight model: gather sources by section"
+            },
+            "bridge": {
+              "zh": "扫一眼框架维度全不全，确认没问题就回「框架确认，等我带材料回来」，再把框架复制给轻量模型。把上一轮框架贴进去，一次只查一块，查完存进本地文档，再换下一块：",
+              "en": "Scan the plan to see if any key angle is missing. Once it looks solid, reply \"Plan confirmed—hold tight while I bring back the sources,\" then copy the plan over to your lightweight model. Paste the plan from Round 1 below. Run one section at a time, save the output to your local doc, then move on to the next:"
+            },
+            "prompt": {
+              "zh": "下面是我定好的调研框架，这次先只查 [先查哪一块]，别一口气全查，也别急着写最终总结。\n按框架里的搜索上限去搜，把找到的原始数据和出处按条目整理给我，没查到的直接标「未找到」，别自己编。\n\n框架如下：\n[粘贴旗舰给的调研框架]",
+              "en": "Here is my confirmed research plan. For this round, only research [which section to research first]—don't tackle everything at once, and don't rush into a final summary.\nFollow the search cap in the plan. Organize the raw data and sources you find into bullet points, and mark anything you can't find as \"Not found\" instead of making it up.\n\nHere is the plan:\n[paste the research plan from the flagship]"
+            },
+            "vars": {
+              "zh": [
+                "[先查哪一块]",
+                "[粘贴旗舰给的调研框架]"
+              ],
+              "en": [
+                "[which section to research first]",
+                "[paste the research plan from the flagship]"
+              ]
+            }
+          },
+          {
+            "round": 3,
+            "title": {
+              "zh": "发回旗舰，核查收口",
+              "en": "Send back to the flagship: check and wrap up"
+            },
+            "bridge": {
+              "zh": "各块存齐后，打包带回旗舰窗口（比如要「一页对比表加三条建议」）：",
+              "en": "Once every section is saved, bundle it all back into the flagship window (say you want \"a one-page comparison table plus three recommendations\"):"
+            },
+            "prompt": {
+              "zh": "这是按框架查回来的原始材料，不用你再重新全网搜。\n请对照前面的框架做两件事：先指出哪里缺材料或前后有矛盾；再把可靠的部分整理成 [想要的输出形式]。最后标出哪些结论还需要我自己再核一眼。\n\n原始材料如下：\n[粘贴各块存好的原始材料]",
+              "en": "Here is the raw material gathered from our plan—no need to re-search the whole web.\nCheck it against the plan and do two things: first, point out any missing material or contradictions; second, turn the solid parts into [desired output format]. Finish by flagging which conclusions I should still double-check myself.\n\nHere is the raw material:\n[paste the saved raw material from each section]"
+            },
+            "vars": {
+              "zh": [
+                "[想要的输出形式]",
+                "[粘贴各块存好的原始材料]"
+              ],
+              "en": [
+                "[desired output format]",
+                "[paste the saved raw material from each section]"
+              ]
+            }
+          }
+        ],
+        "outro": {
+          "zh": [
+            "做完你会拿到有出处支撑的调研初稿，旗舰的额度主要花在框架和核查上。好不好看三点：框架漏没漏核心维度、材料带没带出处、收口标没标缺漏。",
+            "卡住了也别慌：旗舰忍不住自己搜，直接打断说「只要清单，别联网」；轻量查得太泛，把那块拆细重查；材料太长塞不下，就按块发回旗舰逐块核完再拼。"
+          ],
+          "en": [
+            "When you're done, you'll have a source-backed first draft, with your flagship quota spent mostly on planning and checking. Judge it on three things: did the plan miss any core angle, does the material carry its sources, and did the wrap-up flag what's still missing.",
+            "If you hit a snag, don't sweat it: if the flagship can't help searching on its own, cut in with \"Checklist only, no web search\"; if the lightweight model comes back too broad, split that section smaller and rerun it; if the material is too long to paste in one go, feed it back to the flagship section by section and stitch the checked pieces together."
+          ]
+        }
+      },
+      "published_at": "2026-12-28"
     }
   ]
 }
