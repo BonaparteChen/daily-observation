@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-lang="zh">
+<head>
+<meta charset="UTF-8">
+<!-- Bilingual build (Plan A): the article body is chunked into paired blocks — class "lz" (Chinese, verbatim original) and class "le" (English translation). CSS keyed on <html data-lang="zh|en"> hides the inactive language; the toggle flips data-lang, persists the choice in localStorage (key "qdaily-lang") and defaults to Chinese. Fonts are self-hosted (../../assets/fonts/). --><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI 会抢走我的工作吗？——从冯骥那篇刷屏长文，说几句普通人能用上的话｜每日观察 · 深度思考</title>
+<link rel="stylesheet" href="../../assets/fonts/fonts.css"><style>
+:root{
+--coral:#ff5a4e; --teal:#0e9594; --sun:#ffc531; --pink:#ff8fb2;
+--bg:#fff6e9; --surface:#fffdf7; --ink:#1d1a16; --muted:#6f675c;
+--border:#1d1a16; --dot:rgba(29,26,22,.10);
+--shadow:6px 6px 0 rgba(29,26,22,.9);
+}
+@media (prefers-color-scheme: dark){
+:root{ --bg:#171512; --surface:#221f1b; --ink:#f5ecdd; --muted:#b8ab98;
+--border:#f5ecdd; --dot:rgba(245,236,221,.10); --shadow:6px 6px 0 rgba(0,0,0,.85);}
+}
+*{box-sizing:border-box}
+body{margin:0; color:var(--ink); background-color:var(--bg);
+background-image:radial-gradient(var(--dot) 1.6px, transparent 1.7px);
+background-size:22px 22px;
+font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,sans-serif;
+line-height:1.85; font-size:16.5px}
+main{max-width:780px; margin:0 auto; padding:34px 20px 70px}
+a{color:var(--teal); font-weight:700}
+.back{display:inline-block; margin-bottom:22px; text-decoration:none;
+border:2.5px solid var(--border); border-radius:999px; padding:2px 14px;
+background:var(--surface); color:var(--ink); font-weight:800; font-size:14px;
+box-shadow:3px 3px 0 rgba(29,26,22,.8)}
+.tag{display:inline-block; font-size:12.5px; font-weight:800; padding:1px 10px;
+border:2.5px solid var(--border); border-radius:999px; background:var(--coral);
+color:#fff; transform:rotate(-1.5deg); margin-bottom:12px}
+h1{font-size:clamp(25px,4.6vw,36px); line-height:1.35; margin:0 0 14px}
+.meta{color:var(--muted); font-size:14px; margin:0 0 20px; overflow-wrap:anywhere; word-break:break-word}
+.lede{font-size:18px; font-weight:600; border-left:6px solid var(--sun);
+padding:4px 0 4px 16px; margin:0 0 26px}
+h2{font-size:21px; margin:34px 0 10px; text-decoration:underline wavy var(--sun) 3px;
+text-underline-offset:6px}
+p{margin:10px 0}
+ul{margin:8px 0; padding-left:22px}
+li{margin:6px 0; overflow-wrap:anywhere; word-break:break-word}
+.src-list{font-size:14.5px}
+.src-list li{margin:8px 0; overflow-wrap:anywhere}
+.note{color:var(--muted); font-size:14px}
+footer{margin-top:44px; color:var(--muted); font-size:13.5px}
+
+/* ============================================================
+   Bilingual layer (full rollout, Plan A): paired .lz (Chinese,
+   verbatim) / .le (English) blocks; CSS keyed on <html data-lang>
+   hides the inactive language. Fonts are self-hosted — see
+   ../../assets/fonts/fonts.css. Three font layers (Gunson
+   2026-12-05): display = playful, body = readable, UI = neutral.
+   ============================================================ */
+html[data-lang="zh"] .le{display:none!important}
+html[data-lang="en"] .lz{display:none!important}
+.lang-toggle{display:flex; justify-content:flex-end; gap:0; margin:0 0 14px}
+.lang-toggle button{font:inherit; font-weight:800; cursor:pointer; min-height:44px; min-width:44px; padding:4px 18px;
+border:2.5px solid var(--border); background:var(--surface); color:var(--ink)}
+.lang-toggle button:first-child{border-radius:999px 0 0 999px}
+.lang-toggle button:last-child{border-radius:0 999px 999px 0; border-left:none}
+.lang-toggle button[aria-pressed="true"]{background:var(--sun); box-shadow:2px 2px 0 rgba(29,26,22,.8)}
+:root{
+--fd-zh:"Chill Round Gothic","Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;
+--fd-en:"Fredoka","Nunito",system-ui,sans-serif;
+--fb-zh:"Noto Serif SC","Songti SC","SimSun",serif;
+--fb-en:"Newsreader",Georgia,serif;
+--fu-zh:"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;
+--fu-en:"Inter",system-ui,sans-serif;
+}
+/* body layer is the default inside the paired article chunks */
+.lz{font-family:var(--fb-zh)}
+.le{font-family:var(--fb-en)}
+.lz p,.lz li{font-size:18px;line-height:1.9}
+.le p,.le li{font-size:18px;line-height:1.9}
+/* display layer */
+.lz h1,.lz h2,.lz .tag,.lz .back{font-family:var(--fd-zh)}
+.le h1,.le h2,.le .tag,.le .back{font-family:var(--fd-en)}
+html[data-lang="zh"] .lang-toggle button{font-family:var(--fd-zh)}
+html[data-lang="en"] .lang-toggle button{font-family:var(--fd-en)}
+/* UI / meta layer (small text keeps its original sizes) */
+.lz .meta,.lz .src-list,.lz .note,.lz figcaption,.lz footer{font-family:var(--fu-zh)}
+.le .meta,.le .src-list,.le .note,.le figcaption,.le footer{font-family:var(--fu-en)}
+.lz .meta,.le .meta{font-size:14px;line-height:1.65}
+.lz .src-list,.le .src-list{font-size:14.5px;line-height:1.65}
+.lz .src-list li,.le .src-list li{font-size:14.5px;line-height:1.65}
+.lz .note,.le .note{font-size:14px;line-height:1.65}
+.lz figcaption,.le figcaption{font-size:14px;line-height:1.65}
+.lz footer,.le footer{font-size:13.5px;line-height:1.65}
+</style>
+<link rel="stylesheet" href="../../assets/article-nav.css"><link rel="canonical" href="https://qdaily.yygdao.com/posts/14/"><meta property="og:url" content="https://qdaily.yygdao.com/posts/14/"></head>
+<body>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="../../"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 64 64" width="28" height="28"><circle cx="32" cy="32" r="20" fill="#fffdf7" stroke="#1d1a16" stroke-width="5"/><circle cx="32" cy="32" r="8" fill="#ff5a4e" stroke="#1d1a16" stroke-width="4"/></svg></span><span class="brand-name"><span class="lz">每日观察</span><span class="le">Daily Observation</span></span></a>
+    <nav class="desktop-nav" aria-label="主导航">
+      <a class="nav-link" href="../../"><span class="lz">首页</span><span class="le">Home</span></a>
+      <a class="nav-link" href="../../tips/"><span class="lz">技巧</span><span class="le">Tips</span></a>
+      <a class="nav-link" href="../../long/" aria-current="page"><span class="lz">长文</span><span class="le">Long reads</span></a>
+    </nav>
+    <div class="header-tools"><div class="lang-toggle" role="group" aria-label="Language / 语言"><button type="button" id="btn-zh" aria-pressed="true">中文</button><button type="button" id="btn-en" aria-pressed="false">EN</button></div>
+    <button type="button" class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="mobileDrawer"><span class="lz">菜单</span><span class="le">Menu</span></button></div>
+  </div>
+  <nav class="mobile-drawer" id="mobileDrawer" hidden aria-label="移动端导航">
+      <a href="../../"><span class="lz">首页</span><span class="le">Home</span></a>
+      <a href="../../tips/"><span class="lz">技巧</span><span class="le">Tips</span></a>
+      <a href="../../long/" aria-current="page"><span class="lz">长文</span><span class="le">Long reads</span></a>
+  </nav>
+</header>
+<main><div class="lz"><a class="back" href="../../long/">← 返回长文</a><br>
+<span class="tag">深度思考</span>
+<h1>AI 会抢走我的工作吗？</h1>
+</div>
+<div class="le"><a class="back" href="../../long/">← Back to long reads</a><br>
+<span class="tag">Deep Thinking</span>
+<h1>Will AI Take My Job?</h1>
+</div>
+<div class="lz">
+<p class="lede">最近有一篇文章传得很广。</p>
+<p>写它的人叫冯骥，是《黑神话：悟空》的制作人。他写了八千多字，问了一个很大的问题：数学用 AI 解，游戏用 AI 做，要是有一天，没有任何工作需要人了，人该怎么办？</p>
+<p>很多人转发，不是因为看懂了每个词，是因为心里咯噔了一下。</p>
+<p>尤其是刚毕业、刚工作没几年的人。那种感觉很具体：</p>
+<p>我辛辛苦苦学的东西，AI 几个月就学会了。</p>
+<p>我好不容易找到的工作，会不会干两年就没了？</p>
+<p>我现在到底该学什么，才不会白学？</p>
+<p>这篇文章不打算吓你，也不打算哄你。冯骥说对了一部分，也说过头了一部分。我们就把这件事掰开，用普通人的日子来讲：它到底跟你有什么关系，你现在能做什么。</p></div>
+<div class="le">
+<p class="lede">An essay has been making the rounds lately.</p>
+<p>It was written by Feng Ji, the producer of Black Myth: Wukong. Across more than 8,000 characters, he asked one huge question: if AI solves the math and makes the games—if one day no job needs a human anymore—what are people supposed to do?</p>
+<p>A lot of people shared it not because they followed every word, but because it made their stomach drop.</p>
+<p>Especially recent graduates and people just a few years into their careers. The feeling is very specific:</p>
+<p>Everything I worked so hard to learn, AI picked up in a few months.</p>
+<p>This job I struggled to land—will it be gone in two years?</p>
+<p>What on earth should I be learning right now so my effort doesn't go to waste?</p>
+<p>This piece isn't here to scare you, and it isn't here to sugarcoat things either. Part of what Feng Ji wrote is right, and part of it goes too far. Let's break it down in terms of everyday life: what this actually means for you, and what you can do right now.</p></div>
+<div class="lz">
+<h2>一、先给结论：没到“无工可打”那一步，但最先难受的，恰恰是刚入行的人</h2>
+<p>冯骥最吓人的一句话是：这次和以前不一样，以前机器抢的是体力活，人还能往脑力活上跑；这次 AI 抢的就是脑力活，人没地方跑了。</p>
+<p>这话对了一半。</p>
+<p>对的是：写文字、做图、写代码、做设计、剪视频，这些坐在电脑前干的活，确实是第一批被 AI 冲的。因为这些活的成果就是一个文件，AI 学起来最快，改起来也最快。</p>
+<p>不对的是：社会上的活，不全是电脑前的文件。</p>
+<p>修东西、照顾人、跑现场、跟客户当面谈、出了问题要有人站出来负责——这些活 AI 能帮忙，但替不掉，至少替得很慢。很多工作难的地方也不在“做出来”，而在后面没完没了的修改、对接、扯皮、收尾。AI 做第一版很快，做一个能真正用三年、让人放心的东西，还差得远。</p>
+<p>所以你不用按“明天就失业”来过日子。</p>
+<p>但有一件事是真的，而且离你很近：</p>
+<p><strong>AI 不用把一个人全替掉，只要让一个熟手带着 AI，干完原来四五个新手的活，公司就不会再招那么多新人了。</strong></p>
+<p>最先受影响的不是干了十几年的老师傅，是刚入行、活还比较简单、靠“熟练”吃饭的人。活还在，只是入门的门变窄了，刚进去的人开价的底气变弱了。</p>
+<p>这才是接下来几年最真实的变化。不是世界末日，是找工作更难了，第一份工作更卷了，学东西的速度得更快了。</p>
+<p>知道这一点，比被“人类要被 AI 取代了”吓住，有用得多。</p></div>
+<div class="le">
+<h2>1. The bottom line first: we're not at "no jobs left," but newcomers are the first to feel the squeeze</h2>
+<p>The most alarming claim in Feng Ji's essay is that this time is different: before, machines took physical labor, so people could move into mental work; this time, AI is coming for mental work itself, leaving people nowhere to go.</p>
+<p>That's half right.</p>
+<p>The right half: writing copy, making images, coding, designing, editing video—jobs done sitting at a computer really are the first wave hit by AI. Because the output of all that work is just a file, it's the fastest thing for AI to learn and the fastest thing for it to revise.</p>
+<p>The wrong half: the work society runs on isn't all files on a screen.</p>
+<p>Fixing things, caring for people, working on-site, meeting clients face to face, stepping up to take responsibility when something breaks—AI can help with these, but it can't replace them, at least not quickly. And in plenty of jobs, the hard part isn't producing a draft; it's the endless rounds of revisions, coordination, pushback, and wrapping things up afterward. AI is fast at version one. Building something reliable enough to hold up for three years is still a long way off.</p>
+<p>So you don't need to live as if your job will vanish tomorrow.</p>
+<p>One thing, however, is real—and it's right at your doorstep:</p>
+<p><strong>AI doesn't need to replace anyone completely. As soon as one experienced worker using AI can handle the work of four or five juniors, companies simply stop hiring as many newcomers.</strong></p>
+<p>The first people hit aren't veterans with over a decade of experience; they're people new to the work, doing simpler tasks, and living mostly on what they've gotten good at. The work is still there—the entry door has just gotten narrower, and new hires have less leverage when negotiating pay.</p>
+<p>That is the most realistic shift over the next few years. Not the end of the world—just a tougher job hunt, fiercer competition for a first job, and pressure to learn faster.</p>
+<p>Knowing that is far more useful than being paralyzed by the idea that "humans are about to be replaced by AI."</p></div>
+<div class="lz">
+<h2>二、冯骥说对的那件事，用大白话讲是这样</h2>
+<p>他文章里最重要的一句话，翻译成大白话是：</p>
+<p><strong>以前，本事长在人的脑子里，公司想干活，必须雇人。现在，一部分本事被装进了 AI 里，公司花钱买 AI，就能买到一部分“本事”。</strong></p>
+<p>以前一个厉害的设计师、程序员，值钱是因为这身本事只有他有，别人拿不走。他累了要休息，病了要请假，跳槽了本事就跟着走了。</p>
+<p>现在不一样了。公司买一个 AI 工具，按月付费，它不睡觉、不请假，还能同时给很多人用。公司对普通员工的依赖，就变小了。</p>
+<p>这就是为什么很多人会觉得：明明我也在用 AI，效率也提高了，怎么反而更焦虑了？</p>
+<p>因为提高效率的好处，不一定落在你头上。你干得更快，公司可能只是给你派更多活，或者下次少招一个人。</p>
+<p>看懂这一层，你就不会只问“AI 会不会抢我的工作”，你会开始问一个更实在的问题：</p>
+<p><strong>我干的活里，哪部分 AI 已经能买到了？哪部分，还只能靠我这个人？</strong></p>
+<p>这个问题，才是你接下来真正要想的。</p></div>
+<div class="le">
+<h2>2. What Feng Ji got right, in plain English</h2>
+<p>The single most important point in his essay comes down to this:</p>
+<p><strong>In the past, skill lived inside people's heads—if a company wanted work done, it had to hire people. Today, part of that skill has been packed into AI, so a company can spend money on AI and buy a slice of that "skill" directly.</strong></p>
+<p>A strong designer or programmer used to be valuable because those skills belonged to them alone—nobody could just walk off with them. When they got tired, they rested; when they got sick, they took leave; when they changed jobs, their skills walked out the door with them.</p>
+<p>Now it's different. A company pays a monthly subscription for an AI tool that never sleeps, never calls in sick, and can be used by many people at once. As a result, companies depend less on ordinary employees.</p>
+<p>That's why so many people feel a strange contradiction: I'm using AI too, I'm getting more done, so why am I even more anxious?</p>
+<p>Because the gains from higher efficiency don't necessarily land in your pocket. If you work faster, your company might just pile on more tasks—or hire one fewer person next time.</p>
+<p>Once you see that, you stop asking only "Will AI take my job?" and start asking a much more practical question:</p>
+<p><strong>Which parts of my job can already be bought through AI—and which parts still require me, as a person?</strong></p>
+<p>That is the question you actually need to sit with next.</p></div>
+<div class="lz">
+<h2>三、这个看法说过头的地方：普通人没有那么被动</h2>
+<p>这套看法，是从游戏行业看出去的：做内容的人越来越多，东西多到看不完，最后只有最有名的那几个大作品能活下来，中间的大多数人会被挤掉。再把这个结论推到整个社会，就变成了：以后得靠给大家发钱，才能活下去。</p>
+<p>这个推法有两个问题。</p>
+<p>第一，游戏这个行业太特殊了。游戏、视频、设计，这些行业本来就是“赢家拿走大部分”的行业：一个爆款赚走大部分钱，大量作品没人看。这不代表卖早餐的、修空调的、做销售的、照顾老人的，也会变成这样。</p>
+<p>第二，也是更重要的一点：<strong>这套看法漏掉了一件重要的事——普通人过日子的本事。</strong></p>
+<p>很多人的生活，从来不是靠一份工作过一辈子的。换工作、打两份工、做点小生意、下班摆个摊、靠朋友介绍活、家里人互相帮衬——遇到变化就调整，凑合着也要把日子过下去，这本来就是大多数人的日常。</p>
+<p>还有很多人，生活的重心根本不在“证明自己多有用”上。把孩子养大，把父母照顾好，把房租交上，周末能睡个懒觉——这些在宏大叙事里不算什么，但对具体的人来说，这就是生活本身。工作只是养活它的办法之一，不是全部。</p>
+<p>所以，普通人的日子不是坐在那里等着被 AI 淘汰、等着被安排的。每个人都有自己的活法和解决问题的办法，每个生命都会找到自己的出路。</p>
+<p>说这话不是灌鸡汤。下面马上要说它的另一面。</p></div>
+<div class="le">
+<h2>3. Where this view goes too far: ordinary people aren't that passive</h2>
+<p>This argument starts from inside the gaming industry: more and more people are making content, there's more out there than anyone could ever finish, and in the end only the biggest marquee titles survive while most people in the middle get squeezed out. Extend that logic to society as a whole, and you arrive at one broad conclusion: in the future, people will only survive if everyone gets handed cash to live on.</p>
+<p>There are two problems with that leap.</p>
+<p>First, gaming is an unusual industry. Games, video, and design have always been "winner-take-most" markets: one runaway hit captures the lion's share of the money, while huge numbers of projects go unnoticed. That doesn't mean breakfast vendors, AC repair techs, salespeople, and eldercare workers will end up in the same boat.</p>
+<p>Second—and more importantly—<strong>this view leaves out something crucial: ordinary people's knack for making a life work.</strong></p>
+<p>For many people, life has never meant relying on a single job from start to finish. Switching jobs, working two gigs, running a small business, setting up a stall after work, picking up work through friends, leaning on family for support—adapting when things change and finding a way to keep going has always been everyday life for most people.</p>
+<p>And for plenty of people, the center of life was never about "proving how useful you are." Raising kids, looking after aging parents, paying the rent, sleeping in on the weekend—none of that counts for much in grand narratives, yet for actual human beings, that is life itself. A job is just one way to support it, not the whole thing.</p>
+<p>So ordinary people aren't just sitting around waiting to be phased out by AI or waiting to be taken care of. Everyone has their own way of living and solving problems; every life finds its own way through.</p>
+<p>That's not meant as empty pep talk. Let's look straight at the other side of it.</p></div>
+<div class="lz">
+<h2>四、也要说实话：找出路，会比以前更挤</h2>
+<p>“每个人都会找出路”，不能理解成“什么都不用担心”。</p>
+<p>历史上每次大变化，都有人找到了出路，也都有人没找到，实实在在吃了很多年的苦。</p>
+<p>这次还有一个新麻烦：被 AI 挤出来的白领，不会凭空消失。</p>
+<p>写文案的、做设计的、做客服的，如果原来的活变少了，他们会去抢别的活：去做销售、做运营、做服务、做各种入门门槛不高的事。人一多，工资就往下掉。</p>
+<p>也就是说，压力会往下传。原本做体力活、服务活的人，可能会发现：怎么突然这么多人来跟我抢这碗饭？</p>
+<p>再加上普通人本来就没多少积蓄垫底。能吃苦，不等于扛得住风险。手停口停，一次失业、一场病，就可能把日子打乱。</p>
+<p>所以正确的态度是中间那一个：</p>
+<p><strong>不恐慌，但别躺平。世界不会明天就变完，但你脚下的这块地，正在慢慢挪。提前挪一步，比被推着走强得多。</strong></p></div>
+<div class="le">
+<h2>4. Now for the honest truth: finding a way through will be more crowded than before</h2>
+<p>"Every life finds its own way through" does not mean "you have nothing to worry about."</p>
+<p>In every major shift in history, some people found a new path and others didn't, enduring real hardship for years.</p>
+<p>This time comes with an added wrinkle: white-collar workers pushed out by AI don't vanish into thin air.</p>
+<p>When work dries up for copywriters, designers, and customer-service reps, they go looking for other jobs—sales, operations, service roles, anything with a low barrier to entry. And when too many people crowd into the same roles, pay gets pushed down.</p>
+<p>In other words, the pressure ripples downward. People who were already doing physical or service work may suddenly wonder: why are so many people competing for my livelihood all of a sudden?</p>
+<p>On top of that, ordinary people rarely have much of a savings cushion to fall back on. Being tough enough to endure hardship isn't the same as being able to absorb a shock. When you live paycheck to paycheck, a single layoff or a single illness can upend everything.</p>
+<p>So the sensible stance sits right in the middle:</p>
+<p><strong>Don't panic, but don't just give up and lie flat either. The world won't transform overnight, yet the ground beneath your feet is slowly shifting. Taking a step early beats being shoved along later.</strong></p></div>
+<div class="lz">
+<h2>五、那普通人现在到底该怎么做？四件实在事</h2>
+<p>讲了这么多，最后落到最要紧的地方：对一个刚毕业、刚工作、AI 基础也不深的人来说，现在能做什么？</p>
+<p>不需要你去学编程，不需要你看懂那些英文参数。就四件事，都是马上能开始的。</p>
+<p><strong>第一件：先用 AI 解决你手头一件具体的小事。</strong></p>
+<p>不要一上来就想“我要系统学习 AI”。就挑你这周最烦的一件事：写一份重复的周报、整理一堆乱糟糟的资料、给客户回一堆差不多的问题、做一份简历。</p>
+<p>让 AI 帮你做一遍，哪怕做得一般，你也马上就懂了：它擅长什么、不擅长什么、你得怎么跟它说话，它才听得懂。</p>
+<p>AI 这东西，看一百篇文章，不如自己动手用十次。先用起来，焦虑就少一半，因为未知最吓人。</p>
+<p><strong>第二件：别只学“怎么操作某个工具”，要学“怎么把问题说清楚”。</strong></p>
+<p>具体的工具和玩法，几个月就换一茬。今天流行的提问技巧，明天新版本一出，可能就没用了。追着工具跑，永远追不完，还越追越累。</p>
+<p>真正耐用的是另一件事：你能不能把一件乱事拆清楚——我要什么结果、有哪些条件、哪一步先做、做成什么样算合格。</p>
+<p>能把这件事说清楚的人，用什么 AI 都快；说不清楚的人，给他最贵的工具也白搭。</p>
+<p>这件事不用报班。你每次用 AI 之前，先拿张纸把“我到底要什么”写成三句话，就是在练它。</p>
+<p><strong>第三件：有意去练 AI 短时间替不掉的本事。</strong></p>
+<p>就三类，都不玄：</p>
+<p>一是<strong>跟人打交道的本事</strong>。谈客户、哄老人、教小孩、调解矛盾、在饭桌上把事谈成——人愿意信任的是具体的人，不是一个软件。</p>
+<p>二是<strong>到现场解决问题的本事</strong>。看一眼现场就知道毛病出在哪，动手修好、盯着办成。这类活离真实世界越近，AI 离它越远。</p>
+<p>三是<strong>判断好坏的本事</strong>。AI 一次能给你十个方案，哪个能用、哪个是坑，得有人拍板。以后值钱的不是“能做出来的人”，是“知道什么值得做、什么不能用的人”。</p>
+<p>你现在的工作里，哪怕只有一小块是这三类，也值得你刻意往那边靠一靠。</p>
+<p><strong>第四件：给自己留一条不靠工资的线，哪怕很小。</strong></p>
+<p>不用辞职创业。就留一个小小的可能性：一个能接私活的手艺、一个慢慢做的小账号、一门正在学的、跟主业不一样的本事。</p>
+<p>它的意义不在于赚多少钱，而在于：万一主业那条线晃了，你不是从零开始，你还有个地方能落脚。</p>
+<p>普通人对抗变化最靠谱的办法，从来不是赌对一个大趋势，是手里多一个选择。</p></div>
+<div class="le">
+<h2>5. So what should ordinary people actually do right now? Four practical steps</h2>
+<p>After all that, it comes down to what matters most: if you're a recent graduate or early in your career—and don't know much about AI—what can you actually do today?</p>
+<p>You don't need to learn to code, and you don't need to understand all those technical parameters. Just four things, all of which you can start right away.</p>
+<p><strong>First: use AI to solve one small, concrete task already on your plate.</strong></p>
+<p>Don't start out thinking, "I need to study AI systematically." Just pick the single most annoying task on your list this week: drafting a repetitive weekly report, organizing a messy pile of notes, answering a batch of similar client questions, or putting together a resume.</p>
+<p>Let AI take a crack at it. Even if the result is mediocre, you'll immediately get a feel for what it's good at, where it falls short, and how you need to talk to it so it actually understands you.</p>
+<p>With AI, reading a hundred articles won't teach you as much as using it ten times yourself. Once you start using it, your anxiety drops by half—because the unknown is always the scariest part.</p>
+<p><strong>Second: don't just learn how to operate a specific tool—learn how to state a problem clearly.</strong></p>
+<p>Specific tools and tricks turn over every few months. Today's hot prompting hack could be obsolete the moment the next version drops. If you keep chasing tools, you'll never catch up, and you'll only wear yourself out.</p>
+<p>What actually lasts is something else: your ability to untangle a messy task—what outcome you want, what constraints apply, which step comes first, and what "good enough" looks like.</p>
+<p>Someone who can lay that out clearly will move fast with any AI; someone who can't won't get much out of even the priciest tool.</p>
+<p>You don't need a paid course for this. Before you use AI, grab a sheet of paper and write down what you actually want in three sentences—that's already practice.</p>
+<p><strong>Third: deliberately build the skills AI can't replace anytime soon.</strong></p>
+<p>There are three kinds, and none of them are mysterious:</p>
+<p>First, <strong>the skill of dealing with people</strong>. Talking to clients, putting older folks at ease, teaching kids, smoothing over conflicts, closing a deal over dinner—people choose to trust a real person, not a piece of software.</p>
+<p>Second, <strong>the skill of solving problems on the ground</strong>. Taking one look at a situation, spotting what's wrong, fixing it with your own hands, and staying on top of it until it's done. The closer work gets to the physical world, the farther AI is from replacing it.</p>
+<p>Third, <strong>the skill of judgment</strong>. AI can hand you ten options at once, but someone still has to call which one works and which one is a trap. What will matter most going forward isn't being the person who can churn something out—it's being the person who knows what's worth making and what simply won't work.</p>
+<p>Even if only a small slice of your current job touches these three areas, it's worth deliberately leaning into it.</p>
+<p><strong>Fourth: keep one small thread going outside your paycheck, no matter how tiny.</strong></p>
+<p>You don't need to quit your job and start a company. Just leave yourself one small opening: a craft you can freelance with, a modest side account you build slowly, or a skill you're learning that's different from your day job.</p>
+<p>The point isn't how much money it brings in. It's that if your main paycheck ever wobbles, you won't be starting from zero—you'll already have somewhere to land.</p>
+<p>For ordinary people, the most reliable hedge against change has never been betting right on some grand trend. It's having one more option in your hand.</p></div>
+<div class="lz">
+<h2>六、最后说回这篇文章</h2>
+<p>先说清楚：我们批的是这篇文章里的看法，不是写文章的人。</p>
+<p>这篇文章提出的问题是真问题，它对游戏这类行业的观察也是真切的——这个行业被 AI 冲得最猛，里面的人最先感到慌，是完全可以理解的。把这个问题摆到台面上讨论，本身就是一件好事。</p>
+<p>我们不同意的，只是它往外推的那一步：把一个行业的感受，推成了全社会的命运；把一种活法下的焦虑，当成了所有人的焦虑；再顺着这个推论，给出一个“以后靠发钱过日子”的总答案。</p>
+<p>问题就出在这个推论上，不在人身上。一个行业看到的天，只是整个社会的一片天。底下还有很多种日子、很多种活法，是这个推论没有覆盖到的。把没覆盖到的部分补上，这个问题才能谈得完整。</p>
+<p>我们写这篇文章，不是为了再吓你一次，也不是为了告诉你“没事，AI 都是纸老虎”。</p>
+<p>就想说清三句话：</p>
+<p><strong>第一，变化是真的，但没有那么快，更没有那么整齐。先难受的是刚入行的人和只靠熟练吃饭的人。</strong></p>
+<p><strong>第二，普通人没有那么脆弱。每个人都有自己的活法和办法，每个生命都会找到自己的出路——但这条路会更挤，所以要提前走。</strong></p>
+<p><strong>第三，AI 是工具，人是主角。你要学的不是怎么跟 AI 拼速度——拼不过的。你要学的是怎么指挥它干活，怎么练它替不掉的本事，怎么把自己的日子过稳。</strong></p>
+<p>工具再强，也是帮人过日子的。</p>
+<p>日子怎么过，最后还是你说了算。</p>
+<footer>每日观察 · 深度思考 ｜ <a href="https://qdaily.yygdao.com/">yygdao.com</a></footer></div>
+<div class="le">
+<h2>6. Coming back to that essay</h2>
+<p>To be clear up front: we're pushing back on the argument in the essay, not the person who wrote it.</p>
+<p>The question it raises is a real one, and its observations about industries like gaming ring true—that sector is taking the hardest initial hit from AI, so it's completely understandable that people inside it are the first to feel alarmed. Putting this question on the table for open discussion is a good thing in itself.</p>
+<p>What we disagree with is only the step where it extrapolates outward: turning one industry's experience into the fate of all society, treating the anxiety of one way of living as everyone's anxiety, and following that chain of reasoning to a blanket answer of "everyone will just live on cash handouts."</p>
+<p>The flaw lies in that extrapolation, not in the author. The sky visible from one industry is only a patch of the sky over society as a whole. Beneath it are many other lives and many other ways of getting by that this reasoning leaves out. Only by filling in those missing pieces can we talk about this question in full.</p>
+<p>We didn't write this piece to scare you all over again, nor to tell you, "Relax, AI is just a paper tiger."</p>
+<p>Just three things we want to make clear:</p>
+<p><strong>First, the change is real, but it isn't that fast—and it's even less uniform. The first to feel it will be newcomers and people who rely solely on routine execution.</strong></p>
+<p><strong>Second, ordinary people aren't that fragile. Everyone has their own way of living and solving problems, and every life will find its own way through—but that road is going to be more crowded, so start moving early.</strong></p>
+<p><strong>Third, AI is the tool; people are the protagonists. Your job isn't to race AI on speed—you won't win that race. Your job is to learn how to direct it, build the skills it can't replace, and keep your own life on steady ground.</strong></p>
+<p>No matter how powerful a tool gets, it exists to help people live their lives.</p>
+<p>How you live yours is still up to you.</p>
+<footer>Daily Observation · Deep Thinking | <a href="https://qdaily.yygdao.com/">yygdao.com</a></footer></div></main>
+<script>window.__QD_TITLES = { zh: "AI 会抢走我的工作吗？——从冯骥那篇刷屏长文，说几句普通人能用上的话｜每日观察 · 深度思考", en: "Will AI Take My Job? — A few practical takeaways for ordinary people from Feng Ji's viral essay｜Daily Observation · Deep Thinking" };</script><script>(function(){
+  "use strict";
+  /* Bilingual toggle (Plan A pattern, as approved in the sample):
+     paired .lz (Chinese, verbatim) / .le (English) blocks; CSS keyed on
+     <html data-lang> hides the inactive language; the choice persists in
+     localStorage under "qdaily-lang" and defaults to Chinese.
+     A "qdaily-lang" event is dispatched so dynamic UI can re-render. */
+  var KEY = "qdaily-lang";
+  var PH = {
+    srcUrl: { zh: ["粘贴一条外部信源链接（http/https）", "信源链接"],
+              en: ["Paste a link to an external source (http/https)", "Source link"] },
+    srcTitle: { zh: ["标题（可选，不填用域名）", "标题（可选）"],
+                en: ["Title (optional — the domain is used if left blank)", "Title (optional)"] },
+    codeInput: { zh: ["邀请码", "邀请码"],
+                 en: ["Invite code", "Invite code"] }
+  };
+  function setLang(l, persist){
+    document.documentElement.setAttribute("data-lang", l);
+    document.documentElement.setAttribute("lang", l === "en" ? "en" : "zh-CN");
+    if (persist !== false) {
+      try { localStorage.setItem(KEY, l); } catch (e) {}
+    }
+    var bz = document.getElementById("btn-zh"), be = document.getElementById("btn-en");
+    if (bz) bz.setAttribute("aria-pressed", l === "zh" ? "true" : "false");
+    if (be) be.setAttribute("aria-pressed", l === "en" ? "true" : "false");
+    Object.keys(PH).forEach(function(id){
+      var el = document.getElementById(id);
+      if (el) { el.placeholder = PH[id][l][0]; el.setAttribute("aria-label", PH[id][l][1]); }
+    });
+    if (window.__QD_TITLES) document.title = window.__QD_TITLES[l];
+    document.dispatchEvent(new CustomEvent("qdaily-lang", { detail: l }));
+  }
+  var qLang = null;
+  try { qLang = new URLSearchParams(window.location.search).get("lang"); } catch (e) {}
+  var saved = "zh";
+  if (qLang === "zh" || qLang === "en") {
+    saved = qLang;
+  } else {
+    try { saved = localStorage.getItem(KEY) || "zh"; } catch (e) {}
+  }
+  if (saved !== "en") saved = "zh";
+  var bz = document.getElementById("btn-zh"), be = document.getElementById("btn-en");
+  if (bz) bz.addEventListener("click", function(){ setLang("zh", true); });
+  if (be) be.addEventListener("click", function(){ setLang("en", true); });
+  /* every close button inside a dialog (both languages) closes its dialog */
+  document.querySelectorAll("dialog [data-close]").forEach(function(b){
+    b.addEventListener("click", function(){ var d = b.closest("dialog"); if (d) d.close(); });
+  });
+  setLang(saved, false);
+})();
+</script><script>(function(){var b=document.getElementById("menuToggle"),d=document.getElementById("mobileDrawer");if(!b||!d)return;b.addEventListener("click",function(){var o=b.getAttribute("aria-expanded")==="true";b.setAttribute("aria-expanded",o?"false":"true");d.hidden=o;});})();</script></body>
+</html>

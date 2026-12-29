@@ -2,6 +2,24 @@
   "schema_version": "1.0",
   "items": [
     {
+      "id": "post-14",
+      "published_at": "2026-12-29",
+      "url": "posts/14/",
+      "title": {
+        "zh": "AI 会抢走我的工作吗？——从冯骥那篇刷屏长文，说几句普通人能用上的话",
+        "en": "Will AI Take My Job? — A few practical takeaways for ordinary people from Feng Ji's viral essay"
+      },
+      "summary": {
+        "zh": "冯骥那篇刷屏长文说：这次 AI 抢的是脑力活，人没地方跑了。这篇文章说，这话对了一半——坐在电脑前跟文件打交道的活确实最先被冲，但最先难受的是刚入行的人，不是明天人人都失业。普通人没有那么被动，可找出路会比以前更挤。最后给四件马上能开始的事：用 AI 解决一件手头的小事、学会把问题说清楚、练 AI 短时间替不掉的本事、给自己留一条不靠工资的线。",
+        "en": "Feng Ji's viral long essay argues that this time AI is coming for cognitive work, leaving people nowhere to run. This piece says that's only half right: desk jobs spent working with files at a computer really are the first to take a hit, but entry-level workers feel the squeeze first—not everyone losing their job tomorrow. Ordinary people aren't that helpless, though finding a way out will be more crowded than before. It closes with four things you can start right away: use AI to solve one small task at hand, learn to state problems clearly, build skills AI can't replace anytime soon, and keep a path open that doesn't depend on a paycheck."
+      },
+      "image": "assets/long/post-14.webp",
+      "image_alt": {
+        "zh": "米色孟菲斯贴纸风格的编辑插画：三枚圆形徽章一字排开——左边青色徽章里是一台红色笔记本电脑，屏幕后探出一个粉色小机器人；中间黄色徽章里是一把扳手和一把锤子；右边珊瑚色徽章里是一块双向指路牌；右上角一个背着黄色工具包的小人正迈步向前；无文字、无品牌标志、非真人肖像。",
+        "en": "Editorial illustration in a beige Memphis sticker style featuring three circular badges lined up in a row: the teal badge on the left shows a red laptop with a small pink robot peeking out from behind the screen; the yellow badge in the middle holds a wrench and a hammer; the coral badge on the right shows a two-way signpost. In the upper-right corner, a small figure with a yellow tool bag on their back strides forward. No text, no brand logos, and no real-person portraits."
+      }
+    },
+    {
       "id": "post-13",
       "published_at": "2026-12-26",
       "url": "posts/13/",
