@@ -2,6 +2,24 @@
   "schema_version": "1.0",
   "items": [
     {
+      "id": "post-15",
+      "published_at": "2026-12-29",
+      "url": "posts/15/",
+      "title": {
+        "zh": "我们反对 Anthropic 这套双重标准——外面用 Claude 做研究被挡，它自己照用",
+        "en": "We oppose Anthropic's double standard—outside research on Claude gets blocked while Anthropic keeps using it"
+      },
+      "summary": {
+        "zh": "教 AI 读中文，你想请新版 Claude 帮你比比两种读法，为什么得换旧版？同样的事放在 Anthropic 公司里做，却用不着换。把两边要等的日子一比，就知道我们为什么反对这条规矩。",
+        "en": "When teaching an AI to read Chinese, why should you be forced onto an older version of Claude just to compare two ways of reading it? Inside Anthropic, the exact same work requires no downgrade at all. Compare how long each side has to wait, and it is obvious why we oppose this rule."
+      },
+      "image": "",
+      "image_alt": {
+        "zh": "",
+        "en": ""
+      }
+    },
+    {
       "id": "post-14",
       "published_at": "2026-12-29",
       "url": "posts/14/",
