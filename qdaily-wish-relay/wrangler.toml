@@ -1,0 +1,42 @@
+# qdaily-wish-relay — Cloudflare Worker 配置模板
+# 注意：本期仅交付源码与配置模板，尚未部署上线！
+# 请先按仓库根目录 CF-CHECKLIST.md 完成 Cloudflare 后台配置并回填占位符。
+
+name = "qdaily-wish-relay"
+main = "src/index.js"
+compatibility_date = "2026-12-01"
+
+# 自定义子域路由（完成 CF-CHECKLIST.md 第 5 步后取消注释启用）
+# 启用后前端 WISH_API_URL 指向 https://wish.yygdao.com/submit
+# routes = [
+#   { pattern = "wish.yygdao.com", custom_domain = true }
+# ]
+
+# 防丢单暂存账本 KV（通过 `npx wrangler kv namespace create WISH_BUFFER` 或控制台创建后回填）
+[[kv_namespaces]]
+binding = "WISH_BUFFER"
+id = "REPLACE_WITH_KV_NAMESPACE_ID"
+
+# Cloudflare 原生 Email Routing 发信绑定（仅允许发往已在 CF 后台 Verified 的目标地址）
+[[send_email]]
+name = "SEND_EMAIL"
+destination_address = "gunson@muse.ai"
+
+# 非敏感运行变量（默认不配置 EXTRA_ALLOWED_ORIGIN，仅放行 https://qdaily.yygdao.com）
+[vars]
+MAIL_FROM = "wish-noreply@yygdao.com"
+MAIL_TO = "gunson@muse.ai"
+
+# 定时补发任务：每 30 分钟扫描 WISH_BUFFER 中的 pending 记录重试投递
+[triggers]
+crons = ["*/30 * * * *"]
+
+# ------------------------------------------------------------------------------
+# 敏感密钥（严禁写入此文件或 Git！部署前通过 wrangler secret put 注入）：
+#   npx wrangler secret put TURNSTILE_SECRET_KEY
+#   npx wrangler secret put IP_HASH_SALT
+#
+# 本地联调期如需临时放行预览源，可在 .dev.vars 或后台环境变量临时设置：
+#   EXTRA_ALLOWED_ORIGIN = "http://localhost:8080"
+# 上线生产环境前务必移除！
+# ------------------------------------------------------------------------------

@@ -147,33 +147,38 @@ function hlRestartTimer(){
   hlTimer = setInterval(function(){ hlGo(hlIndex + 1); }, 7000);
 }
 
-/* 双语文案表（点单契约 + AI 技巧详情） */
+/* 双语文案表（AI 许愿池 + AI 技巧详情） */
 var STR = {
   zh: {
-    viewAll: function(n){ return "看全部（共 " + n + " 条）"; },
-    sourcePrefix: "来自：",
-    fromFeed: "来自 ",
-    unknownSource: "未知来源",
-    srcManual: "手动添加",
-    btnDeep: "写成长文", btnShare: "写成简短摘要", btnSkip: "跳过",
-    typeDeep: "长文", typeShare: "简短摘要",
-    badgeCand: "可以点", badgeManual: "你贴的链接",
-    errLink: "链接格式不对：请粘贴一条以 http:// 或 https:// 开头的完整链接。",
-    noneYet: "暂无",
-    submitOrder: "提交订单", submitting: "提交中…", resubmit: "重新提交",
-    codeEmpty: "先填邀请码再提交。",
-    codeWrong: "邀请码不对，请重新填写；也可以点「放弃下单」关掉弹窗。",
-    submitFailStatus: function(s){ return "提交失败（" + s + "），可以重试，或点「放弃下单」关掉弹窗。"; },
-    submitFailNet: "提交失败：网络问题，可以重试，或点「放弃下单」关掉弹窗。",
-    orderOk: function(n){ return "已下单，订单号 #" + n + "。"; },
-    feedLoading: "正在把可以点的文章和视频搬过来，稍等一下…",
-    feedError: "这份名单没加载出来，可能是网络问题。你贴的链接不受影响。",
-    feedUpdated: function(when){ return "这份名单最后更新：" + when + "（北京时间）。"; },
-    feedInvalid: function(n){ return "有 " + n + " 条还没标好能不能点，先不放出来，后台会查。"; },
+    /* 愿望墙与许愿表单 */
+    wishLoading: "正在把愿望墙搬过来，稍等一下…",
+    wishError: "愿望墙没加载出来，可能是网络问题。你仍可以先投下愿望。",
+    wishUpdated: function(when){ return "愿望墙最后更新：" + when + "（北京时间）。"; },
+    viewAllWishes: function(n){ return "看全部愿望（共 " + n + " 条）"; },
+    badgeFulfilled: "已实现",
+    readGuide: "看解答 →",
+    badgeDoing: "正在做",
+    fmtTip: "技巧",
+    fmtLong: "长文",
+    errWishLen: "愿望一句话必填，长度需在 4 到 120 个字符之间。",
+    errSceneLen: "场景必填，长度需在 10 到 1500 个字符之间。",
+    errGoalLen: "希望的结果必填，长度需在 4 到 800 个字符之间。",
+    errTriedLen: "试过的办法不能超过 800 个字符。",
+    errContactLen: "联系方式不能超过 120 个字符。",
+    errConsent: "请先勾选同意脱敏改编成文后再提交。",
+    errTurnstile: "请先完成人机验证再提交（若验证组件未加载，请刷新页面重试）。",
+    wishSubmitting: "提交中…",
+    wishSubmitBtn: "投进许愿池",
+    errRateLimit: "提交太频繁（429），请稍后再试。",
+    errPayloadLarge: "内容过长（超过 16KB），请精简后再试。",
+    errSubmitStatus: function(s){ return "提交失败（" + s + "），请稍后重试。"; },
+    errSubmitNet: "提交失败：网络异常，请稍后重试。",
+    wishAgainCooldown: function(sec){ return "再许一个（" + sec + "s）"; },
+    wishAgainBtn: "再许一个",
     /* 技巧四段严格定名 */
     sec1: "先说结论", sec2: "拆开看就这么点事", sec3: "适合什么情况", sec4: "现在就试",
     tocTitle: "这篇讲什么", statusTitle: "这篇怎么来的",
-    backTips: "← 返回技巧", backHome: "返回首页", goArchive: "看全部长文", goPool: "去点单",
+    backTips: "← 返回技巧", backHome: "返回首页", goArchive: "看全部长文", goPool: "去许愿",
     seeHow: "看看怎么做 →", tryStep1: "现在就试第一步 ↓", viewSteps: "查看步骤 ↓",
     origin_editorial_adapted: "我们改写过", origin_adapted_method: "按原方法整理", origin_original: "原文里的话",
     verify_unverified: "我们还没试过", verify_editorial_tested: "我们真试过", verify_original_demo: "原文里演示过",
@@ -190,7 +195,7 @@ var STR = {
     stOriginLbl: "这些话从哪来", stVerifyLbl: "我们试过没有", stPubLbl: "现在能看吗",
     pubStatePub: "已经发出来",
     emptyTitle: "第一批 AI 技巧还在写",
-    emptyDesc: "写好、试过，中英文都齐了才会放出来。你可以先看长文，或者回首页点一单。",
+    emptyDesc: "写好、试过，中英文都齐了才会放出来。你可以先看长文，或者回首页许个愿。",
     loadTitle: "正在把 AI 技巧搬过来，稍等一下…",
     errTitle: "技巧没加载出来",
     errDesc: "可能是网络问题，点下面再试一次。",
@@ -199,29 +204,34 @@ var STR = {
     unpubDesc: "可能还没发出来，也可能是链接写错了。"
   },
   en: {
-    viewAll: function(n){ return "See all (" + n + " in total)"; },
-    sourcePrefix: "Source: ",
-    fromFeed: "From ",
-    unknownSource: "Unknown source",
-    srcManual: "Added manually",
-    btnDeep: "Write a long read", btnShare: "Write a short summary", btnSkip: "Skip",
-    typeDeep: "Long read", typeShare: "Short summary",
-    badgeCand: "You can order this", badgeManual: "Your link",
-    errLink: "That link doesn’t look right: please paste a complete link starting with http:// or https://.",
-    noneYet: "None yet",
-    submitOrder: "Submit order", submitting: "Submitting…", resubmit: "Submit again",
-    codeEmpty: "Enter the invite code before submitting.",
-    codeWrong: "That invite code isn’t right — please enter it again, or click “Cancel order” to close this dialog.",
-    submitFailStatus: function(s){ return "Submission failed (" + s + "). You can try again, or click “Cancel order” to close this dialog."; },
-    submitFailNet: "Submission failed: a network problem. You can try again, or click “Cancel order” to close this dialog.",
-    orderOk: function(n){ return "Order placed, order number #" + n + "."; },
-    feedLoading: "Loading the articles and videos you can order…",
-    feedError: "This list did not load — probably the network. Links you paste still work.",
-    feedUpdated: function(when){ return "This list was last updated " + when + " (Beijing time)."; },
-    feedInvalid: function(n){ return n + (n === 1 ? " item is" : " items are") + " not marked yet, so we are holding " + (n === 1 ? "it" : "them") + " back while we check."; },
+    /* Wish Wall & Form */
+    wishLoading: "Loading the wish wall…",
+    wishError: "The wish wall did not load — probably the network. You can still submit a wish above.",
+    wishUpdated: function(when){ return "Wish wall last updated " + when + " (Beijing time)."; },
+    viewAllWishes: function(n){ return "See all wishes (" + n + ")"; },
+    badgeFulfilled: "Fulfilled",
+    readGuide: "Read guide →",
+    badgeDoing: "In progress",
+    fmtTip: "Tip",
+    fmtLong: "Long read",
+    errWishLen: "Your wish in one line is required and must be 4 to 120 characters.",
+    errSceneLen: "The scenario is required and must be 10 to 1500 characters.",
+    errGoalLen: "Desired outcome is required and must be 4 to 800 characters.",
+    errTriedLen: "What you tried so far must be 800 characters or fewer.",
+    errContactLen: "Contact info must be 120 characters or fewer.",
+    errConsent: "Please check the consent box before submitting.",
+    errTurnstile: "Please complete the verification check first (if it did not load, refresh the page and try again).",
+    wishSubmitting: "Submitting…",
+    wishSubmitBtn: "Drop into the wish pool",
+    errRateLimit: "Too many submissions (429). Please try again later.",
+    errPayloadLarge: "Your submission is too large (over 16KB). Please shorten it and try again.",
+    errSubmitStatus: function(s){ return "Submission failed (" + s + "). Please try again later."; },
+    errSubmitNet: "Submission failed: a network error. Please try again later.",
+    wishAgainCooldown: function(sec){ return "Make another wish (" + sec + "s)"; },
+    wishAgainBtn: "Make another wish",
     sec1: "Key Takeaway", sec2: "How It Works", sec3: "When to Use It", sec4: "Try It Now",
     tocTitle: "In this piece", statusTitle: "How this piece was made",
-    backTips: "← Back to tips", backHome: "Back to Home", goArchive: "See all long reads", goPool: "Place an order",
+    backTips: "← Back to tips", backHome: "Back to Home", goArchive: "See all long reads", goPool: "Make a wish",
     seeHow: "See How to Try It →", tryStep1: "Try Step 1 Now ↓", viewSteps: "View Steps ↓",
     origin_editorial_adapted: "We rewrote it", origin_adapted_method: "Based on the original method", origin_original: "Words from the original",
     verify_unverified: "We have not tried it", verify_editorial_tested: "We tried it", verify_original_demo: "Shown in the original",
@@ -238,7 +248,7 @@ var STR = {
     stOriginLbl: "Where the words came from", stVerifyLbl: "Did we try it?", stPubLbl: "Can you read it now?",
     pubStatePub: "Out now",
     emptyTitle: "The first AI tips are still being written",
-    emptyDesc: "We put them out after writing, trying them, and finishing both languages. Read a long piece or place an order on the home page.",
+    emptyDesc: "We put them out after writing, trying them, and finishing both languages. Read a long piece or make a wish on the home page.",
     loadTitle: "Loading AI Tips, just a moment…",
     errTitle: "The tips did not load",
     errDesc: "It may be the network. Try again.",
@@ -869,82 +879,67 @@ function loadLong(){
 }
 loadLong();
 
-/* ③ 点单台（状态写在 feed.json 里，页面不猜） */
-/* 每条候选的状态由生产端写进 feed.json 的 candidate_status，只认这三个值：
-   show＝放出来可以点；hold＝先压着；exclude＝不进点单台。
-   缺了或写了别的值＝invalid：不显示、不装作压着，页面明说有几条没标好，
-   管线校验（daily-observation-orders/validate_site_data.py）会在提交前直接拦下报警。 */
-var CANDIDATE_STATUSES = ["show", "hold", "exclude"];
-var SRC_MANUAL = "手动添加";
-var manualFeedItems = typeof WeakSet === "function" ? new WeakSet() : null;
-function isManualFeedItem(item){
-  return !!(item && manualFeedItems && manualFeedItems.has(item));
-}
-function candidateStatus(item){
-  if (!item) return "invalid";
-  if (isManualFeedItem(item)) return "show";
-  return CANDIDATE_STATUSES.indexOf(item.candidate_status) >= 0 ? item.candidate_status : "invalid";
-}
-var feedLoadState = "loading"; /* loading | ready | error */
-var feedUpdatedAt = "";
-var feedInvalidCount = 0;
+/* ③ AI 许愿池（许愿表单 + 愿望墙） */
+var WISH_API_URL = "https://wish.yygdao.com/submit";
+/* 占位常量：按 CF-CHECKLIST.md 创建 Turnstile 站点后替换为真实 Site Key */
+var TURNSTILE_SITE_KEY = "0x4AAAAAAA_REPLACE_WITH_TURNSTILE_SITE_KEY";
 
-var form = document.getElementById("addForm");
-var urlInput = document.getElementById("srcUrl");
-var titleInput = document.getElementById("srcTitle");
-var err = document.getElementById("formErr");
-var feed = document.getElementById("feedList");
-var feedEmpty = document.getElementById("feedEmpty");
-var feedAll = document.getElementById("feedAll");
-var feedMore = document.getElementById("feedMore");
-var feedDialog = document.getElementById("feedDialog");
-var feedItems = [];
-var deepDone = document.getElementById("deepDone");
-var shareDone = document.getElementById("shareDone");
-var counts = { deep: 0, share: 0, skip: 0 };
-var doneItems = { deep: [], share: [] };
+var wishLoadState = "loading"; /* loading | ready | error */
+var wishUpdatedAt = "";
+var wishItems = [];
 var detailDialogTrigger = null;
-var codeModalTrigger = null;
 
-function refreshCounts(){
-  if (!form) return;
-  document.getElementById("deepCount").textContent = counts.deep;
-  document.getElementById("shareCount").textContent = counts.share;
-  document.getElementById("skipCount").textContent = counts.skip;
-  var skEn = document.getElementById("skipCountEn");
-  if (skEn) skEn.textContent = counts.skip;
+var wishForm = document.getElementById("wishForm");
+var wishTitleInput = document.getElementById("wishTitle");
+var wishSceneInput = document.getElementById("wishScene");
+var wishGoalInput = document.getElementById("wishGoal");
+var wishTriedInput = document.getElementById("wishTried");
+var wishContactInput = document.getElementById("wishContact");
+var wishConsentInput = document.getElementById("wishConsent");
+var wishHpInput = document.getElementById("wishHp");
+var turnstileBox = document.getElementById("turnstileBox");
+var wishErrEl = document.getElementById("wishErr");
+var wishSubmitBtn = document.getElementById("wishSubmit");
+var wishOkBox = document.getElementById("wishOk");
+var wishAgainBtn = document.getElementById("wishAgain");
+var wishStateBox = document.getElementById("wishState");
+var wishListEl = document.getElementById("wishList");
+var wishEmptyEl = document.getElementById("wishEmpty");
+var wishMoreBtn = document.getElementById("wishMore");
+var wishAllEl = document.getElementById("wishAll");
+
+var turnstileWidgetId = null;
+var turnstileToken = "";
+var wishSubmitting = false;
+var wishErrKey = "";
+var wishErrArg = null;
+var wishCooldownSec = 0;
+var wishCooldownTimer = null;
+
+function safeWishArticleUrl(raw){
+  if (typeof raw !== "string") return null;
+  var s = raw.trim();
+  if (!s) return null;
+  if (/^https?:\/\//i.test(s)) return safeHttpUrl(s);
+  if (/^\/\//.test(s) || /[:\\]/.test(s) || /[\u0000-\u001f\u007f]/.test(s)) return null;
+  if (!/^[A-Za-z0-9/?=&\-_.]+$/.test(s)) return null;
+  var cleaned = s.replace(/^\.?\//, "");
+  if (!cleaned || cleaned.indexOf("..") !== -1) return null;
+  return ROOT + cleaned;
 }
-function renderDoneList(ul, items){
-  ul.replaceChildren();
-  if (!items.length) {
-    ul.appendChild(el("li", "none", t("noneYet")));
-    return;
+
+function charLen(s){
+  return Array.from(String(s || "")).length;
+}
+
+function utf8ByteLength(s){
+  if (typeof TextEncoder === "function") {
+    return new TextEncoder().encode(s).length;
   }
-  items.forEach(function(it){
-    var li = el("li");
-    li.appendChild(el("strong", "", it.title));
-    li.appendChild(document.createElement("br"));
-    var safeDoneUrl = safeHttpUrl(it.url);
-    if (safeDoneUrl) {
-      var a = el("a", "", t("sourcePrefix") + safeDoneUrl);
-      a.href = safeDoneUrl; a.target = "_blank"; a.rel = "noopener";
-      li.appendChild(a);
-    } else {
-      li.appendChild(el("span", "", t("sourcePrefix") + String(it.url || "")));
-    }
-    ul.appendChild(li);
-  });
+  return unescape(encodeURIComponent(s)).length;
 }
-function renderDone(){
-  if (!form) return;
-  renderDoneList(deepDone, doneItems.deep);
-  renderDoneList(shareDone, doneItems.share);
-}
-function addDone(kind, title, url){
-  doneItems[kind].push({ title: title, url: url });
-  renderDone();
-}
-function formatFeedUpdated(iso){
+
+function formatWishUpdated(iso){
   var d = new Date(iso);
   if (isNaN(d.getTime())) return "";
   try {
@@ -954,54 +949,53 @@ function formatFeedUpdated(iso){
     }).format(d);
   } catch (ex) { return String(iso).slice(0, 16).replace("T", " "); }
 }
-function renderFeedState(){
-  var box = document.getElementById("feedState");
-  if (!box) return;
-  box.replaceChildren();
-  if (feedLoadState === "loading") {
-    box.appendChild(el("p", "pool-note", t("feedLoading")));
-  } else if (feedLoadState === "error") {
-    var card = el("div", "state-card feed-state-card");
-    card.appendChild(el("p", "", t("feedError")));
-    var btn = el("button", "btn coral", t("retryBtn"));
-    btn.type = "button";
-    btn.id = "feedRetry";
-    btn.addEventListener("click", loadFeed);
-    card.appendChild(btn);
-    box.appendChild(card);
-  } else {
-    var when = formatFeedUpdated(feedUpdatedAt);
-    if (when) box.appendChild(el("p", "pool-note", t("feedUpdated")(when)));
-    if (feedInvalidCount > 0) box.appendChild(el("p", "pool-note feed-invalid", t("feedInvalid")(feedInvalidCount)));
+
+function showWishErr(key, arg){
+  wishErrKey = key || "";
+  wishErrArg = arg;
+  if (!wishErrEl) return;
+  if (!wishErrKey) {
+    wishErrEl.textContent = "";
+    wishErrEl.style.display = "none";
+    return;
   }
+  var v = t(wishErrKey);
+  wishErrEl.textContent = typeof v === "function" ? v(wishErrArg) : (v || "");
+  wishErrEl.style.display = "block";
 }
-function renderFeeds(){
-  if (!form) return;
-  renderFeedState();
-  var latest = feedItems.filter(function(it){ return candidateStatus(it) === "show"; }).slice(0, 20);
-  feed.replaceChildren.apply(feed, latest.slice(0, 10).map(makeFeedItem));
-  feedAll.replaceChildren.apply(feedAll, latest.map(makeFeedItem));
-  /* 真空才说空：加载中/失败时由上面的状态区说话，不冒充没内容 */
-  var reallyEmpty = feedLoadState === "ready" && latest.length === 0;
-  feedEmpty.hidden = !reallyEmpty;
-  document.getElementById("feedAllEmpty").hidden = !reallyEmpty;
-  document.getElementById("feedLimit").hidden = feedItems.filter(function(it){ return candidateStatus(it) === "show"; }).length <= latest.length;
-  feedMore.hidden = feedLoadState !== "ready" && latest.length === 0;
-  feedMore.textContent = t("viewAll")(latest.length);
-}
-function removeFeedItem(item){
-  var index = feedItems.indexOf(item);
-  if (index === -1) return;
-  var list = feedDialog.open ? feedAll : feed;
-  var restoreFocus = list.contains(document.activeElement);
-  feedItems.splice(index, 1);
-  renderFeeds();
-  if (restoreFocus) {
-    var next = list.children[Math.min(index, list.children.length - 1)];
-    var fallback = feedDialog.open ? feedDialog.querySelector("[data-close]") : feedMore;
-    (next ? next.querySelector(".b-deep") : fallback).focus({ preventScroll: true });
+
+function syncWishControls(){
+  if (wishSubmitBtn) {
+    wishSubmitBtn.disabled = wishSubmitting;
+    wishSubmitBtn.textContent = wishSubmitting ? t("wishSubmitting") : t("wishSubmitBtn");
   }
+  if (wishAgainBtn) {
+    if (wishCooldownSec > 0) {
+      wishAgainBtn.disabled = true;
+      wishAgainBtn.textContent = t("wishAgainCooldown")(wishCooldownSec);
+    } else {
+      wishAgainBtn.disabled = false;
+      wishAgainBtn.textContent = t("wishAgainBtn");
+    }
+  }
+  if (wishErrKey) showWishErr(wishErrKey, wishErrArg);
 }
+
+function startWishCooldown(){
+  if (wishCooldownTimer) { clearInterval(wishCooldownTimer); wishCooldownTimer = null; }
+  wishCooldownSec = 10;
+  syncWishControls();
+  wishCooldownTimer = setInterval(function(){
+    wishCooldownSec -= 1;
+    if (wishCooldownSec <= 0) {
+      wishCooldownSec = 0;
+      clearInterval(wishCooldownTimer);
+      wishCooldownTimer = null;
+    }
+    syncWishControls();
+  }, 1000);
+}
+
 function onBackdropClick(dialog, close){
   dialog.addEventListener("click", function(e){
     if (e.target !== dialog) return;
@@ -1029,188 +1023,247 @@ document.querySelectorAll("button[data-dialog]").forEach(function(button){
     dialog.scrollTop = 0;
   });
 });
-function makeFeedItem(item){
-  var li = el("li");
-  var badges = el("div", "feed-badges");
-  badges.appendChild(el("span", "tag coral", t("badgeCand")));
-  if (isManualFeedItem(item)) badges.appendChild(el("span", "tag sun", t("badgeManual")));
-  li.appendChild(badges);
 
-  var tt = el("div", "t", item.title);
-  tt.setAttribute("lang", "zh-CN");
-  li.appendChild(tt);
+function sortWishes(items){
+  return items.slice().sort(function(a, b){
+    var aRank = a.status === "fulfilled" ? 0 : 1;
+    var bRank = b.status === "fulfilled" ? 0 : 1;
+    if (aRank !== bRank) return aRank - bRank;
+    var aDate = String(aRank === 0 ? (a.fulfilled_at || "") : (a.selected_at || ""));
+    var bDate = String(bRank === 0 ? (b.fulfilled_at || "") : (b.selected_at || ""));
+    var dc = bDate.localeCompare(aDate);
+    if (dc !== 0) return dc;
+    return String(b.id || "").localeCompare(String(a.id || ""));
+  });
+}
 
-  var u = el("div", "u");
-  var safeItemUrl = safeHttpUrl(item.url);
-  if (safeItemUrl) {
-    var a = el("a", "", item.url);
-    a.href = safeItemUrl; a.target = "_blank"; a.rel = "noopener";
-    u.appendChild(a);
+function makeWishItem(item){
+  var isFulfilled = item.status === "fulfilled";
+  var li = el("li", "wish-card " + (isFulfilled ? "is-fulfilled" : "is-doing"));
+  var badges = el("div", "wish-badges");
+  var fmtLabel = item.format === "long" ? t("fmtLong") : t("fmtTip");
+  if (isFulfilled) {
+    badges.appendChild(el("span", "wish-badge is-fulfilled", t("badgeFulfilled")));
+    badges.appendChild(el("span", "tag muted", fmtLabel));
   } else {
-    u.textContent = String(item.url || "");
+    badges.appendChild(el("span", "wish-badge is-doing", t("badgeDoing") + " · " + fmtLabel));
   }
-  li.appendChild(u);
-
-  var srcName = isManualFeedItem(item) ? t("srcManual") : (item.source || t("unknownSource"));
-  li.appendChild(el("div", "u", t("fromFeed") + srcName + (item.date ? " · " + item.date : "")));
-
-  var acts = el("div", "acts");
-  function btn(label, cls, fn){
-    var b = el("button", cls, label);
-    b.type = "button";
-    b.addEventListener("click", fn);
-    return b;
+  li.appendChild(badges);
+  li.appendChild(el("p", "wish-text", pickText(item.wish)));
+  if (isFulfilled) {
+    var safeUrl = safeWishArticleUrl(item.article_url);
+    var titleText = pickText(item.article_title);
+    if (safeUrl) {
+      var a = el("a", "wish-link");
+      a.href = safeUrl;
+      a.appendChild(document.createTextNode((titleText ? titleText + " · " : "") + t("readGuide")));
+      li.appendChild(a);
+    }
   }
-  acts.appendChild(btn(t("btnDeep"), "b-deep", function(e){
-    codeModalTrigger = e.currentTarget;
-    openCodeDialog("深挖长文", item);
-  }));
-  acts.appendChild(btn(t("btnShare"), "b-share", function(e){
-    codeModalTrigger = e.currentTarget;
-    openCodeDialog("做成摘要", item);
-  }));
-  acts.appendChild(btn(t("btnSkip"), "b-skip", function(){
-    counts.skip++;
-    removeFeedItem(item);
-    refreshCounts();
-  }));
-  li.appendChild(acts);
   return li;
 }
 
-function loadFeed(){
-  if (!form) return;
-  feedLoadState = "loading";
-  renderFeeds();
-  fetch(ROOT + "feed.json", { cache: "no-store" })
+function renderWishState(){
+  if (!wishStateBox) return;
+  wishStateBox.replaceChildren();
+  if (wishLoadState === "loading") {
+    wishStateBox.appendChild(el("p", "pool-note", t("wishLoading")));
+  } else if (wishLoadState === "error") {
+    var card = el("div", "state-card feed-state-card");
+    card.appendChild(el("p", "", t("wishError")));
+    var btn = el("button", "btn coral", t("retryBtn"));
+    btn.type = "button";
+    btn.addEventListener("click", loadWishes);
+    card.appendChild(btn);
+    wishStateBox.appendChild(card);
+  } else {
+    var when = formatWishUpdated(wishUpdatedAt);
+    if (when) wishStateBox.appendChild(el("p", "pool-note", t("wishUpdated")(when)));
+  }
+}
+
+function renderWishWall(){
+  if (!wishListEl) return;
+  renderWishState();
+  var visible = wishItems.filter(function(item){
+    return item && (item.status === "fulfilled" || item.status === "in_progress") &&
+      item.wish && (item.wish.zh || item.wish.en);
+  });
+  var sorted = sortWishes(visible);
+  wishListEl.replaceChildren.apply(wishListEl, sorted.slice(0, 10).map(makeWishItem));
+  if (wishAllEl) {
+    wishAllEl.replaceChildren.apply(wishAllEl, sorted.map(makeWishItem));
+  }
+  var reallyEmpty = wishLoadState === "ready" && sorted.length === 0;
+  if (wishEmptyEl) wishEmptyEl.hidden = !reallyEmpty;
+  if (wishMoreBtn) {
+    wishMoreBtn.hidden = sorted.length <= 10;
+    wishMoreBtn.textContent = t("viewAllWishes")(sorted.length);
+  }
+}
+
+function loadWishes(){
+  if (!wishListEl) return;
+  wishLoadState = "loading";
+  renderWishWall();
+  fetch(ROOT + "data/wishes.json", { cache: "no-store" })
     .then(function(r){ if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
     .then(function(data){
-      if (!data || !Array.isArray(data.items)) throw new Error("Invalid feed schema");
-      feedUpdatedAt = data.updated_at || "";
-      feedInvalidCount = 0;
-      /* 重试成功时换掉旧的服务端条目，自己贴的链接留着 */
-      feedItems = feedItems.filter(isManualFeedItem);
-      data.items.forEach(function(item){
-        if (!item || !item.title || !item.url) { feedInvalidCount++; return; }
-        if (candidateStatus(item) === "invalid") { feedInvalidCount++; return; }
-        feedItems.push(item);
-      });
-      feedLoadState = "ready";
-      renderFeeds();
+      if (!data || !Array.isArray(data.items)) throw new Error("Invalid wishes schema");
+      wishUpdatedAt = data.updated_at || "";
+      wishItems = data.items;
+      wishLoadState = "ready";
+      renderWishWall();
     })
     .catch(function(){
-      feedLoadState = "error";
-      renderFeeds();
+      wishLoadState = "error";
+      renderWishWall();
     });
 }
-loadFeed();
+loadWishes();
 
-if (form) form.addEventListener("submit", function(e){
-  e.preventDefault();
-  err.style.display = "none";
-  var raw = urlInput.value.trim();
-  var parsed = null;
-  try { parsed = new URL(raw); } catch (ex) { parsed = null; }
-  if (!parsed || (parsed.protocol !== "http:" && parsed.protocol !== "https:")) {
-    err.textContent = t("errLink");
-    err.style.display = "block";
-    urlInput.focus();
-    return;
-  }
-  var title = titleInput.value.trim() || parsed.hostname;
-  var manualItem = { title: title, url: parsed.href, source: SRC_MANUAL };
-  if (manualFeedItems) manualFeedItems.add(manualItem);
-  feedItems.unshift(manualItem);
-  urlInput.value = "";
-  titleInput.value = "";
-  renderFeeds();
-});
-
-var RELAY_URL = "https://daily-observation-relay.bonapartechen.workers.dev";
-function orderMsg(text, isErr){
-  var m = document.getElementById("orderMsg");
-  m.textContent = text;
-  m.style.display = "block";
-  m.style.color = isErr ? "var(--coral)" : "";
-}
-var pendingOrder = null;
-var codeModal = document.getElementById("codeModal");
-var codeInput = document.getElementById("codeInput");
-var codeErr = document.getElementById("codeErr");
-var codeOk = document.getElementById("codeOk");
-
-function openCodeDialog(type, item){
-  pendingOrder = { type: type, title: item.title, url: item.url, item: item };
-  document.getElementById("codeModalSub").textContent = (type === "深挖长文" ? t("typeDeep") : t("typeShare")) + " · " + item.title;
-  codeInput.value = "";
-  codeErr.style.display = "none";
-  codeOk.disabled = false;
-  codeOk.textContent = t("submitOrder");
-  codeModal.showModal();
-  codeInput.focus();
-}
-function closeCodeDialog(){
-  codeInput.value = "";
-  codeModal.close();
-  pendingOrder = null;
-  if (codeModalTrigger && typeof codeModalTrigger.focus === "function") {
-    codeModalTrigger.focus();
-    codeModalTrigger = null;
-  }
-}
-function codeFail(text){
-  codeErr.textContent = text;
-  codeErr.style.display = "block";
-  codeOk.disabled = false;
-  codeOk.textContent = t("resubmit");
-  codeInput.select();
-}
-if (codeModal) {
-document.getElementById("codeCancel").addEventListener("click", closeCodeDialog);
-onBackdropClick(codeModal, closeCodeDialog);
-codeModal.addEventListener("cancel", function(e){ e.preventDefault(); closeCodeDialog(); });
-codeModal.addEventListener("keydown", function(e){
-  if (e.isComposing) return;
-  if (e.key === "Escape") { e.preventDefault(); closeCodeDialog(); }
-  if (e.key === "Enter" && e.target === codeInput) { e.preventDefault(); codeOk.click(); }
-});
-codeOk.addEventListener("click", function(){
-  if (!pendingOrder) return;
-  var code = codeInput.value.trim();
-  if (!code) { codeFail(t("codeEmpty")); return; }
-  codeErr.style.display = "none";
-  codeOk.disabled = true;
-  codeOk.textContent = t("submitting");
-  var order = pendingOrder;
-  fetch(RELAY_URL, {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ type: order.type, title: order.title, url: order.url, code: code })
-  }).then(function(r){
-    return r.json().catch(function(){ return {}; }).then(function(j){ return { status: r.status, j: j }; });
-  }).then(function(res){
-    if (res.status === 201 && res.j.ok) {
-      if (pendingOrder === order) {
-        closeCodeDialog();
-        if (feedDialog.open) feedDialog.close();
-      }
-      if (order.type === "深挖长文") { counts.deep++; addDone("deep", order.title, order.url); }
-      else { counts.share++; addDone("share", order.title, order.url); }
-      removeFeedItem(order.item);
-      refreshCounts();
-      orderMsg(t("orderOk")(res.j.number), false);
-    } else if (pendingOrder !== order) {
+/* Turnstile 显式挂载（避免 async defer 竞态，占位符时不抛未捕获异常） */
+function initTurnstile(){
+  if (!turnstileBox) return;
+  if (!TURNSTILE_SITE_KEY || TURNSTILE_SITE_KEY.indexOf("REPLACE_WITH") !== -1) return;
+  var tries = 0;
+  var maxTries = 20;
+  function tryRender(){
+    if (turnstileWidgetId !== null) return;
+    if (window.turnstile && typeof window.turnstile.render === "function") {
+      try {
+        turnstileWidgetId = window.turnstile.render(turnstileBox, {
+          sitekey: TURNSTILE_SITE_KEY,
+          callback: function(token){ turnstileToken = String(token || ""); },
+          "expired-callback": function(){ turnstileToken = ""; },
+          "error-callback": function(){ turnstileToken = ""; }
+        });
+      } catch (ex) {}
       return;
-    } else if (res.status === 403) {
-      codeFail(t("codeWrong"));
-    } else {
-      codeFail(t("submitFailStatus")(res.status));
     }
-  }).catch(function(){
-    if (pendingOrder === order) codeFail(t("submitFailNet"));
-  });
-});
+    tries += 1;
+    if (tries < maxTries) setTimeout(tryRender, 500);
+  }
+  tryRender();
+}
+initTurnstile();
 
+function resetTurnstile(){
+  turnstileToken = "";
+  if (turnstileWidgetId !== null && window.turnstile && typeof window.turnstile.reset === "function") {
+    try { window.turnstile.reset(turnstileWidgetId); } catch (ex) {}
+  }
+}
+
+if (wishAgainBtn) {
+  wishAgainBtn.addEventListener("click", function(){
+    if (wishCooldownSec > 0) return;
+    if (wishOkBox) wishOkBox.hidden = true;
+    if (wishForm) wishForm.hidden = false;
+    showWishErr("");
+    if (wishTitleInput) wishTitleInput.focus();
+  });
+}
+
+if (wishForm) {
+  wishForm.addEventListener("submit", function(e){
+    e.preventDefault();
+    if (wishSubmitting) return;
+    showWishErr("");
+
+    var wish = wishTitleInput ? wishTitleInput.value.trim() : "";
+    var scene = wishSceneInput ? wishSceneInput.value.trim() : "";
+    var goal = wishGoalInput ? wishGoalInput.value.trim() : "";
+    var tried = wishTriedInput ? wishTriedInput.value.trim() : "";
+    var contact = wishContactInput ? wishContactInput.value.trim() : "";
+    var consent = !!(wishConsentInput && wishConsentInput.checked);
+    var hp = wishHpInput ? wishHpInput.value : "";
+
+    var wLen = charLen(wish);
+    if (wLen < 4 || wLen > 120) {
+      showWishErr("errWishLen");
+      if (wishTitleInput) wishTitleInput.focus();
+      return;
+    }
+    var sLen = charLen(scene);
+    if (sLen < 10 || sLen > 1500) {
+      showWishErr("errSceneLen");
+      if (wishSceneInput) wishSceneInput.focus();
+      return;
+    }
+    var gLen = charLen(goal);
+    if (gLen < 4 || gLen > 800) {
+      showWishErr("errGoalLen");
+      if (wishGoalInput) wishGoalInput.focus();
+      return;
+    }
+    if (charLen(tried) > 800) {
+      showWishErr("errTriedLen");
+      if (wishTriedInput) wishTriedInput.focus();
+      return;
+    }
+    if (charLen(contact) > 120) {
+      showWishErr("errContactLen");
+      if (wishContactInput) wishContactInput.focus();
+      return;
+    }
+    if (!consent) {
+      showWishErr("errConsent");
+      if (wishConsentInput) wishConsentInput.focus();
+      return;
+    }
+    if (!turnstileToken) {
+      showWishErr("errTurnstile");
+      return;
+    }
+
+    var payload = JSON.stringify({
+      wish: wish,
+      scene: scene,
+      goal: goal,
+      tried: tried,
+      contact: contact,
+      consent: true,
+      lang: LANG,
+      hp: hp,
+      cf_turnstile_token: turnstileToken
+    });
+    if (utf8ByteLength(payload) > 16384) {
+      showWishErr("errPayloadLarge");
+      return;
+    }
+
+    wishSubmitting = true;
+    syncWishControls();
+    fetch(WISH_API_URL, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: payload
+    }).then(function(r){
+      return r.json().catch(function(){ return {}; }).then(function(j){ return { ok: r.ok, status: r.status, j: j }; });
+    }).then(function(res){
+      wishSubmitting = false;
+      syncWishControls();
+      if (res.ok && res.j && res.j.ok) {
+        wishForm.reset();
+        resetTurnstile();
+        showWishErr("");
+        wishForm.hidden = true;
+        if (wishOkBox) wishOkBox.hidden = false;
+        startWishCooldown();
+      } else if (res.status === 429) {
+        showWishErr("errRateLimit");
+      } else if (res.status === 413) {
+        showWishErr("errPayloadLarge");
+      } else {
+        showWishErr("errSubmitStatus", res.status);
+      }
+    }).catch(function(){
+      wishSubmitting = false;
+      syncWishControls();
+      showWishErr("errSubmitNet");
+    });
+  });
 }
 
 document.addEventListener("qdaily-lang", function(e){
@@ -1218,8 +1271,8 @@ document.addEventListener("qdaily-lang", function(e){
   hlUpdateLabels();
   renderRoute();
   renderLong();
-  renderFeeds();
-  renderDone();
+  renderWishWall();
+  syncWishControls();
 });
-refreshCounts();
+syncWishControls();
 })();

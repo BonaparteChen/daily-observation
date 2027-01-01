@@ -2,9 +2,26 @@
 "use strict";
 var KEY = "qdaily-lang";
 var PH = {
-  srcUrl: { zh: ["贴一个文章或视频链接", "信源链接"], en: ["Paste an article or video link", "Source link"] },
-  srcTitle: { zh: ["标题（可选，不填用域名）", "标题（可选）"], en: ["Title (optional — the domain is used if left blank)", "Title (optional)"] },
-  codeInput: { zh: ["邀请码", "邀请码"], en: ["Invite code", "Invite code"] }
+  wishTitle: {
+    zh: ["例：每天把群里几十条零散消息整理成待办太费劲", "愿望一句话"],
+    en: ["e.g., Turning dozens of scattered group messages into a daily to-do list takes forever", "Your wish in one line"]
+  },
+  wishScene: {
+    zh: ["说说你平时怎么处理这件事，哪一步最耗时或最容易出错", "场景（现在怎么做、卡在哪）"],
+    en: ["Walk us through your current routine and the step that slows you down or breaks", "The scenario (how you do it now & where you get stuck)"]
+  },
+  wishGoal: {
+    zh: ["你理想中希望 AI 帮你做到哪一步、交付什么样子", "希望的结果"],
+    en: ["What a genuinely helpful result from AI would look like for you", "Desired outcome"]
+  },
+  wishTried: {
+    zh: ["试过什么工具或提示词、哪里不好用", "试过的 AI 或办法（选填）"],
+    en: ["Tools, prompts, or workarounds you tried and why they fell short", "What you've tried so far (optional)"]
+  },
+  wishContact: {
+    zh: ["邮箱 / 微信号 / 小红书号（只用于成文后回访，绝不公开）", "联系方式（选填）"],
+    en: ["Email, WeChat, or Xiaohongshu ID (used only to notify you if published — never shared publicly)", "Contact info (optional)"]
+  }
 };
 var TITLES = { zh: document.body.dataset.titleZh || document.title, en: document.body.dataset.titleEn || document.title };
 function setLang(l, persist){
