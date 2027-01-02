@@ -480,7 +480,7 @@ function renderTipDetail(tipId){
   var h1 = el("h1", "", pickText(item.title));
   hero.appendChild(h1);
   if (item.published_at) hero.appendChild(dateLine(item));
-  document.title = pickText(item.title) + (LANG === "en" ? " | Daily Observation" : "｜每日观察");
+  document.title = pickText(item.title) + (LANG === "en" ? " | Super AI" : "｜Super AI");
 
   /* 标题下单行来源元信息（不设第 5 大章节） */
   var srcLine = el("p", "tip-source-line");
