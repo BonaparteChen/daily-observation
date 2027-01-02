@@ -325,3 +325,18 @@ License: GPL-3+
  .
  On Debian systems, the complete text of the GNU General
  Public License version 3 can be found in "/usr/share/common-licenses/GPL-3".
+
+
+----------------------------------------------------------------------
+Additional Self-Hosted Webfonts (Memphis VI Reskin)
+----------------------------------------------------------------------
+
+1. Plus Jakarta Sans (variable woff2 subsets: latin, latin-ext)
+   Copyright (c) 2020 The Plus Jakarta Sans Project Authors
+   (https://github.com/tokotype/PlusJakartaSans)
+   License: SIL Open Font License, Version 1.1 (see full text above).
+
+2. JetBrains Mono (variable woff2 subsets: latin, latin-ext)
+   Copyright (c) 2020 JetBrains s.r.o.
+   (https://github.com/JetBrains/JetBrainsMono)
+   License: SIL Open Font License, Version 1.1 (see full text above).
