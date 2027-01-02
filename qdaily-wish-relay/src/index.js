@@ -422,7 +422,7 @@ async function handleFetch(request, env, ctx) {
   }
 
   // Strict field validation.
-  const validated = validatePayload(body);
+  const validated = validatePayload(body, { turnstileRequired: env.TURNSTILE_DISABLED !== "true" });
   if (!validated.ok) {
     return jsonResponse(
       400,
@@ -435,7 +435,7 @@ async function handleFetch(request, env, ctx) {
     return jsonResponse(500, { ok: false, error: "server_misconfigured" }, origin);
   }
 
-  if (!env.TURNSTILE_SECRET_KEY) {
+  if (env.TURNSTILE_DISABLED !== "true" && !env.TURNSTILE_SECRET_KEY) {
     return jsonResponse(500, { ok: false, error: "server_misconfigured" }, origin);
   }
 
@@ -470,16 +470,18 @@ async function handleFetch(request, env, ctx) {
     );
   }
 
-  // Verify Cloudflare Turnstile token server-side.
-  let turnstileOk = false;
-  try {
-    turnstileOk = await verifyTurnstile(
-      env.TURNSTILE_SECRET_KEY,
-      validated.data.cf_turnstile_token,
-      clientIp
-    );
-  } catch {
-    turnstileOk = false;
+  // Verify Cloudflare Turnstile token server-side (skipped while TURNSTILE_DISABLED=true).
+  let turnstileOk = env.TURNSTILE_DISABLED === "true";
+  if (!turnstileOk) {
+    try {
+      turnstileOk = await verifyTurnstile(
+        env.TURNSTILE_SECRET_KEY,
+        validated.data.cf_turnstile_token,
+        clientIp
+      );
+    } catch {
+      turnstileOk = false;
+    }
   }
   if (!turnstileOk) {
     return jsonResponse(400, { ok: false, error: "turnstile_failed" }, origin);

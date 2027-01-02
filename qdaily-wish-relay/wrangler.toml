@@ -8,14 +8,14 @@ compatibility_date = "2026-12-01"
 
 # 自定义子域路由（完成 CF-CHECKLIST.md 第 5 步后取消注释启用）
 # 启用后前端 WISH_API_URL 指向 https://wish.yygdao.com/submit
-# routes = [
-#   { pattern = "wish.yygdao.com", custom_domain = true }
-# ]
+routes = [
+  { pattern = "wish.yygdao.com", custom_domain = true }
+]
 
 # 防丢单暂存账本 KV（通过 `npx wrangler kv namespace create WISH_BUFFER` 或控制台创建后回填）
 [[kv_namespaces]]
 binding = "WISH_BUFFER"
-id = "REPLACE_WITH_KV_NAMESPACE_ID"
+id = "6334020f9b514483b7bca59e026c0d01"
 
 # Cloudflare 原生 Email Routing 发信绑定（仅允许发往已在 CF 后台 Verified 的目标地址）
 [[send_email]]
@@ -26,6 +26,7 @@ destination_address = "gunson@muse.ai"
 [vars]
 MAIL_FROM = "wish-noreply@yygdao.com"
 MAIL_TO = "gunson@muse.ai"
+TURNSTILE_DISABLED = "true"
 
 # 定时补发任务：每 30 分钟扫描 WISH_BUFFER 中的 pending 记录重试投递
 [triggers]

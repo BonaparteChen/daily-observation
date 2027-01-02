@@ -52,7 +52,8 @@ export function isHoneypotTriggered(body) {
  * @param {Record<string, unknown>} body
  * @returns {{ ok: true, data: { wish: string, scene: string, goal: string, tried: string, contact: string, consent: true, lang: "zh" | "en", cf_turnstile_token: string } } | { ok: false, error: string, field: string }}
  */
-export function validatePayload(body) {
+export function validatePayload(body, options = {}) {
+  const turnstileRequired = options.turnstileRequired !== false;
   if (body.consent !== true) {
     return { ok: false, error: "consent_required", field: "consent" };
   }
@@ -115,12 +116,12 @@ export function validatePayload(body) {
     }
   }
 
-  if (typeof body.cf_turnstile_token !== "string") {
+  if (turnstileRequired && typeof body.cf_turnstile_token !== "string") {
     return { ok: false, error: "turnstile_required", field: "cf_turnstile_token" };
   }
-  const token = cleanStr(body.cf_turnstile_token);
+  const token = typeof body.cf_turnstile_token === "string" ? cleanStr(body.cf_turnstile_token) : "";
   const tokenLen = codePointLength(token);
-  if (tokenLen < 1 || tokenLen > 2048) {
+  if ((turnstileRequired && tokenLen < 1) || tokenLen > 2048) {
     return { ok: false, error: "turnstile_required", field: "cf_turnstile_token" };
   }
 

@@ -880,7 +880,7 @@ function loadLong(){
 loadLong();
 
 /* ③ AI 许愿池（许愿表单 + 愿望墙） */
-var WISH_API_URL = "https://formsubmit.co/ajax/gunson@muse.ai";
+var WISH_API_URL = "https://wish.yygdao.com/submit";
 /* 占位常量：按 CF-CHECKLIST.md 创建 Turnstile 站点后替换为真实 Site Key */
 var TURNSTILE_SITE_KEY = "0x4AAAAAAA_REPLACE_WITH_TURNSTILE_SITE_KEY";
 
@@ -1226,10 +1226,8 @@ if (wishForm) {
       contact: contact,
       consent: true,
       lang: LANG,
-      _subject: "Qdaily 新愿望：" + wish.slice(0, 40),
-      _captcha: "false",
-      _template: "table",
-      _honey: hp
+      hp: hp,
+      cf_turnstile_token: turnstileToken
     });
     if (utf8ByteLength(payload) > 16384) {
       showWishErr("errPayloadLarge");
@@ -1240,14 +1238,14 @@ if (wishForm) {
     syncWishControls();
     fetch(WISH_API_URL, {
       method: "POST",
-      headers: { "Content-Type": "application/json", "Accept": "application/json" },
+      headers: { "Content-Type": "application/json" },
       body: payload
     }).then(function(r){
       return r.json().catch(function(){ return {}; }).then(function(j){ return { ok: r.ok, status: r.status, j: j }; });
     }).then(function(res){
       wishSubmitting = false;
       syncWishControls();
-      if (res.ok && res.j && (res.j.success === true || res.j.success === "true")) {
+      if (res.ok && res.j && res.j.ok) {
         wishForm.reset();
         resetTurnstile();
         showWishErr("");
