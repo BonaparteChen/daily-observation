@@ -42,7 +42,7 @@
 
   /* 页眉与导航 */
   .site-header{
-    position:sticky; top:0; z-index:90; background:#B8E818;
+    position:sticky; top:0; z-index:90; background:#2858D0;
     border-bottom:3px solid #1B1745;
   }
   .header-inner{
@@ -51,7 +51,7 @@
   }
   .brand{
     display:inline-flex; align-items:center; gap:10px; text-decoration:none;
-    color:var(--ink); flex:0 0 auto; min-height:44px;
+    color:#FFF6E9; flex:0 0 auto; min-height:44px;
   }
   .brand-mark{
     width:42px; height:42px; flex:0 0 42px; border-radius:50%;
@@ -64,11 +64,11 @@
   .nav-link{
     display:inline-flex; align-items:center; min-height:44px; padding:8px 14px;
     border:2.5px solid transparent; border-radius:999px; text-decoration:none;
-    color:var(--ink); font-weight:800; font-size:15px; white-space:nowrap;
+    color:#FFF6E9; font-weight:800; font-size:15px; white-space:nowrap;
   }
-  .nav-link:hover{background:#FFF6E9; border-color:#1B1745}
+  .nav-link:hover{background:#FFF6E9; color:#1B1745; border-color:#1B1745}
   .nav-link[aria-current="page"]{
-    background:#2858D0; color:#FFF6E9; border-color:#1B1745;
+    background:#B8E818; color:#1B1745; border-color:#1B1745;
     box-shadow:none;
   }
   .header-tools{margin-left:auto; display:flex; align-items:center; gap:8px; flex:0 0 auto}
@@ -97,7 +97,7 @@
     border:2.5px solid var(--border); border-radius:12px; text-decoration:none;
     color:var(--ink); font-weight:800; background:var(--bg);
   }
-  .mobile-drawer a[aria-current="page"]{background:#2858D0; color:#FFF6E9; border-color:#1B1745}
+  .mobile-drawer a[aria-current="page"]{background:#B8E818; color:#1B1745; border-color:#1B1745}
 
   /* 主容器与通用组件 */
   .wrap{max-width:1120px; margin:0 auto; padding:24px 18px 64px; position:relative}
@@ -148,7 +148,7 @@
     box-shadow:none;
   }
   .btn.coral{
-    background:#2858D0; color:#FFF6E9; border-color:#1B1745;
+    background:#B8E818; color:#1B1745; border-color:#1B1745;
     box-shadow:none;
   }
   .btn.teal{
@@ -234,8 +234,8 @@
     transition:transform .14s ease;
   }
   .tip-card:hover{transform:translate(-2px,-2px)}
-  .tip-card.accent-coral{border-top-color:#2858D0}
-  .tip-card.accent-teal{border-top-color:#B8E818}
+  .tip-card.accent-coral,.tip-card.accent-teal{border-top-color:#2858D0}
+  .tip-card:nth-child(8n+2),.tip-card:nth-child(8n+5){border-top-color:#B8E818}
   .tip-card h3{margin:8px 0 8px; font-size:22px; font-weight:800; line-height:1.35; font-family:var(--fd-zh)}
   html[data-lang="en"] .tip-card h3{font-family:var(--fd-en)}
   .scope-hint{
@@ -295,7 +295,7 @@
   .desk-ribbon{
     display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between;
     gap:10px; padding:12px 18px; margin-bottom:18px;
-    background:#B8E818; color:#1B1745;
+    background:#2858D0; color:#FFF6E9;
     border:3px solid #1B1745; border-radius:14px; box-shadow:none;
     font-weight:800; position:relative; overflow:hidden;
   }
@@ -451,9 +451,9 @@
     background:var(--surface); border:3px solid var(--border); border-radius:14px;
     box-shadow:none; padding:24px; scroll-margin-top:92px; min-width:0;
   }
-  .tip-sec.tip-tldr{background:#B8E818; color:#1B1745; border-color:#1B1745}
+  .tip-sec.tip-tldr{background:#2858D0; color:#FFF6E9; border-color:#1B1745}
   .tip-sec h2{margin:0 0 12px; font-size:24px; display:inline-flex; align-items:center; gap:8px}
-  .tip-sec.tip-tldr h2{text-decoration:none; color:#1B1745}
+  .tip-sec.tip-tldr h2{text-decoration:none; color:#FFF6E9}
   .tldr-badge{
     display:inline-block; font-size:12px; font-weight:500; padding:2px 9px;
     border:2px solid var(--on-color); border-radius:999px;
@@ -571,7 +571,7 @@
     html{scroll-behavior:auto}
     *,*::before,*::after{animation:none!important; transition:none!important}
   }
-  .intro{background-color:#B8E818;background-image:none;color:#1B1745;border:3px solid #1B1745;border-radius:24px;box-shadow:none;padding:30px 28px;position:relative;overflow:hidden}
+  .intro{background-color:#2858D0;background-image:none;color:#FFF6E9;border:3px solid #1B1745;border-radius:24px;box-shadow:none;padding:30px 28px;position:relative;overflow:hidden}
   .intro h1,.page-title{font-family:var(--fd-zh);font-size:clamp(30px,5vw,46px);font-weight:800;line-height:1.2;margin:6px 0 12px}
   html[data-lang="en"] .intro h1,html[data-lang="en"] .page-title{font-family:var(--fd-en)}
   .intro p{font-family:var(--fb-zh);font-size:18px;line-height:1.75;max-width:760px;margin:0 0 20px}
