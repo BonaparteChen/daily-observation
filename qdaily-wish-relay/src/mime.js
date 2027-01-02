@@ -5,6 +5,16 @@
 
 const textEncoder = new TextEncoder();
 
+export const PLATFORM_LABELS_ZH = {
+  xiaohongshu: "小红书",
+  wechat: "微信公众号",
+};
+
+export const ANONYMITY_LABELS_ZH = {
+  nickname: "用我的昵称展示",
+  anonymous: "匿名展示",
+};
+
 /**
  * Encode a UTF-8 string into standard Base64.
  * @param {string} str
@@ -47,7 +57,7 @@ export function encodeRfc2047Header(str) {
 
 /**
  * Build the structured single-line email subject:
- * `[Qdaily许愿] <wish first 30 code points without newlines> | <sub_id>`
+ * `[Super AI许愿] <wish first 30 code points without newlines> | <sub_id>`
  * @param {string} wish
  * @param {string} subId
  * @returns {string}
@@ -55,7 +65,7 @@ export function encodeRfc2047Header(str) {
 export function buildEmailSubject(wish, subId) {
   const flatWish = String(wish).replace(/[\r\n]+/g, " ").trim();
   const shortWish = [...flatWish].slice(0, 30).join("");
-  return `[Qdaily许愿] ${shortWish} | ${subId}`;
+  return `[Super AI许愿] ${shortWish} | ${subId}`;
 }
 
 /**
@@ -75,9 +85,18 @@ export function buildEmailBody(record, deadLetters = []) {
     lines.push("");
   }
 
+  const platformRaw = p.platform || "";
+  const platformZh = PLATFORM_LABELS_ZH[platformRaw] || platformRaw;
+  const anonymityRaw = p.anonymity || "";
+  const anonymityZh = ANONYMITY_LABELS_ZH[anonymityRaw] || anonymityRaw;
+
   lines.push(`sub_id: ${record.sub_id}`);
   lines.push(`submitted_at: ${record.submitted_at}`);
   lines.push(`lang: ${p.lang || "zh"}`);
+  lines.push(`platform: ${platformRaw}${platformZh && platformZh !== platformRaw ? ` (${platformZh})` : ""}`);
+  lines.push(`platform_nickname: ${p.platform_nickname || ""}`);
+  lines.push(`comment_confirmed: ${p.comment_confirmed === true ? "true" : "false"}`);
+  lines.push(`anonymity: ${anonymityRaw}${anonymityZh && anonymityZh !== anonymityRaw ? ` (${anonymityZh})` : ""}`);
   lines.push(`consent: ${p.consent === true ? "true" : "false"}`);
   lines.push(`has_contact: ${p.contact ? "yes" : "no"}`);
   lines.push("");

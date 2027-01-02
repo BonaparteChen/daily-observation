@@ -2,6 +2,10 @@
 "use strict";
 var KEY = "qdaily-lang";
 var PH = {
+  wishNickname: {
+    zh: ["用于核对留言，例：阿明", "你在该平台的昵称"],
+    en: ["For comment check, e.g. Alex", "Your nickname on that platform"]
+  },
   wishTitle: {
     zh: ["例：每天把群里几十条零散消息整理成待办太费劲", "愿望一句话"],
     en: ["e.g., Turning dozens of scattered group messages into a daily to-do list takes forever", "Your wish in one line"]
@@ -19,11 +23,12 @@ var PH = {
     en: ["Tools, prompts, or workarounds you tried and why they fell short", "What you've tried so far (optional)"]
   },
   wishContact: {
-    zh: ["邮箱 / 微信号 / 小红书号（只用于成文后回访，绝不公开）", "联系方式（选填）"],
-    en: ["Email, WeChat, or Xiaohongshu ID (used only to notify you if published — never shared publicly)", "Contact info (optional)"]
+    zh: ["邮箱或微信号（只作通知联系用，不公开）", "联系方式（选填）"],
+    en: ["Email or WeChat (for notice only, never public)", "Contact info (optional)"]
   }
 };
 var TITLES = { zh: document.body.dataset.titleZh || document.title, en: document.body.dataset.titleEn || document.title };
+var DESCS = { zh: document.body.dataset.descZh || "", en: document.body.dataset.descEn || "" };
 function setLang(l, persist){
   document.documentElement.setAttribute("data-lang", l);
   document.documentElement.setAttribute("lang", l === "en" ? "en" : "zh-CN");
@@ -38,6 +43,12 @@ function setLang(l, persist){
     if (el) { el.placeholder = PH[id][l][0]; el.setAttribute("aria-label", PH[id][l][1]); }
   });
   document.title = TITLES[l];
+  var metaDesc = document.querySelector('meta[name="description"]');
+  if (metaDesc && DESCS[l]) metaDesc.setAttribute("content", DESCS[l]);
+  var ogTitle = document.querySelector('meta[property="og:title"]');
+  if (ogTitle && TITLES[l]) ogTitle.setAttribute("content", TITLES[l]);
+  var ogDesc = document.querySelector('meta[property="og:description"]');
+  if (ogDesc && DESCS[l]) ogDesc.setAttribute("content", DESCS[l]);
   document.dispatchEvent(new CustomEvent("qdaily-lang", { detail: l }));
 }
 window.__QD_SET_LANG = setLang;

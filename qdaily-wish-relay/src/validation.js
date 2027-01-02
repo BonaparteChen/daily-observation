@@ -4,6 +4,8 @@
  */
 
 const CONTROL_CHARS_RE = /[\x00-\x08\x0B\x0C\x0E-\x1F\x7F]/g;
+const VALID_PLATFORMS = new Set(["xiaohongshu", "wechat"]);
+const VALID_ANONYMITY = new Set(["nickname", "anonymous"]);
 
 /**
  * Normalize line endings to "\n", strip ASCII control chars (except "\n"), and trim.
@@ -50,7 +52,7 @@ export function isHoneypotTriggered(body) {
 /**
  * Validate and normalize a parsed JSON request body.
  * @param {Record<string, unknown>} body
- * @returns {{ ok: true, data: { wish: string, scene: string, goal: string, tried: string, contact: string, consent: true, lang: "zh" | "en", cf_turnstile_token: string } } | { ok: false, error: string, field: string }}
+ * @returns {{ ok: true, data: { platform: "xiaohongshu" | "wechat", platform_nickname: string, comment_confirmed: true, wish: string, scene: string, goal: string, tried: string, contact: string, anonymity: "nickname" | "anonymous", consent: true, lang: "zh" | "en", cf_turnstile_token: string } } | { ok: false, error: string, field: string }}
  */
 export function validatePayload(body, options = {}) {
   const turnstileRequired = options.turnstileRequired !== false;
@@ -116,6 +118,35 @@ export function validatePayload(body, options = {}) {
     }
   }
 
+  if (typeof body.platform !== "string") {
+    return { ok: false, error: "invalid_platform", field: "platform" };
+  }
+  const platform = cleanStr(body.platform);
+  if (!VALID_PLATFORMS.has(platform)) {
+    return { ok: false, error: "invalid_platform", field: "platform" };
+  }
+
+  if (typeof body.platform_nickname !== "string") {
+    return { ok: false, error: "invalid_platform_nickname", field: "platform_nickname" };
+  }
+  const platform_nickname = cleanStr(body.platform_nickname);
+  const nickLen = codePointLength(platform_nickname);
+  if (nickLen < 1 || nickLen > 60) {
+    return { ok: false, error: "invalid_platform_nickname", field: "platform_nickname" };
+  }
+
+  if (body.comment_confirmed !== true) {
+    return { ok: false, error: "comment_confirmed_required", field: "comment_confirmed" };
+  }
+
+  if (typeof body.anonymity !== "string") {
+    return { ok: false, error: "invalid_anonymity", field: "anonymity" };
+  }
+  const anonymity = cleanStr(body.anonymity);
+  if (!VALID_ANONYMITY.has(anonymity)) {
+    return { ok: false, error: "invalid_anonymity", field: "anonymity" };
+  }
+
   if (turnstileRequired && typeof body.cf_turnstile_token !== "string") {
     return { ok: false, error: "turnstile_required", field: "cf_turnstile_token" };
   }
@@ -128,11 +159,15 @@ export function validatePayload(body, options = {}) {
   return {
     ok: true,
     data: {
+      platform,
+      platform_nickname,
+      comment_confirmed: true,
       wish,
       scene,
       goal,
       tried,
       contact,
+      anonymity,
       consent: true,
       lang,
       cf_turnstile_token: token,

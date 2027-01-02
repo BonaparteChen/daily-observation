@@ -25,11 +25,15 @@ WISHES_ITEM_KEYS = {
     "status",
     "format",
     "wish",
+    "summary",
+    "anonymity",
+    "display_name",
     "selected_at",
     "fulfilled_at",
     "article_url",
     "article_title",
 }
+WISHES_ANONYMITY = {"nickname", "anonymous"}
 WISHES_STATUS = {"in_progress", "fulfilled"}
 WISHES_FORMAT = {"tip", "long"}
 WISHES_BILINGUAL_KEYS = {"zh", "en"}
@@ -71,11 +75,16 @@ PRIVACY_EXACT_KEYS = {
     "author_name",
     "submitter",
     "company",
+    "platform",
+    "platform_nickname",
+    "raw_nickname",
+    "comment_confirmed",
+    "goal",
 }
 PRIVACY_SUBSTRINGS = ("contact", "email", "phone", "wechat", "weixin", "raw_")
 EMAIL_VALUE_RE = re.compile(r"[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}")
 CN_MOBILE_VALUE_RE = re.compile(r"(?<!\d)1[3-9]\d{9}(?!\d)")
-SAFE_SITE_ORIGIN = "https://qdaily.yygdao.com/"
+SAFE_SITE_ORIGINS = ("https://superai.yygdao.com/", "https://qdaily.yygdao.com/")
 URL_SCHEME_RE = re.compile(r"^[A-Za-z][A-Za-z0-9+.-]*:")
 
 
@@ -115,7 +124,9 @@ def safe_wish_article_url(u):
         return False
     if u != u.strip() or any(c.isspace() for c in u):
         return False
-    if u.startswith(SAFE_SITE_ORIGIN):
+    if ".." in u:
+        return False
+    if any(u.startswith(origin) for origin in SAFE_SITE_ORIGINS):
         return True
     low = u.lower()
     if low.startswith("//") or low.startswith("javascript:") or URL_SCHEME_RE.match(u):
@@ -232,6 +243,29 @@ def validate_wishes(d, alarms, warns, stats):
             alarms.append(f"{tag}: invalid format (only 'tip' or 'long' allowed): {fmt!r}")
 
         _validate_bilingual_obj(it.get("wish"), tag, "wish", alarms)
+
+        if it.get("summary") is not None:
+            _validate_bilingual_obj(it.get("summary"), tag, "summary", alarms)
+
+        anonymity = it.get("anonymity")
+        if anonymity is not None and anonymity not in WISHES_ANONYMITY:
+            alarms.append(f"{tag}: invalid anonymity (only 'nickname' or 'anonymous' allowed): {anonymity!r}")
+
+        dn = it.get("display_name")
+        if anonymity == "anonymous" and dn is not None:
+            alarms.append(f"{tag}: display_name must be null or omitted when anonymity is 'anonymous'")
+        elif dn is not None:
+            if isinstance(dn, str):
+                if dn != dn.strip() or not (1 <= len(dn.strip()) <= 60):
+                    alarms.append(f"{tag}: display_name string must be trimmed and 1..60 chars: {dn!r}")
+            elif isinstance(dn, dict):
+                _validate_bilingual_obj(dn, tag, "display_name", alarms)
+                for lang in ("zh", "en"):
+                    val = dn.get(lang)
+                    if isinstance(val, str) and len(val.strip()) > 60:
+                        alarms.append(f"{tag}: display_name.{lang} exceeds 60 chars: {len(val.strip())}")
+            else:
+                alarms.append(f"{tag}: display_name must be string, bilingual object, or null: {dn!r}")
 
         sel_raw = it.get("selected_at")
         sel_date = parse_date_ymd(sel_raw)

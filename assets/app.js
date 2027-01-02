@@ -160,12 +160,18 @@ var STR = {
     badgeDoing: "正在做",
     fmtTip: "技巧",
     fmtLong: "长文",
+    errPlatform: "请先选择你关注并留言的平台（小红书或微信公众号）。",
+    errPlatformNickname: "请填写你在该平台的昵称，长度需在 1 到 60 个字符之间。",
+    errCommentConfirmed: "请先确认并勾选「我已关注，并在这篇帖子下留言了这个愿望」。",
     errWishLen: "愿望一句话必填，长度需在 4 到 120 个字符之间。",
     errSceneLen: "场景必填，长度需在 10 到 1500 个字符之间。",
     errGoalLen: "希望的结果必填，长度需在 4 到 800 个字符之间。",
     errTriedLen: "试过的办法不能超过 800 个字符。",
     errContactLen: "联系方式不能超过 120 个字符。",
-    errConsent: "请先勾选同意脱敏改编成文后再提交。",
+    errAnonymity: "请选择公开展示署名方式（用我的昵称展示或匿名展示）。",
+    errConsent: "请先勾选同意将愿望、实现过程和成果公开展示在 Super AI。",
+    wisherAnonymous: "许愿人：匿名",
+    wisherName: function(name){ return "许愿人：" + name; },
     errTurnstile: "请先完成人机验证再提交（若验证组件未加载，请刷新页面重试）。",
     wishSubmitting: "提交中…",
     wishSubmitBtn: "投进许愿池",
@@ -214,12 +220,18 @@ var STR = {
     badgeDoing: "In progress",
     fmtTip: "Tip",
     fmtLong: "Long read",
+    errPlatform: "Please select the platform where you followed and commented (Xiaohongshu or WeChat).",
+    errPlatformNickname: "Please enter your nickname on that platform (1 to 60 characters).",
+    errCommentConfirmed: "Please confirm and check that you have followed and left this wish as a comment under the post.",
     errWishLen: "Your wish in one line is required and must be 4 to 120 characters.",
     errSceneLen: "The scenario is required and must be 10 to 1500 characters.",
     errGoalLen: "Desired outcome is required and must be 4 to 800 characters.",
     errTriedLen: "What you tried so far must be 800 characters or fewer.",
     errContactLen: "Contact info must be 120 characters or fewer.",
-    errConsent: "Please check the consent box before submitting.",
+    errAnonymity: "Please choose your public display attribution (show nickname or show anonymously).",
+    errConsent: "Please agree that your wish, process, and results will be publicly showcased on Super AI before submitting.",
+    wisherAnonymous: "Wisher: Anonymous",
+    wisherName: function(name){ return "Wisher: " + name; },
     errTurnstile: "Please complete the verification check first (if it did not load, refresh the page and try again).",
     wishSubmitting: "Submitting…",
     wishSubmitBtn: "Drop into the wish pool",
@@ -736,7 +748,7 @@ function renderTipDetail(tipId){
   tipView.replaceChildren(frag);
 }
 
-var SITE_ORIGIN = "https://qdaily.yygdao.com";
+var SITE_ORIGIN = "https://superai.yygdao.com";
 var BASE_CANONICAL = (function(){
   var c = document.querySelector('link[rel="canonical"]');
   return c ? (c.getAttribute("href") || SITE_ORIGIN + "/") : SITE_ORIGIN + "/";
@@ -890,6 +902,10 @@ var wishItems = [];
 var detailDialogTrigger = null;
 
 var wishForm = document.getElementById("wishForm");
+var wishNicknameInput = document.getElementById("wishNickname");
+var wishCommentConfirmedInput = document.getElementById("wishCommentConfirmed");
+var wishPlatformFirst = document.getElementById("wishPlatformXhs");
+var wishAnonFirst = document.getElementById("wishAnonNickname");
 var wishTitleInput = document.getElementById("wishTitle");
 var wishSceneInput = document.getElementById("wishScene");
 var wishGoalInput = document.getElementById("wishGoal");
@@ -1048,8 +1064,18 @@ function makeWishItem(item){
   } else {
     badges.appendChild(el("span", "wish-badge is-doing", t("badgeDoing") + " · " + fmtLabel));
   }
+  if (item.anonymity === "anonymous") {
+    badges.appendChild(el("span", "wish-author is-anon", t("wisherAnonymous")));
+  } else if (item.anonymity === "nickname" && item.display_name) {
+    var dn = pickText(item.display_name).trim();
+    if (dn) badges.appendChild(el("span", "wish-author", t("wisherName")(dn)));
+  }
   li.appendChild(badges);
   li.appendChild(el("p", "wish-text", pickText(item.wish)));
+  if (item.summary) {
+    var sumText = pickText(item.summary).trim();
+    if (sumText) li.appendChild(el("p", "wish-summary", sumText));
+  }
   if (isFulfilled) {
     var safeUrl = safeWishArticleUrl(item.article_url);
     var titleText = pickText(item.article_title);
@@ -1090,7 +1116,8 @@ function renderWishWall(){
       item.wish && (item.wish.zh || item.wish.en);
   });
   var sorted = sortWishes(visible);
-  wishListEl.replaceChildren.apply(wishListEl, sorted.slice(0, 10).map(makeWishItem));
+  var listItems = PAGE === "wishes" ? sorted : sorted.slice(0, 10);
+  wishListEl.replaceChildren.apply(wishListEl, listItems.map(makeWishItem));
   if (wishAllEl) {
     wishAllEl.replaceChildren.apply(wishAllEl, sorted.map(makeWishItem));
   }
@@ -1171,14 +1198,36 @@ if (wishForm) {
     if (wishSubmitting) return;
     showWishErr("");
 
+    var platformChecked = wishForm.querySelector('input[name="platform"]:checked');
+    var platform = platformChecked ? platformChecked.value : "";
+    var platformNickname = wishNicknameInput ? wishNicknameInput.value.trim() : "";
+    var commentConfirmed = !!(wishCommentConfirmedInput && wishCommentConfirmedInput.checked);
     var wish = wishTitleInput ? wishTitleInput.value.trim() : "";
     var scene = wishSceneInput ? wishSceneInput.value.trim() : "";
     var goal = wishGoalInput ? wishGoalInput.value.trim() : "";
     var tried = wishTriedInput ? wishTriedInput.value.trim() : "";
     var contact = wishContactInput ? wishContactInput.value.trim() : "";
+    var anonChecked = wishForm.querySelector('input[name="anonymity"]:checked');
+    var anonymity = anonChecked ? anonChecked.value : "";
     var consent = !!(wishConsentInput && wishConsentInput.checked);
     var hp = wishHpInput ? wishHpInput.value : "";
 
+    if (platform !== "xiaohongshu" && platform !== "wechat") {
+      showWishErr("errPlatform");
+      if (wishPlatformFirst) wishPlatformFirst.focus();
+      return;
+    }
+    var nLen = charLen(platformNickname);
+    if (nLen < 1 || nLen > 60) {
+      showWishErr("errPlatformNickname");
+      if (wishNicknameInput) wishNicknameInput.focus();
+      return;
+    }
+    if (!commentConfirmed) {
+      showWishErr("errCommentConfirmed");
+      if (wishCommentConfirmedInput) wishCommentConfirmedInput.focus();
+      return;
+    }
     var wLen = charLen(wish);
     if (wLen < 4 || wLen > 120) {
       showWishErr("errWishLen");
@@ -1207,6 +1256,11 @@ if (wishForm) {
       if (wishContactInput) wishContactInput.focus();
       return;
     }
+    if (anonymity !== "nickname" && anonymity !== "anonymous") {
+      showWishErr("errAnonymity");
+      if (wishAnonFirst) wishAnonFirst.focus();
+      return;
+    }
     if (!consent) {
       showWishErr("errConsent");
       if (wishConsentInput) wishConsentInput.focus();
@@ -1219,11 +1273,15 @@ if (wishForm) {
     }
 
     var payload = JSON.stringify({
+      platform: platform,
+      platform_nickname: platformNickname,
+      comment_confirmed: true,
       wish: wish,
       scene: scene,
       goal: goal,
       tried: tried,
       contact: contact,
+      anonymity: anonymity,
       consent: true,
       lang: LANG,
       hp: hp,
@@ -1256,6 +1314,30 @@ if (wishForm) {
         showWishErr("errRateLimit");
       } else if (res.status === 413) {
         showWishErr("errPayloadLarge");
+      } else if (res.status === 400 && res.j && res.j.error) {
+        var backendErrMap = {
+          invalid_platform: "errPlatform",
+          invalid_platform_nickname: "errPlatformNickname",
+          comment_confirmed_required: "errCommentConfirmed",
+          invalid_anonymity: "errAnonymity",
+          consent_required: "errConsent",
+          turnstile_required: "errTurnstile",
+          turnstile_failed: "errTurnstile"
+        };
+        var fieldErrMap = {
+          wish: "errWishLen",
+          scene: "errSceneLen",
+          goal: "errGoalLen",
+          tried: "errTriedLen",
+          contact: "errContactLen"
+        };
+        if (backendErrMap[res.j.error]) {
+          showWishErr(backendErrMap[res.j.error]);
+        } else if (res.j.error === "invalid_field" && res.j.field && fieldErrMap[res.j.field]) {
+          showWishErr(fieldErrMap[res.j.field]);
+        } else {
+          showWishErr("errSubmitStatus", res.status);
+        }
       } else {
         showWishErr("errSubmitStatus", res.status);
       }

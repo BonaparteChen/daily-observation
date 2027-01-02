@@ -28,7 +28,10 @@ import {
   buildRawMime,
 } from "./mime.js";
 
-const DEFAULT_ALLOWED_ORIGIN = "https://qdaily.yygdao.com";
+const DEFAULT_ALLOWED_ORIGINS = [
+  "https://superai.yygdao.com",
+  "https://qdaily.yygdao.com",
+];
 const DEFAULT_MAIL_FROM = "wish-noreply@yygdao.com";
 const DEFAULT_MAIL_TO = "gunson@muse.ai";
 const DEFAULT_IP_HASH_SALT = "qdaily-wish-relay-v1";
@@ -48,13 +51,13 @@ const MAX_ATTEMPTS = 6;
 const textEncoder = new TextEncoder();
 
 /**
- * Build allowed origin set. Default only allows `https://qdaily.yygdao.com`.
+ * Build allowed origin set. Default allows `https://superai.yygdao.com` and legacy `https://qdaily.yygdao.com`.
  * Optional `env.EXTRA_ALLOWED_ORIGIN` is only for temporary local dev debugging.
  * @param {object} env
  * @returns {Set<string>}
  */
 function getAllowedOrigins(env) {
-  const allowed = new Set([DEFAULT_ALLOWED_ORIGIN]);
+  const allowed = new Set(DEFAULT_ALLOWED_ORIGINS);
   if (env && typeof env.EXTRA_ALLOWED_ORIGIN === "string") {
     for (const part of env.EXTRA_ALLOWED_ORIGIN.split(",")) {
       const origin = part.trim();
@@ -502,11 +505,15 @@ async function handleFetch(request, env, ctx) {
     last_error: null,
     delivered_at: null,
     payload: {
+      platform: validated.data.platform,
+      platform_nickname: validated.data.platform_nickname,
+      comment_confirmed: true,
       wish: validated.data.wish,
       scene: validated.data.scene,
       goal: validated.data.goal,
       tried: validated.data.tried,
       contact: validated.data.contact,
+      anonymity: validated.data.anonymity,
       consent: true,
       lang: validated.data.lang,
     },
