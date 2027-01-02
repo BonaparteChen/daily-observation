@@ -4,7 +4,7 @@
  */
 
 const CONTROL_CHARS_RE = /[\x00-\x08\x0B\x0C\x0E-\x1F\x7F]/g;
-const VALID_PLATFORMS = new Set(["xiaohongshu", "wechat"]);
+const VALID_PLATFORMS = new Set(["xiaohongshu", "wechat", "twitter", "linkedin"]);
 const VALID_ANONYMITY = new Set(["nickname", "anonymous"]);
 
 /**
@@ -52,7 +52,7 @@ export function isHoneypotTriggered(body) {
 /**
  * Validate and normalize a parsed JSON request body.
  * @param {Record<string, unknown>} body
- * @returns {{ ok: true, data: { platform: "xiaohongshu" | "wechat", platform_nickname: string, comment_confirmed: true, wish: string, scene: string, goal: string, tried: string, contact: string, anonymity: "nickname" | "anonymous", consent: true, lang: "zh" | "en", cf_turnstile_token: string } } | { ok: false, error: string, field: string }}
+ * @returns {{ ok: true, data: { platform: "xiaohongshu" | "wechat" | "twitter" | "linkedin", platform_nickname: string, comment_confirmed: true, wish: string, scene: string, goal: string, tried: string, contact: string, anonymity: "nickname" | "anonymous", consent: true, lang: "zh" | "en", cf_turnstile_token: string } } | { ok: false, error: string, field: string }}
  */
 export function validatePayload(body, options = {}) {
   const turnstileRequired = options.turnstileRequired !== false;

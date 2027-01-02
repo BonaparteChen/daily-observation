@@ -8,6 +8,8 @@ const textEncoder = new TextEncoder();
 export const PLATFORM_LABELS_ZH = {
   xiaohongshu: "小红书",
   wechat: "微信公众号",
+  twitter: "Twitter",
+  linkedin: "领英",
 };
 
 export const ANONYMITY_LABELS_ZH = {
@@ -86,14 +88,15 @@ export function buildEmailBody(record, deadLetters = []) {
   }
 
   const platformRaw = p.platform || "";
-  const platformZh = PLATFORM_LABELS_ZH[platformRaw] || platformRaw;
+  const hasPlatformLabel = Object.prototype.hasOwnProperty.call(PLATFORM_LABELS_ZH, platformRaw);
+  const platformLabel = hasPlatformLabel ? PLATFORM_LABELS_ZH[platformRaw] : "";
   const anonymityRaw = p.anonymity || "";
   const anonymityZh = ANONYMITY_LABELS_ZH[anonymityRaw] || anonymityRaw;
 
   lines.push(`sub_id: ${record.sub_id}`);
   lines.push(`submitted_at: ${record.submitted_at}`);
   lines.push(`lang: ${p.lang || "zh"}`);
-  lines.push(`platform: ${platformRaw}${platformZh && platformZh !== platformRaw ? ` (${platformZh})` : ""}`);
+  lines.push(`platform: ${platformRaw}${platformLabel ? ` (${platformLabel})` : ""}`);
   lines.push(`platform_nickname: ${p.platform_nickname || ""}`);
   lines.push(`comment_confirmed: ${p.comment_confirmed === true ? "true" : "false"}`);
   lines.push(`anonymity: ${anonymityRaw}${anonymityZh && anonymityZh !== anonymityRaw ? ` (${anonymityZh})` : ""}`);

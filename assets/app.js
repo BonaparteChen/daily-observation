@@ -160,7 +160,7 @@ var STR = {
     badgeDoing: "正在做",
     fmtTip: "技巧",
     fmtLong: "长文",
-    errPlatform: "请先选择你关注并留言的平台（小红书或微信公众号）。",
+    errPlatform: "请先选择你关注并留言的平台（小红书、微信公众号、Twitter 或领英）。",
     errPlatformNickname: "请填写你在该平台的昵称，长度需在 1 到 60 个字符之间。",
     errCommentConfirmed: "请先确认并勾选「我已关注，并在这篇帖子下留言了这个愿望」。",
     errWishLen: "愿望一句话必填，长度需在 4 到 120 个字符之间。",
@@ -220,7 +220,7 @@ var STR = {
     badgeDoing: "In progress",
     fmtTip: "Tip",
     fmtLong: "Long read",
-    errPlatform: "Please select the platform where you followed and commented (Xiaohongshu or WeChat).",
+    errPlatform: "Please select the platform where you followed and commented (Xiaohongshu, WeChat, Twitter, or LinkedIn).",
     errPlatformNickname: "Please enter your nickname on that platform (1 to 60 characters).",
     errCommentConfirmed: "Please confirm and check that you have followed and left this wish as a comment under the post.",
     errWishLen: "Your wish in one line is required and must be 4 to 120 characters.",
@@ -1212,7 +1212,7 @@ if (wishForm) {
     var consent = !!(wishConsentInput && wishConsentInput.checked);
     var hp = wishHpInput ? wishHpInput.value : "";
 
-    if (platform !== "xiaohongshu" && platform !== "wechat") {
+    if (platform !== "xiaohongshu" && platform !== "wechat" && platform !== "twitter" && platform !== "linkedin") {
       showWishErr("errPlatform");
       if (wishPlatformFirst) wishPlatformFirst.focus();
       return;
