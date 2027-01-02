@@ -345,14 +345,55 @@ async function saveWishRecord(kv, record, ttl) {
  */
 async function handleFetch(request, env, ctx) {
   const url = new URL(request.url);
-  if (url.pathname !== "/submit") {
-    return jsonResponse(404, { ok: false, error: "not_found" });
-  }
-
   const method = request.method.toUpperCase();
   const origin = request.headers.get("Origin");
   const allowedOrigins = getAllowedOrigins(env);
   const isAllowedOrigin = Boolean(origin && allowedOrigins.has(origin));
+
+  if (url.pathname === "/geo") {
+    if (method === "OPTIONS") {
+      if (!isAllowedOrigin) {
+        return jsonResponse(403, { ok: false, error: "forbidden_origin" });
+      }
+      return new Response(null, {
+        status: 204,
+        headers: {
+          "Access-Control-Allow-Origin": origin,
+          "Access-Control-Allow-Methods": "GET, OPTIONS",
+          "Access-Control-Allow-Headers": "Content-Type",
+          "Access-Control-Max-Age": "86400",
+          "Vary": "Origin",
+        },
+      });
+    }
+
+    if (method !== "GET") {
+      return jsonResponse(
+        405,
+        { ok: false, error: "method_not_allowed" },
+        isAllowedOrigin ? origin : null,
+        { Allow: "GET, OPTIONS" }
+      );
+    }
+
+    const rawCountry =
+      request.cf && typeof request.cf.country === "string"
+        ? request.cf.country.trim().toUpperCase()
+        : "";
+    const country =
+      /^[A-Z]{2}$/.test(rawCountry) && rawCountry !== "XX" ? rawCountry : "";
+
+    return jsonResponse(
+      200,
+      { country },
+      isAllowedOrigin ? origin : null,
+      { "Cache-Control": "no-store" }
+    );
+  }
+
+  if (url.pathname !== "/submit") {
+    return jsonResponse(404, { ok: false, error: "not_found" });
+  }
 
   if (method === "OPTIONS") {
     if (!isAllowedOrigin) {

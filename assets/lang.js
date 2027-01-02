@@ -1,6 +1,12 @@
 (function(){
 "use strict";
 var KEY = "qdaily-lang";
+var GEO_URL = "https://wish.yygdao.com/geo";
+var GEO_TIMEOUT_MS = 1500;
+var userOverrode = false;
+var geoAbortController = null;
+var geoTimer = null;
+var geoDone = false;
 var PH = {
   wishNickname: {
     zh: ["用于核对留言，例：阿明", "你在该平台的昵称"],
@@ -29,7 +35,23 @@ var PH = {
 };
 var TITLES = { zh: document.body.dataset.titleZh || document.title, en: document.body.dataset.titleEn || document.title };
 var DESCS = { zh: document.body.dataset.descZh || "", en: document.body.dataset.descEn || "" };
-function setLang(l, persist){
+function clearGeoTimer(){
+  if (geoTimer !== null) {
+    clearTimeout(geoTimer);
+    geoTimer = null;
+  }
+}
+function cancelGeo(){
+  geoDone = true;
+  clearGeoTimer();
+  if (geoAbortController) {
+    var c = geoAbortController;
+    geoAbortController = null;
+    try { c.abort(); } catch (e) {}
+  }
+}
+function applyLang(l, persist){
+  l = (l === "en") ? "en" : "zh";
   document.documentElement.setAttribute("data-lang", l);
   document.documentElement.setAttribute("lang", l === "en" ? "en" : "zh-CN");
   if (persist !== false) {
@@ -51,18 +73,73 @@ function setLang(l, persist){
   if (ogDesc && DESCS[l]) ogDesc.setAttribute("content", DESCS[l]);
   document.dispatchEvent(new CustomEvent("qdaily-lang", { detail: l }));
 }
-window.__QD_SET_LANG = setLang;
-var urlParams = new URLSearchParams(window.location.search);
-var qLang = urlParams.get("lang");
-var saved = "zh";
-if (qLang === "zh" || qLang === "en") {
-  saved = qLang;
-} else {
-  try { saved = localStorage.getItem(KEY) || "zh"; } catch (e) {}
+function setLang(l, persist){
+  if (persist !== false) {
+    userOverrode = true;
+    cancelGeo();
+  }
+  applyLang(l, persist);
 }
-if (saved !== "en") saved = "zh";
+function finishGeo(l){
+  if (geoDone) return;
+  geoDone = true;
+  clearGeoTimer();
+  geoAbortController = null;
+  if (!userOverrode) applyLang(l, true);
+}
+function detectGeoLang(){
+  if (typeof fetch !== "function") {
+    finishGeo("zh");
+    return;
+  }
+  var controller = (typeof AbortController === "function") ? new AbortController() : null;
+  geoAbortController = controller;
+  var opts = { method: "GET", cache: "no-store", credentials: "omit" };
+  if (controller) opts.signal = controller.signal;
+  geoTimer = setTimeout(function(){
+    var c = geoAbortController;
+    finishGeo("zh");
+    if (c) { try { c.abort(); } catch (e) {} }
+  }, GEO_TIMEOUT_MS);
+  try {
+    fetch(GEO_URL, opts)
+      .then(function(r){
+        if (geoDone || userOverrode) return null;
+        if (!r || !r.ok) throw new Error("geo_http");
+        return r.json();
+      })
+      .then(function(data){
+        if (geoDone || userOverrode) return;
+        var cc = (data && typeof data.country === "string") ? data.country.trim().toUpperCase() : "";
+        if (/^[A-Z]{2}$/.test(cc) && cc !== "XX") {
+          finishGeo(cc === "CN" ? "zh" : "en");
+        } else {
+          finishGeo("zh");
+        }
+      })
+      .catch(function(){
+        finishGeo("zh");
+      });
+  } catch (e) {
+    finishGeo("zh");
+  }
+}
+window.__QD_SET_LANG = setLang;
 var bz = document.getElementById("btn-zh"), be = document.getElementById("btn-en");
 if (bz) bz.addEventListener("click", function(){ setLang("zh", true); });
 if (be) be.addEventListener("click", function(){ setLang("en", true); });
-setLang(saved, false);
+var urlParams = new URLSearchParams(window.location.search);
+var qLang = urlParams.get("lang");
+if (qLang === "zh" || qLang === "en") {
+  setLang(qLang, false);
+} else {
+  var stored = null;
+  try { stored = localStorage.getItem(KEY); } catch (e) {}
+  if (stored === "zh" || stored === "en") {
+    setLang(stored, false);
+  } else {
+    setLang("zh", false);
+    detectGeoLang();
+  }
+}
 })();
